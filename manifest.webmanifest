@@ -1,0 +1,20 @@
+{
+  "name": "طلاچی | گالری طلای چ",
+  "short_name": "طلاچی",
+  "description": "دستیار خرید طلا، محاسبه قیمت و ویترین گالری طلای چ",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f3eb",
+  "theme_color": "#f8f3eb",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
