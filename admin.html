@@ -53,6 +53,9 @@ small{color:#8b7770}
 
 <label>نام فایل عکس</label>
 <input id="image" placeholder="مثلاً ring2.webp">
+<label>یا انتخاب عکس از گوشی</label>
+<input id="imageFile" type="file" accept="image/*">
+<div id="imagePreview" style="display:none;margin-top:10px"><img id="previewImg" alt="پیش‌نمایش عکس" style="max-width:150px;max-height:150px;border-radius:12px;object-fit:cover"><br><small>عکس برای کاهش حجم بهینه می‌شود.</small></div>
 
 <label>توضیحات</label>
 <textarea id="desc" rows="3" placeholder="توضیحات محصول"></textarea>
@@ -67,11 +70,12 @@ small{color:#8b7770}
 <button class="secondary" onclick="clearAll()">پاک کردن فهرست</button>
 </div>
 
-<p><small>این پنل فهرست فعلی را از سایت می‌خواند. پس از افزودن یا حذف محصول، فایل products.json را دریافت کن و در ریشه مخزن گیت‌هاب جایگزین کن تا تغییرات در ویترین مشتریان منتشر شود. برای عکس، ابتدا فایل تصویر را در ریشه مخزن بارگذاری کن و نام دقیق آن را اینجا بنویس.</small></p>
+<p><small>می‌توانی عکس را مستقیم از گوشی انتخاب کنی؛ پنل آن را کوچک و بهینه می‌کند و داخل فایل محصولات قرار می‌دهد. پس از افزودن یا حذف محصول، فایل products.json را دریافت و در ریشه مخزن گیت‌هاب جایگزین کن تا تغییرات در ویترین مشتریان منتشر شود. برای عکس‌های خیلی حجیم، از تصویر کم‌حجم استفاده کن.</small></p>
 </main>
 
 <script>
 let products=[];
+let pendingImage='';
 const CATALOG_URL='products.json';
 async function loadCatalog(){
  try{
@@ -85,6 +89,35 @@ async function loadCatalog(){
  }
  render();
 }
+function optimizeImage(file){
+ return new Promise((resolve,reject)=>{
+  if(!file||!file.type.startsWith('image/')){reject(new Error('لطفاً یک فایل تصویری انتخاب کن.'));return}
+  const reader=new FileReader();
+  reader.onerror=()=>reject(new Error('خواندن عکس ناموفق بود.'));
+  reader.onload=()=>{
+   const img=new Image();
+   img.onerror=()=>reject(new Error('باز کردن عکس ناموفق بود.'));
+   img.onload=()=>{
+    const max=900,scale=Math.min(1,max/Math.max(img.width,img.height));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL('image/webp',0.72));
+   };
+   img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
+}
+document.getElementById('imageFile').addEventListener('change',async function(){
+ const preview=document.getElementById('imagePreview');
+ if(!this.files||!this.files[0]){pendingImage='';preview.style.display='none';return}
+ try{
+  pendingImage=await optimizeImage(this.files[0]);
+  document.getElementById('previewImg').src=pendingImage;
+  preview.style.display='block';
+ }catch(error){pendingImage='';alert(error.message)}
+});
 function addProduct(){
  const p={
   name:document.getElementById('name').value.trim(),
@@ -92,22 +125,27 @@ function addProduct(){
   weight:Number(document.getElementById('weight').value)||0,
   wage:Number(document.getElementById('wage').value)||0,
   price:Number(document.getElementById('price').value)||0,
-  image:document.getElementById('image').value.trim(),
+  image:pendingImage||document.getElementById('image').value.trim(),
   desc:document.getElementById('desc').value.trim(),
   active:true
  };
  if(!p.name){alert('نام محصول را وارد کن');return}
- if(!p.image){alert('نام فایل عکس را وارد کن؛ ابتدا عکس را در پوشه اصلی مخزن بارگذاری کن.');return}
+ if(!p.image){alert('عکس محصول را انتخاب کن یا نام فایل عکس را وارد کن.');return}
  products.push(p);save();
  ['name','weight','wage','price','image','desc'].forEach(id=>document.getElementById(id).value='');
- alert('محصول اضافه شد. برای انتشار در ویترین، فایل products.json را دریافت و در مخزن گیت‌هاب جایگزین کن.');
+ document.getElementById('imageFile').value='';pendingImage='';
+ document.getElementById('imagePreview').style.display='none';
+ alert('محصول به فهرست اضافه شد. برای نمایش در ویترین، فایل products.json را دریافت و در گیت‌هاب جایگزین کن.');
 }
 function render(){
  const box=document.getElementById('items');
  if(!products.length){box.innerHTML='<small>هنوز محصولی اضافه نشده است.</small>';return}
  box.innerHTML=products.map((p,i)=>`
  <div class="item">
+ <div style="display:flex;align-items:center;gap:9px">
+ ${p.image?'<img src="'+safe(p.image)+'" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:8px">':''}
  <div><b>${safe(p.name)}</b><br><small>${safe(p.category||'')} | ${Number(p.weight)||0} گرم | اجرت ${Number(p.wage)||0}%</small></div>
+ </div>
  <button class="secondary" onclick="removeProduct(${i})">حذف</button>
  </div>`).join('');
 }
