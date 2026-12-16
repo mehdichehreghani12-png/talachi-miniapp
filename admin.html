@@ -67,63 +67,64 @@ small{color:#8b7770}
 <button class="secondary" onclick="clearAll()">پاک کردن فهرست</button>
 </div>
 
-<p><small>توجه: این پنل فعلاً اطلاعات را در همین مرورگر نگه می‌دارد و فایل محصولات را برای انتقال به سایت آماده می‌کند. هنوز به سایت مشتریان متصل نیست.</small></p>
+<p><small>این پنل فهرست فعلی را از سایت می‌خواند. پس از افزودن یا حذف محصول، فایل products.json را دریافت کن و در ریشه مخزن گیت‌هاب جایگزین کن تا تغییرات در ویترین مشتریان منتشر شود. برای عکس، ابتدا فایل تصویر را در ریشه مخزن بارگذاری کن و نام دقیق آن را اینجا بنویس.</small></p>
 </main>
 
 <script>
 let products=[];
+const CATALOG_URL='products.json';
+async function loadCatalog(){
+ try{
+  const response=await fetch(CATALOG_URL+'?t='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('فایل فهرست دریافت نشد');
+  const data=await response.json();
+  if(!Array.isArray(data))throw new Error('ساختار فایل معتبر نیست');
+  products=data;
+ }catch(error){
+  try{products=JSON.parse(localStorage.getItem('talachi_admin_products')||'[]')}catch(e){products=[]}
+ }
+ render();
+}
 function addProduct(){
-const p={
-name:document.getElementById('name').value.trim(),
-category:document.getElementById('category').value,
-weight:Number(document.getElementById('weight').value)||0,
-wage:Number(document.getElementById('wage').value)||0,
-price:Number(document.getElementById('price').value)||0,
-image:document.getElementById('image').value.trim(),
-desc:document.getElementById('desc').value.trim()
-};
-if(!p.name){alert('نام محصول را وارد کن');return}
-products.push(p);
-localStorage.setItem('talachi_admin_products',JSON.stringify(products));
-render();
-['name','weight','wage','price','image','desc'].forEach(id=>document.getElementById(id).value='');
-alert('محصول به فهرست اضافه شد');
+ const p={
+  name:document.getElementById('name').value.trim(),
+  category:document.getElementById('category').value,
+  weight:Number(document.getElementById('weight').value)||0,
+  wage:Number(document.getElementById('wage').value)||0,
+  price:Number(document.getElementById('price').value)||0,
+  image:document.getElementById('image').value.trim(),
+  desc:document.getElementById('desc').value.trim(),
+  active:true
+ };
+ if(!p.name){alert('نام محصول را وارد کن');return}
+ if(!p.image){alert('نام فایل عکس را وارد کن؛ ابتدا عکس را در پوشه اصلی مخزن بارگذاری کن.');return}
+ products.push(p);save();
+ ['name','weight','wage','price','image','desc'].forEach(id=>document.getElementById(id).value='');
+ alert('محصول اضافه شد. برای انتشار در ویترین، فایل products.json را دریافت و در مخزن گیت‌هاب جایگزین کن.');
 }
 function render(){
-const box=document.getElementById('items');
-if(!products.length){box.innerHTML='<small>هنوز محصولی اضافه نشده است.</small>';return}
-box.innerHTML=products.map((p,i)=>`
-<div class="item">
-<div><b>${safe(p.name)}</b><br><small>${safe(p.category)} | ${p.weight} گرم | اجرت ${p.wage}%</small></div>
-<button class="secondary" onclick="removeProduct(${i})">حذف</button>
-</div>`).join('');
+ const box=document.getElementById('items');
+ if(!products.length){box.innerHTML='<small>هنوز محصولی اضافه نشده است.</small>';return}
+ box.innerHTML=products.map((p,i)=>`
+ <div class="item">
+ <div><b>${safe(p.name)}</b><br><small>${safe(p.category||'')} | ${Number(p.weight)||0} گرم | اجرت ${Number(p.wage)||0}%</small></div>
+ <button class="secondary" onclick="removeProduct(${i})">حذف</button>
+ </div>`).join('');
 }
-function removeProduct(i){
-products.splice(i,1);
-save();
-}
-function save(){
-localStorage.setItem('talachi_admin_products',JSON.stringify(products));
-render();
-}
+function removeProduct(i){products.splice(i,1);save()}
+function save(){localStorage.setItem('talachi_admin_products',JSON.stringify(products));render()}
 function clearAll(){
-if(confirm('همه محصولات این فهرست پاک شوند؟')){
-products=[];
-save();
-}
+ if(confirm('همه محصولات این فهرست پاک شوند؟')){products=[];save()}
 }
 function downloadJSON(){
-const data=new Blob([JSON.stringify(products,null,2)],{type:'application/json'});
-const url=URL.createObjectURL(data);
-const a=document.createElement('a');
-a.href=url;a.download='products.json';a.click();
-URL.revokeObjectURL(url);
+ const data=new Blob([JSON.stringify(products,null,2)],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(data);const a=document.createElement('a');
+ a.href=url;a.download='products.json';a.click();URL.revokeObjectURL(url);
 }
 function safe(s){
-return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-try{products=JSON.parse(localStorage.getItem('talachi_admin_products')||'[]')}catch(e){products=[]}
-render();
+loadCatalog();
 </script>
 </body>
 </html>
