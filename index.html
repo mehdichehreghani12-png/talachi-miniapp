@@ -364,7 +364,20 @@ function prepareOrder(){
   return;
  }
  window.orderMessage=`سلام، برای گالری طلای چ درخواست سفارش دارم.\nنام: ${name}\nمحصول: ${product}\nبودجه: ${budget?Number(budget).toLocaleString('fa-IR')+' تومان':'تعیین نشده'}\nتوضیحات: ${details}`;
- out.innerHTML=`درخواستت آماده شد. آن را کپی کن و در گفت‌وگوی ایتا برای گالری بفرست.<button class="btn" style="margin-top:10px" onclick="copyOrder()">کپی متن درخواست</button><a class="action-link" href="${EITAA_CHANNEL}" target="_blank">رفتن به کانال گالری چ</a>`;
+ out.innerHTML=`درخواستت آماده شد. می‌توانی آن را مستقیم از منوی اشتراک‌گذاری گوشی برای ایتا بفرستی.<button class="btn" style="margin-top:10px" onclick="shareOrder()">ارسال درخواست از گوشی</button><button class="btn" style="margin-top:8px;background:#eee4d5;color:#6c512d" onclick="copyOrder()">کپی متن درخواست</button><a class="action-link" href="${EITAA_CHANNEL}" target="_blank">رفتن به کانال گالری چ</a>`;
+}
+
+async function shareOrder(){
+ if(!window.orderMessage)return;
+ if(navigator.share){
+  try{
+   await navigator.share({title:'درخواست سفارش از گالری طلای چ',text:window.orderMessage});
+  }catch(error){
+   if(error&&error.name!=='AbortError')copyOrder();
+  }
+ }else{
+  copyOrder();
+ }
 }
 
 function copyOrder(){
