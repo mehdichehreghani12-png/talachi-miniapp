@@ -463,7 +463,19 @@ function prepareOrder(){
   drafts.unshift({id:requestId,date:new Date().toISOString(),message:window.orderMessage});
   localStorage.setItem('talachi_order_drafts',JSON.stringify(drafts.slice(0,10)));
  }catch(e){}
- out.innerHTML=`<b>درخواست آماده شد 🌷</b><br>کد درخواست: <b>${requestId}</b><br>این کد را برای پیگیری نگه دار. درخواست هنوز به گالری ارسال نشده؛ دکمه ارسال را بزن.<button class="btn" style="margin-top:10px" onclick="shareOrder()">ارسال درخواست از گوشی</button><button class="btn" style="margin-top:8px;background:#eee4d5;color:#6c512d" onclick="copyOrder()">کپی متن درخواست</button><a class="action-link" href="${EITAA_CHANNEL}" target="_blank" rel="noopener">رفتن به کانال گالری چ</a>`;
+ out.innerHTML=`<b>درخواست آماده شد 🌷</b><br>کد درخواست: <b>${requestId}</b><br>در حال ارسال درخواست به گالری…`;
+ fetch('https://talachi-orders.mehdichehreghani12.workers.dev/order',{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({name,product,budget:budget?Number(budget).toLocaleString('fa-IR')+' تومان':'',details,requestId})
+ }).then(async response=>{
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.ok)throw new Error(result.error||'ارسال ناموفق بود');
+  out.innerHTML=`<b>درخواست با موفقیت ارسال شد 💛</b><br>کد پیگیری: <b>${requestId}</b><br>پیام درخواست به کانال گالری ارسال شد.`;
+ }).catch(error=>{
+  console.error('Order submit failed:',error);
+  out.innerHTML=`<b>ارسال خودکار انجام نشد.</b><br>کد درخواست: <b>${requestId}</b><br>می‌توانی متن را کپی کنی و دستی در ایتا بفرستی.<button class="btn" style="margin-top:10px" onclick="copyOrder()">کپی متن درخواست</button><a class="action-link" href="${EITAA_CHANNEL}" target="_blank" rel="noopener">رفتن به کانال گالری چ</a>`;
+ });
 }
 
 async function shareOrder(){
