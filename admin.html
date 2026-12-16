@@ -124,6 +124,10 @@ async function githubRequest(path,options={}){
  return data;
 }
 async function loadCatalog(){
+ if(localStorage.getItem('talachi_catalog_dirty')==='1'){
+  try{products=JSON.parse(localStorage.getItem('talachi_admin_products')||'[]')}catch(e){products=[]}
+  render();return;
+ }
  try{
   const response=await fetch(CATALOG_URL+'?t='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw new Error('فایل فهرست دریافت نشد');
@@ -196,7 +200,7 @@ function render(){
  </div>`).join('');
 }
 function removeProduct(i){products.splice(i,1);save()}
-function save(){localStorage.setItem('talachi_admin_products',JSON.stringify(products));render()}
+function save(){localStorage.setItem('talachi_admin_products',JSON.stringify(products));localStorage.setItem('talachi_catalog_dirty','1');render()}
 function clearAll(){
  if(confirm('همه محصولات این فهرست پاک شوند؟')){products=[];save()}
 }
@@ -247,7 +251,10 @@ async function publishCatalog(){
   };
   if(sha)body.sha=sha;
   await githubRequest('products.json',{method:'PUT',body:JSON.stringify(body)});
-  products=published;save();
+  products=published;
+  localStorage.setItem('talachi_admin_products',JSON.stringify(products));
+  localStorage.removeItem('talachi_catalog_dirty');
+  render();
   setStatus('انتشار انجام شد. پس از چند لحظه ویترین مشتریان به‌روز می‌شود.');
   alert('محصولات با موفقیت در ویترین منتشر شدند.');
  }catch(error){
