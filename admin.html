@@ -66,17 +66,63 @@ small{color:#8b7770}
 <div class="card">
 <h3>محصولات ثبت‌شده</h3>
 <div id="items"><small>هنوز محصولی اضافه نشده است.</small></div>
-<button class="secondary" onclick="downloadJSON()">دریافت فایل محصولات</button>
+<button class="primary" onclick="publishCatalog()">انتشار مستقیم در ویترین مشتریان</button>
+<button class="secondary" onclick="downloadJSON()">دریافت فایل محصولات (پشتیبان)</button>
 <button class="secondary" onclick="clearAll()">پاک کردن فهرست</button>
 </div>
 
-<p><small>می‌توانی عکس را مستقیم از گوشی انتخاب کنی؛ پنل آن را کوچک و بهینه می‌کند و داخل فایل محصولات قرار می‌دهد. پس از افزودن یا حذف محصول، فایل products.json را دریافت و در ریشه مخزن گیت‌هاب جایگزین کن تا تغییرات در ویترین مشتریان منتشر شود. برای عکس‌های خیلی حجیم، از تصویر کم‌حجم استفاده کن.</small></p>
+<div class="card">
+<h3>اتصال امن برای انتشار مستقیم</h3>
+<p><small>برای انتشار مستقیم، یک توکن محدود گیت‌هاب لازم است. توکن فقط در همین نشست مرورگر نگهداری می‌شود و به سرور دیگری ارسال نمی‌شود.</small></p>
+<label>توکن دسترسی گیت‌هاب</label>
+<input id="githubToken" type="password" autocomplete="off" placeholder="github_pat_..." />
+<button class="secondary" onclick="saveToken()">ذخیره موقت توکن</button>
+<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="display:block;color:#986b50;margin-top:12px">ساخت توکن محدود گیت‌هاب</a>
+<p><small>هنگام ساخت توکن: فقط مخزن talachi-miniapp را انتخاب کن و در بخش Repository permissions، گزینه Contents را روی Read and write بگذار. به توکن دسترسی دیگری نده. توکن را برای هیچ‌کس نفرست.</small></p>
+<div id="publishStatus" class="notice"></div>
+</div>
+
+<p><small>عکس را از گوشی انتخاب کن و سپس «انتشار مستقیم در ویترین مشتریان» را بزن. برای انتشار مستقیم، ابتدا اتصال گیت‌هاب را در بخش زیر تنظیم کن. فایل پشتیبان محصولات هم قابل دریافت است.</small></p>
 </main>
 
 <script>
 let products=[];
 let pendingImage='';
+const OWNER='mehdichehreghani12-png';
+const REPO='talachi-miniapp';
+const BRANCH='main';
+const API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
 const CATALOG_URL='products.json';
+function setStatus(message,isError=false){
+ const el=document.getElementById('publishStatus');
+ if(el){el.textContent=message;el.style.color=isError?'#b33':'#47734d'}
+}
+function saveToken(){
+ const token=document.getElementById('githubToken').value.trim();
+ if(!token){alert('توکن را وارد کن.');return}
+ sessionStorage.setItem('talachi_github_token',token);
+ document.getElementById('githubToken').value='';
+ setStatus('توکن فقط تا پایان این نشست مرورگر نگهداری می‌شود.');
+}
+function getToken(){
+ return sessionStorage.getItem('talachi_github_token')||'';
+}
+async function githubRequest(path,options={}){
+ const token=getToken();
+ if(!token)throw new Error('ابتدا توکن گیت‌هاب را در بخش اتصال وارد و ذخیره کن.');
+ const response=await fetch(API+path,{
+  ...options,
+  headers:{
+   'Accept':'application/vnd.github+json',
+   'Authorization':'Bearer '+token,
+   'X-GitHub-Api-Version':'2022-11-28',
+   ...(options.headers||{})
+  }
+ });
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.message||('خطای گیت‌هاب: '+response.status));
+ return data;
+}
 async function loadCatalog(){
  try{
   const response=await fetch(CATALOG_URL+'?t='+Date.now(),{cache:'no-store'});
@@ -135,7 +181,7 @@ function addProduct(){
  ['name','weight','wage','price','image','desc'].forEach(id=>document.getElementById(id).value='');
  document.getElementById('imageFile').value='';pendingImage='';
  document.getElementById('imagePreview').style.display='none';
- alert('محصول به فهرست اضافه شد. برای نمایش در ویترین، فایل products.json را دریافت و در گیت‌هاب جایگزین کن.');
+ alert('محصول در فهرست پنل ثبت شد. برای نمایش عمومی، دکمه انتشار مستقیم را بزن.');
 }
 function render(){
  const box=document.getElementById('items');
@@ -158,6 +204,58 @@ function downloadJSON(){
  const data=new Blob([JSON.stringify(products,null,2)],{type:'application/json;charset=utf-8'});
  const url=URL.createObjectURL(data);const a=document.createElement('a');
  a.href=url;a.download='products.json';a.click();URL.revokeObjectURL(url);
+}
+function encodeText(text){
+ return btoa(unescape(encodeURIComponent(text)));
+}
+async function uploadImage(dataUrl,index){
+ const match=dataUrl.match(/^data:image\/webp;base64,(.+)$/);
+ if(!match)throw new Error('فرمت عکس انتخاب‌شده قابل انتشار نیست.');
+ const fileName='uploads/product-'+Date.now()+'-'+index+'.webp';
+ await githubRequest(fileName,{
+  method:'PUT',
+  body:JSON.stringify({
+   message:'Add product image '+fileName,
+   content:match[1],
+   branch:BRANCH
+  })
+ });
+ return fileName;
+}
+async function publishCatalog(){
+ if(!products.length){alert('فهرست محصولات خالی است.');return}
+ if(!getToken()){alert('ابتدا توکن گیت‌هاب را در بخش اتصال وارد و ذخیره کن.');return}
+ const button=document.querySelector('button[onclick="publishCatalog()"]');
+ button.disabled=true;button.textContent='در حال انتشار...';
+ try{
+  setStatus('در حال بارگذاری عکس‌های جدید...');
+  const published=[];
+  for(let i=0;i<products.length;i++){
+   const p={...products[i]};
+   if(typeof p.image==='string'&&p.image.startsWith('data:image/')){
+    p.image=await uploadImage(p.image,i+1);
+   }
+   published.push(p);
+  }
+  setStatus('در حال به‌روزرسانی فهرست ویترین...');
+  let sha;
+  try{const current=await githubRequest('products.json');sha=current.sha}catch(error){if(!String(error.message).includes('Not Found'))throw error}
+  const body={
+   message:'Publish Talachi storefront products',
+   content:encodeText(JSON.stringify(published,null,2)),
+   branch:BRANCH
+  };
+  if(sha)body.sha=sha;
+  await githubRequest('products.json',{method:'PUT',body:JSON.stringify(body)});
+  products=published;save();
+  setStatus('انتشار انجام شد. پس از چند لحظه ویترین مشتریان به‌روز می‌شود.');
+  alert('محصولات با موفقیت در ویترین منتشر شدند.');
+ }catch(error){
+  setStatus('انتشار انجام نشد: '+error.message,true);
+  alert('خطا در انتشار: '+error.message);
+ }finally{
+  button.disabled=false;button.textContent='انتشار مستقیم در ویترین مشتریان';
+ }
 }
 function safe(s){
  return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
