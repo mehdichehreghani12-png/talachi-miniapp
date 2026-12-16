@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e8">
+<title>طلاچی | دستیار خرید طلا</title>
+<script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+<style>
+:root{--bg:#f7f1e8;--paper:#fffdf9;--ink:#33291f;--muted:#897b6a;--gold:#9a7134;--gold2:#d9bd86;--line:#eadfce;--pink:#f4e6e2;--green:#46664d;--shadow:0 8px 28px #5b442012}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;font-size:14px}button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;min-height:100vh;padding:0 14px 88px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 4px 12px}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#e9d5ad,#fff7e9);display:grid;place-items:center;color:#805b27;font-size:26px;font-weight:bold;border:1px solid #ddc69d}
+h1{font-size:22px;margin:0;color:#805b27} .sub{font-size:11px;color:var(--muted);margin-top:4px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 11px;background:#fffaf2;color:var(--gold);font-size:11px}
+.hero{border-radius:24px;padding:20px;background:linear-gradient(120deg,#ead8b9,#f6e9dd 65%,#f8eee9);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"✧";position:absolute;left:18px;top:8px;font-size:84px;color:#fff9;transform:rotate(15deg)}
+.hero h2{font-size:22px;line-height:1.7;margin:0 0 4px;color:#5d4325;max-width:80%}.hero p{margin:0;color:#755f43;line-height:1.9;font-size:12px}
+.search{display:flex;gap:8px;background:#fffdf9;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:16px}
+.search input{border:0;outline:0;background:transparent;width:100%;color:var(--ink)}
+.rate{margin-top:12px;background:#fffdf9;border:1px solid var(--line);border-radius:16px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rate small{display:block;color:var(--muted);margin-bottom:5px}.rate strong{color:var(--green);font-size:16px}.rate em{font-style:normal;font-size:10px;color:var(--muted)}
+.section{margin-top:23px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.section h3{font-size:16px;margin:0}.hint{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:14px;text-align:right;min-height:102px;box-shadow:0 3px 12px #5b442008}
+.tile .ico{font-size:23px;margin-bottom:9px}.tile b{display:block;font-size:13px}.tile span{display:block;color:var(--muted);font-size:10px;margin-top:5px;line-height:1.7}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow)}
+.field{margin:12px 0}.field label{display:block;font-size:12px;margin-bottom:7px;color:#665744}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;color:var(--ink);outline:none}
+.btn{border:0;border-radius:12px;background:var(--gold);color:white;padding:13px 16px;font-weight:bold;width:100%}.btn.secondary{background:#eee4d5;color:#6c512d}.btn:disabled{opacity:.5}
+.result{margin-top:12px;background:#f5efe5;border-radius:13px;padding:12px;line-height:2}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.product{border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden}
+.product-art{height:112px;background:linear-gradient(135deg,#f4e9d8,#fffaf2);display:grid;place-items:center;font-size:42px;color:#b18a4d}
+.product-info{padding:10px}.product-info b{font-size:12px}.product-info p{font-size:10px;color:var(--muted);margin:6px 0;line-height:1.7}
+.tag{display:inline-block;border-radius:20px;background:#f3e9d9;color:#89652e;padding:4px 8px;font-size:9px}
+.page{display:none}.page.active{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffdf9ed;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))}
+.nav-inner{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.nav-btn{border:0;background:transparent;color:var(--muted);font-size:10px;padding:5px 2px;border-radius:10px}.nav-btn strong{display:block;font-size:19px;margin-bottom:3px}.nav-btn.active{color:var(--gold);background:#f6eee2}
+.notice{font-size:10px;color:var(--muted);line-height:1.8;margin-top:12px}
+.back{border:0;background:transparent;color:var(--gold);padding:8px 0}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:25px 0 12px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}.products{grid-template-columns:repeat(3,1fr)}.hero{padding:26px}.product-art{height:145px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="mark">چ</div><div><h1>طلاچی</h1><div class="sub">دستیار هوشمند خرید طلا · گالری طلای «چ»</div></div></div>
+  <span class="pill">انتخابی به ظرافت تو ✨</span>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <h2>طلای دلخواهت رو هوشمندانه پیدا کن</h2>
+    <p>بودجه‌ات رو بگو، قیمت رو حساب کن و از ویترین گالری «چ» دیدن کن.</p>
+    <div class="search"><span>⌕</span><input id="searchInput" placeholder="جست‌وجوی انگشتر، گردنبند، گوشواره..." oninput="filterProducts(this.value)"></div>
+  </div>
+  <div class="rate"><div><small>نرخ هر گرم طلای ۱۸ عیار</small><strong id="goldRate">در حال دریافت نرخ…</strong><em id="rateUpdated">منبع نرخ: فایل نرخ ماشین‌حساب گالری چ</em></div><span>💛</span></div>
+  <div class="section"><div class="section-head"><h3>دسترسی سریع</h3><span class="hint">خدمات طلاچی</span></div>
+    <div class="grid">
+      <button class="tile" onclick="showPage('budget')"><div class="ico">💰</div><b>طلا با بودجه من</b><span>ببین با بودجه‌ات چه انتخابی داری</span></button>
+      <button class="tile" onclick="showPage('calculator')"><div class="ico">🧮</div><b>محاسبه قیمت</b><span>وزن و اجرت را وارد کن</span></button>
+      <button class="tile" onclick="showPage('catalog')"><div class="ico">💍</div><b>ویترین طلا</b><span>دیدن دسته‌بندی محصولات</span></button>
+      <button class="tile" onclick="showPage('gift')"><div class="ico">🎁</div><b>کادویاب</b><span>پیشنهاد هدیه بر اساس بودجه</span></button>
+    </div>
+  </div>
+  <div class="section"><div class="section-head"><h3>از ویترین گالری چ</h3><button class="back" onclick="showPage('catalog')">مشاهده همه ←</button></div><div class="products" id="homeProducts"></div></div>
+  <p class="notice">محصولات این نسخه نمایشی هستند و قیمت یا موجودی قطعی ندارند. برای خرید، موجودی و قیمت نهایی باید توسط گالری تأیید شود.</p>
+</section>
+
+<section id="budget" class="page">
+  <button class="back" onclick="showPage('home')">← بازگشت</button><div class="section-head"><h3>طلا با بودجه من</h3><span class="hint">بودجه‌یار</span></div>
+  <div class="panel">
+    <p class="hint">بودجه‌ات را به تومان وارد کن تا وزن تقریبی طلای قابل خرید محاسبه شود.</p>
+    <div class="field"><label>بودجه (تومان)</label><input id="budgetAmount" type="number" min="1" placeholder="مثلاً ۲۰۰۰۰۰۰۰"></div>
+    <div class="field"><label>اجرت تقریبی (درصد)</label><input id="budgetWage" type="number" min="0" step="0.1" value="7"></div>
+    <button class="btn" onclick="calculateBudget()">محاسبه بودجه من</button>
+    <div id="budgetResult" class="result" hidden></div>
+    <p class="notice">این محاسبه تخمینی است و هزینه‌های احتمالی دیگر یا تفاوت قیمت محصول را شامل نمی‌شود.</p>
+  </div>
+</section>
+
+<section id="calculator" class="page">
+  <button class="back" onclick="showPage('home')">← بازگشت</button><div class="section-head"><h3>محاسبه قیمت طلا</h3><span class="hint">نرخ روز + اجرت</span></div>
+  <div class="panel">
+    <div class="field"><label>وزن طلا (گرم)</label><input id="calcWeight" type="number" min="0.001" step="0.001" placeholder="مثلاً ۲٫۳۵۰"></div>
+    <div class="field"><label>اجرت (درصد)</label><input id="calcWage" type="number" min="0" step="0.1" value="7"></div>
+    <button class="btn" onclick="calculatePrice()">محاسبه قیمت</button>
+    <div id="calcResult" class="result" hidden></div>
+    <p class="notice">محاسبه این نسخه مطابق فرمول فعلی ماشین‌حساب گالری چ است: اصل طلا به‌علاوه اجرت واردشده؛ سود و مالیات در محاسبه گالری صفر در نظر گرفته شده‌اند. پیش از استفاده تجاری، فرمول و ضوابط روز باید تأیید شوند.</p>
+  </div>
+</section>
+
+<section id="catalog" class="page">
+  <button class="back" onclick="showPage('home')">← بازگشت</button><div class="section-head"><h3>ویترین گالری چ</h3><span class="hint">نمونه دسته‌بندی</span></div>
+  <div class="grid" style="margin-bottom:12px">
+    <button class="tile" onclick="filterCategory('همه')"><div class="ico">✨</div><b>همه محصولات</b></button>
+    <button class="tile" onclick="filterCategory('انگشتر')"><div class="ico">💍</div><b>انگشتر</b></button>
+    <button class="tile" onclick="filterCategory('گردنبند')"><div class="ico">📿</div><b>گردنبند</b></button>
+    <button class="tile" onclick="filterCategory('گوشواره')"><div class="ico">🌼</div><b>گوشواره</b></button>
+  </div>
+  <div class="products" id="catalogProducts"></div>
+</section>
+
+<section id="gift" class="page">
+  <button class="back" onclick="showPage('home')">← بازگشت</button><div class="section-head"><h3>کادویاب طلا</h3><span class="hint">هدیه‌ای به‌یادماندنی</span></div>
+  <div class="panel">
+    <div class="field"><label>مناسبت</label><select id="giftOccasion"><option>تولد</option><option>سالگرد</option><option>ولنتاین</option><option>روز مادر</option><option>هدیه بدون مناسبت</option></select></div>
+    <div class="field"><label>بودجه (تومان)</label><input id="giftBudget" type="number" min="1" placeholder="مثلاً ۱۵۰۰۰۰۰۰"></div>
+    <button class="btn" onclick="giftSuggest()">پیشنهاد هدیه</button>
+    <div id="giftResult" class="result" hidden></div>
+  </div>
+</section>
+</main>
+<footer>گالری طلای «چ» · دوستدار شما: چهرقانی</footer>
+</div>
+
+<nav><div class="nav-inner">
+<button class="nav-btn active" data-page="home" onclick="showPage('home')"><strong>⌂</strong>خانه</button>
+<button class="nav-btn" data-page="catalog" onclick="showPage('catalog')"><strong>◇</strong>ویترین</button>
+<button class="nav-btn" data-page="calculator" onclick="showPage('calculator')"><strong>▦</strong>محاسبه</button>
+<button class="nav-btn" data-page="budget" onclick="showPage('budget')"><strong>♡</strong>بودجه من</button>
+</div></nav>
+
+<script>
+const RATE_URL='https://mehdichehreghani12-png.github.io/gallery-che-calculator/rate.json';
+let goldRate=0;
+const products=[
+ {name:'انگشتر ظریف',category:'انگشتر',weight:'وزن و قیمت پس از تأیید',icon:'💍',desc:'مدل ظریف و روزمره'},
+ {name:'گردنبند مینیمال',category:'گردنبند',weight:'وزن و قیمت پس از تأیید',icon:'📿',desc:'انتخابی ساده و شیک'},
+ {name:'گوشواره گل',category:'گوشواره',weight:'وزن و قیمت پس از تأیید',icon:'🌼',desc:'مناسب هدیه و استفاده روزانه'},
+ {name:'آویز دوست‌داشتنی',category:'گردنبند',weight:'وزن و قیمت پس از تأیید',icon:'✨',desc:'مدلی لطیف و خاص'}
+];
+const toman=n=>Math.round(n).toLocaleString('fa-IR')+' تومان';
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderProducts(list,target){
+ document.getElementById(target).innerHTML=list.map((p,i)=>`<article class="product"><div class="product-art">${p.icon}</div><div class="product-info"><b>${p.name}</b><p>${p.desc}</p><span class="tag">${p.category}</span><p>${p.weight}</p></div></article>`).join('');
+}
+function filterProducts(q){renderProducts(products.filter(p=>(p.name+p.category).includes(q)), 'homeProducts');}
+function filterCategory(cat){renderProducts(cat==='همه'?products:products.filter(p=>p.category===cat),'catalogProducts');}
+async function loadRate(){
+ try{
+  const r=await fetch(RATE_URL+'?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('rate');
+  const d=await r.json(); const value=Number(d.rate);
+  if(!Number.isFinite(value)||value<=0)throw new Error('invalid');
+  goldRate=value;
+  document.getElementById('goldRate').textContent=toman(goldRate);
+  document.getElementById('rateUpdated').textContent='آخرین به‌روزرسانی: '+(d.updated_at||'طبق فایل نرخ');
+ }catch(e){
+  document.getElementById('goldRate').textContent='دریافت نرخ ناموفق بود';
+  document.getElementById('rateUpdated').textContent='برای قیمت دقیق، بعداً دوباره تلاش کنید.';
+ }
+}
+function calculateBudget(){
+ const b=Number(document.getElementById('budgetAmount').value),w=Number(document.getElementById('budgetWage').value);
+ const out=document.getElementById('budgetResult');out.hidden=false;
+ if(!b||b<=0||!goldRate||w<0){out.textContent='بودجه و نرخ روز را بررسی کنید.';return;}
+ const weight=b/(goldRate*(1+w/100));
+ out.innerHTML=`با بودجه <b>${toman(b)}</b> و اجرت فرضی ${w.toLocaleString('fa-IR')}٪، وزن تقریبی قابل خرید حدود <b>${weight.toFixed(3).replace('.', '٫')} گرم</b> است.`;
+}
+function calculatePrice(){
+ const weight=Number(document.getElementById('calcWeight').value),w=Number(document.getElementById('calcWage').value),out=document.getElementById('calcResult');out.hidden=false;
+ if(!weight||weight<=0||w<0||!goldRate){out.textContent='وزن، اجرت یا نرخ روز معتبر نیست.';return;}
+ const gold=weight*goldRate,wage=gold*w/100,total=gold+wage;
+ out.innerHTML=`اصل طلا: <b>${toman(gold)}</b><br>اجرت ${w.toLocaleString('fa-IR')}٪: <b>${toman(wage)}</b><hr>قیمت برآوردی: <b>${toman(total)}</b>`;
+}
+function giftSuggest(){
+ const b=Number(document.getElementById('giftBudget').value),o=document.getElementById('giftOccasion').value,out=document.getElementById('giftResult');out.hidden=false;
+ if(!b||b<=0||!goldRate){out.textContent='بودجه را وارد کنید و از دریافت نرخ روز مطمئن شوید.';return;}
+ const w=b/(goldRate*1.07);
+ out.innerHTML=`برای مناسبت «${o}»، با بودجه ${toman(b)} می‌توانی مدل‌های ظریف با وزن تقریبی تا <b>${w.toFixed(3).replace('.', '٫')} گرم</b> را بررسی کنی. برای پیشنهاد محصول واقعی، ویترین گالری را ببین یا با گالری تماس بگیر.`;
+}
+renderProducts(products,'homeProducts');renderProducts(products,'catalogProducts');loadRate();
+if(window.Eitaa&&window.Eitaa.WebApp){try{window.Eitaa.WebApp.ready();window.Eitaa.WebApp.expand();}catch(e){}}
+</script>
+</body>
+</html>
