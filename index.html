@@ -53,6 +53,7 @@ h1{font-size:23px;margin:0;color:#805b27}
 .product-info{padding:11px}
 .product-info b{font-size:12px}
 .product-info p{font-size:10px;color:var(--muted);margin:6px 0;line-height:1.8}
+.product-action{width:100%;border:0;border-radius:10px;background:#987039;color:#fff;padding:10px 8px;margin-top:8px;font-size:11px;font-weight:bold}
 .tag{display:inline-block;border-radius:20px;background:#f3e9d9;color:#89652e;padding:5px 8px;font-size:9px}
 .page{display:none}
 .page.active{display:block}
@@ -233,18 +234,35 @@ function showPage(id){
 
 function renderProducts(list,target){
  const el=document.getElementById(target);
- el.innerHTML=list.length?list.map(p=>`
+ el.innerHTML=list.length?list.map((p,i)=>`
  <article class="product">
   <div class="product-art">
-   <img src="${p.image}" alt="${p.name}" loading="lazy">
+   <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
   </div>
   <div class="product-info">
    <b>${p.name}</b>
    <p>${p.desc}</p>
    <span class="tag">${p.category}</span>
    <p>قیمت و موجودی: استعلام از گالری</p>
+   <button class="product-action" type="button" data-product-index="${i}">سفارش این محصول</button>
   </div>
  </article>`).join(''):'<p class="notice">در این دسته هنوز محصولی ثبت نشده است.</p>';
+ el.querySelectorAll('[data-product-index]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   const p=list[Number(button.dataset.productIndex)];
+   if(p)openProductOrder(p);
+  });
+ });
+}
+
+function openProductOrder(product){
+ showPage('order');
+ const select=document.getElementById('orderProduct');
+ const options=Array.from(select.options);
+ const matching=options.find(option=>option.value===product.category||option.textContent===product.category);
+ select.value=matching?matching.value:'سایر';
+ document.getElementById('orderDetails').value='محصول انتخابی: '+product.name+'\n'+(product.desc||'')+'\nلطفاً قیمت و موجودی را اعلام کنید.';
+ document.getElementById('orderResult').hidden=true;
 }
 
 function filterProducts(q){
