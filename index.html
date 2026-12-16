@@ -232,18 +232,35 @@ function showPage(id){
  window.scrollTo({top:0,behavior:'smooth'});
 }
 
+function safeText(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function productPriceText(p){
+ const fixed=Number(p.price)||0;
+ if(fixed>0)return 'قیمت ثبت‌شده: '+toman(fixed);
+ const weight=Number(p.weight)||0;
+ const wage=Number(p.wage)||0;
+ if(goldRate>0&&weight>0){
+  const estimate=weight*goldRate*(1+wage/100);
+  return 'قیمت تقریبی: '+toman(estimate);
+ }
+ return 'قیمت و موجودی: استعلام از گالری';
+}
+
 function renderProducts(list,target){
  const el=document.getElementById(target);
  el.innerHTML=list.length?list.map((p,i)=>`
  <article class="product">
   <div class="product-art">
-   <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+   <img src="${safeText(p.image)}" alt="${safeText(p.name)}" loading="lazy" onerror="this.style.display='none'">
   </div>
   <div class="product-info">
-   <b>${p.name}</b>
-   <p>${p.desc}</p>
-   <span class="tag">${p.category}</span>
-   <p>قیمت و موجودی: استعلام از گالری</p>
+   <b>${safeText(p.name)}</b>
+   <p>${safeText(p.desc)}</p>
+   <span class="tag">${safeText(p.category)}</span>
+   ${Number(p.weight)>0?'<p>وزن: '+Number(p.weight).toLocaleString('fa-IR')+' گرم</p>':''}
+   <p>${productPriceText(p)}</p>
    <button class="product-action" type="button" data-product-index="${i}">سفارش این محصول</button>
   </div>
  </article>`).join(''):'<p class="notice">در این دسته هنوز محصولی ثبت نشده است.</p>';
@@ -286,6 +303,8 @@ async function loadRate(){
   goldRate=value;
   rateElement.textContent=toman(goldRate);
   updatedElement.textContent='آخرین به‌روزرسانی: '+(data.updated_at||'طبق فایل نرخ');
+  renderProducts(products,'homeProducts');
+  renderProducts(products,'catalogProducts');
  }catch(error){
   console.error('Gold rate error:',error);
   rateElement.textContent='دریافت نرخ ناموفق بود';
