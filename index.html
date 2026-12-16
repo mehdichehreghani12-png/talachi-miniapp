@@ -444,12 +444,15 @@ function prepareOrder(){
  const details=document.getElementById('orderDetails').value.trim();
  const out=document.getElementById('orderResult');
  out.hidden=false;
- if(!name||!details){
-  out.textContent='لطفاً نام و توضیحات مدل دلخواه را وارد کن.';
-  return;
- }
- window.orderMessage=`سلام، برای گالری طلای چ درخواست سفارش دارم.\nنام: ${name}\nمحصول: ${product}\nبودجه: ${budget?Number(budget).toLocaleString('fa-IR')+' تومان':'تعیین نشده'}\nتوضیحات: ${details}`;
- out.innerHTML=`درخواستت آماده شد. می‌توانی آن را مستقیم از منوی اشتراک‌گذاری گوشی برای ایتا بفرستی.<button class="btn" style="margin-top:10px" onclick="shareOrder()">ارسال درخواست از گوشی</button><button class="btn" style="margin-top:8px;background:#eee4d5;color:#6c512d" onclick="copyOrder()">کپی متن درخواست</button><a class="action-link" href="${EITAA_CHANNEL}" target="_blank">رفتن به کانال گالری چ</a>`;
+ if(!name||!details){out.textContent='لطفاً نام و توضیحات مدل دلخواه را وارد کن.';return;}
+ const requestId='TC-'+Date.now().toString(36).toUpperCase();
+ window.orderMessage=`سلام، برای گالری طلای چ درخواست سفارش دارم.\nکد درخواست: ${requestId}\nنام: ${name}\nمحصول: ${product}\nبودجه: ${budget?Number(budget).toLocaleString('fa-IR')+' تومان':'تعیین نشده'}\nتوضیحات: ${details}\n\nلطفاً قیمت و موجودی نهایی را اعلام کنید.`;
+ try{
+  const drafts=JSON.parse(localStorage.getItem('talachi_order_drafts')||'[]');
+  drafts.unshift({id:requestId,date:new Date().toISOString(),message:window.orderMessage});
+  localStorage.setItem('talachi_order_drafts',JSON.stringify(drafts.slice(0,10)));
+ }catch(e){}
+ out.innerHTML=`<b>درخواست آماده شد 🌷</b><br>کد درخواست: <b>${requestId}</b><br>این کد را برای پیگیری نگه دار. درخواست هنوز به گالری ارسال نشده؛ دکمه ارسال را بزن.<button class="btn" style="margin-top:10px" onclick="shareOrder()">ارسال درخواست از گوشی</button><button class="btn" style="margin-top:8px;background:#eee4d5;color:#6c512d" onclick="copyOrder()">کپی متن درخواست</button><a class="action-link" href="${EITAA_CHANNEL}" target="_blank" rel="noopener">رفتن به کانال گالری چ</a>`;
 }
 
 async function shareOrder(){
