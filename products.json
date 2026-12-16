@@ -1,0 +1,32 @@
+[
+  {
+    "name": "انگشتر طلای رنگی",
+    "category": "انگشتر",
+    "image": "ring.webp",
+    "desc": "انگشتر طلای ظریف با نگین‌های رنگی",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "گوشواره طلایی آویز",
+    "category": "گوشواره",
+    "image": "earrings.webp",
+    "desc": "گوشواره حلقه‌ای با آویز ظریف",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "گردنبند و دستبند شبدر",
+    "category": "گردنبند",
+    "image": "necklace-bracelet.webp",
+    "desc": "ست ظریف با طرح شبدر سبز",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  }
+]
