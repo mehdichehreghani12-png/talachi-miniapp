@@ -190,6 +190,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px 0 12px;l
   <button class="btn" onclick="prepareOrder()">آماده‌سازی درخواست</button>
   <div id="orderResult" class="result" hidden></div>
   <p class="notice">این بخش فعلاً متن درخواست را آماده می‌کند؛ سفارش قطعی پس از هماهنگی و تأیید گالری انجام می‌شود.</p>
+  <div class="section"><div class="section-head"><h3>پیش‌نویس‌های اخیر من</h3></div><div id="orderDrafts" class="result">هنوز درخواستی ذخیره نشده است.</div></div>
  </div>
 </section>
 
@@ -437,6 +438,15 @@ function giftSuggest(){
  out.innerHTML=`برای مناسبت «${o}»، با بودجه ${toman(b)} می‌توانی مدل‌های ظریف با وزن تقریبی تا <b>${weight.toFixed(3).replace('.', '٫')} گرم</b> را بررسی کنی.`;
 }
 
+function renderOrderDrafts(){
+ const box=document.getElementById('orderDrafts');if(!box)return;
+ let drafts=[];try{drafts=JSON.parse(localStorage.getItem('talachi_order_drafts')||'[]')}catch(e){}
+ if(!drafts.length){box.textContent='هنوز پیش‌نویسی ذخیره نشده است.';return;}
+ box.innerHTML=drafts.slice(0,10).map((d,i)=>`<div style="padding:8px 0;border-bottom:1px solid #eadfce"><b>${safeText(d.id)}</b><br><small>${new Date(d.date).toLocaleString('fa-IR')}</small><button class="product-action" style="margin-top:6px" onclick="copyDraft(${i})">کپی دوباره درخواست</button></div>`).join('');
+}
+function copyDraft(index){
+ try{const drafts=JSON.parse(localStorage.getItem('talachi_order_drafts')||'[]');if(drafts[index]){window.orderMessage=drafts[index].message;copyOrder();}}catch(e){}
+}
 function prepareOrder(){
  const name=document.getElementById('customerName').value.trim();
  const product=document.getElementById('orderProduct').value;
@@ -501,6 +511,7 @@ async function loadProducts(){
  renderProducts(products,'catalogProducts');
  renderProducts(favoriteProducts(),'favoriteProducts');
 }
+renderOrderDrafts();
 loadProducts();
 loadRate();
 setInterval(loadRate,5*60*1000);
