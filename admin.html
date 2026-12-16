@@ -197,9 +197,23 @@ function render(){
  ${p.image?'<img src="'+safe(p.image)+'" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:8px">':''}
  <div><b>${safe(p.name)}</b><br><small>${safe(p.category||'')} | ${Number(p.weight)||0} گرم | اجرت ${Number(p.wage)||0}%</small></div>
  </div>
+ <div style="display:flex;flex-direction:column;gap:4px">
+ <button class="secondary" onclick="editProduct(${i})">ویرایش</button>
+ <button class="secondary" onclick="toggleProduct(${i})">${p.active===false?'فعال‌سازی':'ناموجود کردن'}</button>
  <button class="secondary" onclick="removeProduct(${i})">حذف</button>
+ </div>
  </div>`).join('');
 }
+function editProduct(i){
+ const p=products[i];if(!p)return;
+ const name=prompt('نام محصول:',p.name||'');if(name===null)return;
+ const weight=prompt('وزن به گرم:',String(p.weight||0));if(weight===null)return;
+ const wage=prompt('اجرت درصد:',String(p.wage||0));if(wage===null)return;
+ const price=prompt('قیمت ثابت به تومان (برای محاسبه خودکار صفر بماند):',String(p.price||0));if(price===null)return;
+ const desc=prompt('توضیحات محصول:',p.desc||'');if(desc===null)return;
+ p.name=name.trim()||p.name;p.weight=Math.max(0,Number(weight)||0);p.wage=Math.max(0,Number(wage)||0);p.price=Math.max(0,Number(price)||0);p.desc=desc.trim();save();
+}
+function toggleProduct(i){if(!products[i])return;products[i].active=products[i].active===false?true:false;save()}
 function removeProduct(i){products.splice(i,1);save()}
 function save(){localStorage.setItem('talachi_admin_products',JSON.stringify(products));localStorage.setItem('talachi_catalog_dirty','1');render()}
 function clearAll(){
