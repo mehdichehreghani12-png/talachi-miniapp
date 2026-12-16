@@ -217,7 +217,7 @@ const RATE_URL='https://raw.githubusercontent.com/mehdichehreghani12-png/gallery
 const EITAA_CHANNEL='https://eitaa.com/joinchat/264701360C0f718d6342';
 let goldRate=0;
 
-const products=[
+let products=[
  {name:'انگشتر طلای رنگی',category:'انگشتر',image:'ring.webp',desc:'انگشتر طلای ظریف با نگین‌های رنگی'},
  {name:'گوشواره طلایی آویز',category:'گوشواره',image:'earrings.webp',desc:'گوشواره حلقه‌ای با آویز ظریف'},
  {name:'گردنبند و دستبند شبدر',category:'گردنبند',image:'necklace-bracelet.webp',desc:'ست ظریف با طرح شبدر سبز'}
@@ -347,8 +347,22 @@ function fallbackCopy(){
  area.remove();
 }
 
-renderProducts(products,'homeProducts');
-renderProducts(products,'catalogProducts');
+async function loadProducts(){
+ try{
+  const response=await fetch('products.json?t='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('products.json unavailable');
+  const list=await response.json();
+  if(!Array.isArray(list))throw new Error('Invalid product list');
+  products=list.filter(p=>p&&p.name&&p.category&&p.image).map(p=>({
+   name:String(p.name),category:String(p.category),image:String(p.image),
+   desc:String(p.desc||''),weight:Number(p.weight)||0,wage:Number(p.wage)||0,
+   price:Number(p.price)||0,active:p.active!==false
+  })).filter(p=>p.active);
+ }catch(error){console.warn('Using built-in catalog:',error);}
+ renderProducts(products,'homeProducts');
+ renderProducts(products,'catalogProducts');
+}
+loadProducts();
 loadRate();
 setInterval(loadRate,5*60*1000);
 
