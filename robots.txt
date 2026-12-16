@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mehdichehreghani12-png.github.io/talachi-miniapp/sitemap.xml
