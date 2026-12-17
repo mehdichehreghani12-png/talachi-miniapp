@@ -260,6 +260,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px 0 12px;l
 const RATE_URL='https://raw.githubusercontent.com/mehdichehreghani12-png/gallery-che-calculator/main/rate.json';
 const EITAA_CHANNEL='https://eitaa.com/joinchat/264701360C0f718d6342';
 let goldRate=0;
+let activeCategory='همه';
 let favoriteIds=loadFavorites();
 
 function loadFavorites(){
@@ -279,7 +280,7 @@ function toggleFavorite(key){
  favoriteIds=favoriteIds.includes(key)?favoriteIds.filter(x=>x!==key):[...favoriteIds,key];
  saveFavorites();
  renderProducts(products,'homeProducts');
- renderProducts(products,'catalogProducts');
+ filterCategory(activeCategory);
 }
 
 let products=[
@@ -409,6 +410,7 @@ function updateCategoryCounts(){
  defs.forEach(([cat,id])=>{const el=document.getElementById('count-'+id);if(el)el.textContent=(cat==='همه'?products.length:products.filter(p=>categoryMatches(p.category,cat)).length)+' محصول';});
 }
 function filterCategory(cat){
+ activeCategory=cat;
  document.querySelectorAll('.category-tile').forEach(button=>button.classList.toggle('active',button.dataset.category===cat));
  renderProducts(cat==='همه'?products:products.filter(p=>categoryMatches(p.category,cat)),'catalogProducts');
 }
@@ -426,7 +428,7 @@ async function loadRate(){
   rateElement.textContent=toman(goldRate);
   updatedElement.textContent='آخرین به‌روزرسانی: '+(data.updated_at||'طبق فایل نرخ');
   renderProducts(products,'homeProducts');
-  renderProducts(products,'catalogProducts');
+  filterCategory(activeCategory);
  }catch(error){
   console.error('Gold rate error:',error);
   rateElement.textContent='دریافت نرخ ناموفق بود';
