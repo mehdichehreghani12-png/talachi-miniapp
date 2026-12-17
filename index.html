@@ -155,19 +155,21 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px 0 12px;l
 <section id="catalog" class="page">
  <button class="back" onclick="showPage('home')">← بازگشت</button>
  <div class="section-head"><h3>ویترین گالری چ</h3></div>
- <div class="grid" style="margin-bottom:13px">
-  <button class="tile" onclick="filterCategory('همه')"><div class="ico">✨</div><b>همه محصولات</b></button>
-  <button class="tile" onclick="filterCategory('انگشتر')"><div class="ico">💍</div><b>انگشتر</b></button>
-  <button class="tile" onclick="filterCategory('گردنبند')"><div class="ico">📿</div><b>گردنبند</b></button>
-  <button class="tile" onclick="filterCategory('گوشواره')"><div class="ico">🌼</div><b>گوشواره</b></button>
-  <button class="tile" onclick="filterCategory('نیم‌ست')"><div class="ico">💎</div><b>نیم‌ست</b></button>
-  <button class="tile" onclick="filterCategory('سرویس')"><div class="ico">👑</div><b>سرویس</b></button>
-  <button class="tile" onclick="filterCategory('النگو')"><div class="ico">⭕</div><b>النگو</b></button>
-  <button class="tile" onclick="filterCategory('دستبند')"><div class="ico">✨</div><b>دستبند</b></button>
-  <button class="tile" onclick="filterCategory('کارکرده')"><div class="ico">♻️</div><b>طلای کارکرده</b></button>
- </div>
+ <div class="grid" id="categoryFilters" style="margin-bottom:13px">
+<button class="tile category-tile active" data-category="همه" onclick="filterCategory('همه')"><div class="ico">✨</div><b>همه محصولات</b><span class="category-count" id="count-all"></span></button>
+<button class="tile category-tile" data-category="انگشتر" onclick="filterCategory('انگشتر')"><div class="ico">💍</div><b>انگشتر</b><span class="category-count" id="count-ring"></span></button>
+<button class="tile category-tile" data-category="گردنبند" onclick="filterCategory('گردنبند')"><div class="ico">📿</div><b>گردنبند</b><span class="category-count" id="count-necklace"></span></button>
+<button class="tile category-tile" data-category="گوشواره" onclick="filterCategory('گوشواره')"><div class="ico">🌼</div><b>گوشواره</b><span class="category-count" id="count-earrings"></span></button>
+<button class="tile category-tile" data-category="نیم‌ست" onclick="filterCategory('نیم‌ست')"><div class="ico">💎</div><b>نیم‌ست</b><span class="category-count" id="count-set"></span></button>
+<button class="tile category-tile" data-category="سرویس" onclick="filterCategory('سرویس')"><div class="ico">👑</div><b>سرویس</b><span class="category-count" id="count-service"></span></button>
+<button class="tile category-tile" data-category="النگو" onclick="filterCategory('النگو')"><div class="ico">⭕</div><b>النگو</b><span class="category-count" id="count-bangle"></span></button>
+<button class="tile category-tile" data-category="دستبند" onclick="filterCategory('دستبند')"><div class="ico">✨</div><b>دستبند</b><span class="category-count" id="count-bracelet"></span></button>
+<button class="tile category-tile" data-category="کارکرده" onclick="filterCategory('کارکرده')"><div class="ico">♻️</div><b>طلای کارکرده</b><span class="category-count" id="count-used"></span></button>
+</div>
  <div class="products" id="catalogProducts"></div>
 </section>
+
+<section id="productDetail" class="page"><button class="back" onclick="showPage('catalog')">← بازگشت به ویترین</button><div id="productDetailContent"></div></section>
 
 <section id="gift" class="page">
  <button class="back" onclick="showPage('home')">← بازگشت</button>
