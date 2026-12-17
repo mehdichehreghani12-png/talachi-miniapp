@@ -129,5 +129,95 @@
     "wage": 0,
     "price": 0,
     "active": true
+  },
+  {
+    "name": "انگشتر طلای نگین رنگی",
+    "category": "انگشتر",
+    "image": "ring-04.webp",
+    "desc": "انگشتر طلای طرح بافت با نگین‌های رنگی",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "انگشتر پاپیونی",
+    "category": "انگشتر",
+    "image": "ring-05.webp",
+    "desc": "انگشتر طلای ظریف با طرح پاپیون و نگین رنگی",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "انگشتر طلای پیچ‌دار",
+    "category": "انگشتر",
+    "image": "ring-06.webp",
+    "desc": "انگشتر طلای دو تکه با طراحی پیچشی و نگین‌های رنگی",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "انگشتر قلب قفل‌دار",
+    "category": "انگشتر",
+    "image": "ring-07.webp",
+    "desc": "انگشتر طلای طرح قلب و قفل",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "انگشتر نگین‌دار سلطنتی",
+    "category": "انگشتر",
+    "image": "ring-08.webp",
+    "desc": "انگشتر طلای نگین‌دار با طراحی پرجزئیات",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "انگشتر طلای چند ردیفه",
+    "category": "انگشتر",
+    "image": "ring-09.webp",
+    "desc": "انگشتر طلای ساده و شیک با ردیف‌های موازی",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "انگشتر طلای چندلایه",
+    "category": "انگشتر",
+    "image": "ring-10.webp",
+    "desc": "انگشتر طلای چندلایه با ترکیب رنگی و نگین‌کاری",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "انگشتر طلای موجی",
+    "category": "انگشتر",
+    "image": "ring-11.webp",
+    "desc": "انگشتر طلای ظریف با طراحی موجی و نگین‌های درخشان",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "انگشتر طلای بیضی نگین‌دار",
+    "category": "انگشتر",
+    "image": "ring-12.webp",
+    "desc": "انگشتر طلای چند ردیفه با قاب بیضی و نگین‌های درخشان",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
   }
 ]
