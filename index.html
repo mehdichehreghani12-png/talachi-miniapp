@@ -312,44 +312,65 @@ function productPriceText(p){
  return 'قیمت و موجودی: استعلام از گالری';
 }
 
+function stockMarkup(p){
+ if(p.available===true)return '<span class="stock available">موجود</span>';
+ if(p.available===false)return '<span class="stock unavailable">ناموجود</span>';
+ return '<span class="stock unknown">استعلام موجودی</span>';
+}
 function renderProducts(list,target){
  const el=document.getElementById(target);
+ if(!el)return;
  el.innerHTML=list.length?list.map((p,i)=>{
   const key=productKey(p);
   const isSaved=favoriteIds.includes(key);
   return `
  <article class="product">
-  <div class="product-art">
+  <div class="product-art" data-view-index="${i}" role="button" tabindex="0" aria-label="مشاهده ${safeText(p.name)}">
    <img src="${safeText(p.image)}" alt="${safeText(p.name)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;image-fallback&quot;>چ<br><small>گالری طلای چ</small></div>'">
   </div>
   <div class="product-info">
-   <b>${safeText(p.name)}</b>
+   <b data-view-index="${i}" style="cursor:pointer">${safeText(p.name)}</b><br>
+   ${stockMarkup(p)}
    <p>${safeText(p.desc)}</p>
    <span class="tag">${safeText(p.category)}</span>
    ${Number(p.weight)>0?'<p>وزن: '+Number(p.weight).toLocaleString('fa-IR')+' گرم</p>':''}
    <p>${productPriceText(p)}</p>
-   <button class="product-action" type="button" data-product-index="${i}">سفارش این محصول</button>
+   <button class="btn-secondary" style="width:100%;margin-top:7px" type="button" data-view-index="${i}">مشاهده جزئیات</button>
+   <button class="product-action" type="button" data-product-index="${i}">درخواست این محصول</button>
    <div class="product-tools">
     <button type="button" data-favorite-key="${encodeURIComponent(key)}" class="${isSaved?'saved':''}">${isSaved?'♥ ذخیره شد':'♡ پسندیدم'}</button>
     <button type="button" data-share-index="${i}">اشتراک‌گذاری</button>
    </div>
   </div>
  </article>`;
- }).join(''):'<p class="notice">هنوز محصولی در این بخش ثبت نشده است.</p>';
+ }).join(''):'<p class="notice">در این دسته هنوز محصولی ثبت نشده است.</p>';
+ el.querySelectorAll('[data-view-index]').forEach(button=>{
+  const open=()=>showProductDetails(list[Number(button.dataset.viewIndex)]);
+  button.addEventListener('click',open);
+  if(button.tagName!=='BUTTON')button.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+ });
  el.querySelectorAll('[data-product-index]').forEach(button=>{
-  button.addEventListener('click',()=>{
-   const p=list[Number(button.dataset.productIndex)];
-   if(p)openProductOrder(p);
-  });
+  button.addEventListener('click',()=>{const p=list[Number(button.dataset.productIndex)];if(p)openProductOrder(p);});
  });
- el.querySelectorAll('[data-favorite-key]').forEach(button=>{
-  button.addEventListener('click',()=>toggleFavorite(decodeURIComponent(button.dataset.favoriteKey)));
- });
- el.querySelectorAll('[data-share-index]').forEach(button=>{
-  button.addEventListener('click',()=>shareProduct(list[Number(button.dataset.shareIndex)]));
- });
+ el.querySelectorAll('[data-favorite-key]').forEach(button=>button.addEventListener('click',()=>toggleFavorite(decodeURIComponent(button.dataset.favoriteKey))));
+ el.querySelectorAll('[data-share-index]').forEach(button=>button.addEventListener('click',()=>shareProduct(list[Number(button.dataset.shareIndex)])));
 }
-
+function showProductDetails(product){
+ if(!product)return;
+ const box=document.getElementById('productDetailContent');
+ box.innerHTML=`<article class="product-detail">
+ <img src="${safeText(product.image)}" alt="${safeText(product.name)}" onerror="this.outerHTML='<div class=&quot;image-fallback&quot;>چ<br><small>گالری طلای چ</small></div>'">
+ <div class="detail-content"><span class="tag">${safeText(product.category)}</span><h3>${safeText(product.name)}</h3>${stockMarkup(product)}
+ <p style="line-height:2;color:var(--muted);font-size:12px">${safeText(product.desc||'برای دریافت اطلاعات بیشتر با گالری هماهنگ کنید.')}</p>
+ <div class="detail-row"><span>وزن</span><b>${Number(product.weight)>0?Number(product.weight).toLocaleString('fa-IR')+' گرم':'پس از استعلام'}</b></div>
+ <div class="detail-row"><span>اجرت</span><b>${Number(product.wage)>0?Number(product.wage).toLocaleString('fa-IR')+'٪':'پس از استعلام'}</b></div>
+ <div class="detail-row"><span>قیمت</span><b>${safeText(productPriceText(product))}</b></div>
+ <div class="detail-actions"><button class="btn" id="detailOrderButton">درخواست این محصول</button><button class="btn-secondary" id="detailShareButton">اشتراک‌گذاری محصول</button></div>
+ <p class="notice">قیمت و موجودی نهایی پیش از پرداخت توسط گالری تأیید می‌شود.</p></div></article>`;
+ document.getElementById('detailOrderButton').addEventListener('click',()=>openProductOrder(product));
+ document.getElementById('detailShareButton').addEventListener('click',()=>shareProduct(product));
+ showPage('productDetail');
+}
 async function shareProduct(product){
  if(!product)return;
  const text='از ویترین گالری طلای چ این مدل را ببین:\n'+product.name+'\n'+(product.desc||'')+'\n'+location.href;
@@ -365,7 +386,8 @@ function openProductOrder(product){
  showPage('order');
  const select=document.getElementById('orderProduct');
  const options=Array.from(select.options);
- const matching=options.find(option=>option.value===product.category||option.textContent===product.category);
+ const categoryValue=product.category==='کارکرده'?'طلای کارکرده':product.category;
+ const matching=options.find(option=>option.value===categoryValue||option.textContent===categoryValue);
  select.value=matching?matching.value:'سایر';
  document.getElementById('orderDetails').value='محصول انتخابی: '+product.name+'\n'+(product.desc||'')+'\nلطفاً قیمت و موجودی را اعلام کنید.';
  document.getElementById('orderResult').hidden=true;
@@ -376,8 +398,19 @@ function filterProducts(q){
  renderProducts(products.filter(p=>(p.name+' '+p.category+' '+p.desc).toLowerCase().includes(term)),'homeProducts');
 }
 
+function categoryMatches(value,selected){
+ const c=String(value||'').trim().replace(/\s+/g,' ');
+ if(selected==='کارکرده')return c==='کارکرده'||c==='طلای کارکرده';
+ if(selected==='نیم‌ست')return c==='نیم‌ست'||c==='نیم ست';
+ return c===selected;
+}
+function updateCategoryCounts(){
+ const defs=[['همه','all'],['انگشتر','ring'],['گردنبند','necklace'],['گوشواره','earrings'],['نیم‌ست','set'],['سرویس','service'],['النگو','bangle'],['دستبند','bracelet'],['کارکرده','used']];
+ defs.forEach(([cat,id])=>{const el=document.getElementById('count-'+id);if(el)el.textContent=(cat==='همه'?products.length:products.filter(p=>categoryMatches(p.category,cat)).length)+' محصول';});
+}
 function filterCategory(cat){
- renderProducts(cat==='همه'?products:products.filter(p=>p.category===cat),'catalogProducts');
+ document.querySelectorAll('.category-tile').forEach(button=>button.classList.toggle('active',button.dataset.category===cat));
+ renderProducts(cat==='همه'?products:products.filter(p=>categoryMatches(p.category,cat)),'catalogProducts');
 }
 
 async function loadRate(){
@@ -519,12 +552,14 @@ async function loadProducts(){
   products=list.filter(p=>p&&p.name&&p.category&&p.image).map(p=>({
    name:String(p.name),category:String(p.category),image:String(p.image),
    desc:String(p.desc||''),weight:Number(p.weight)||0,wage:Number(p.wage)||0,
-   price:Number(p.price)||0,active:p.active!==false
+   price:Number(p.price)||0,available:typeof p.available==='boolean'?p.available:null,active:p.active!==false
   })).filter(p=>p.active);
  }catch(error){console.warn('Using built-in catalog:',error);}
  renderProducts(products,'homeProducts');
  renderProducts(products,'catalogProducts');
  renderProducts(favoriteProducts(),'favoriteProducts');
+ updateCategoryCounts();
+ filterCategory('همه');
 }
 renderOrderDrafts();
 loadProducts();
