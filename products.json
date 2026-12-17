@@ -1,3 +1,4 @@
+
 [
   {
     "name": "انگشتر طلای رنگی",
@@ -24,6 +25,106 @@
     "category": "گردنبند",
     "image": "necklace-bracelet.webp",
     "desc": "ست ظریف با طرح شبدر سبز",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "گوشواره ستاره‌ای",
+    "category": "گوشواره",
+    "image": "earrings-star.webp",
+    "desc": "گوشواره طلا با طرح ستاره",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "دستبند گل",
+    "category": "دستبند",
+    "image": "bracelet-flower.webp",
+    "desc": "دستبند طلا با طرح گل",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "دستبند برگ",
+    "category": "دستبند",
+    "image": "bracelet-leaf.webp",
+    "desc": "دستبند طلا با طرح برگ",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "دستبند قطره‌ای",
+    "category": "دستبند",
+    "image": "bracelet-drops.webp",
+    "desc": "دستبند طلای ظریف با طرح قطره",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "گردنبند یاقوتی",
+    "category": "گردنبند",
+    "image": "necklace-ruby.webp",
+    "desc": "گردنبند طلا با نگین قرمز",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "دستبند سنجاب",
+    "category": "دستبند",
+    "image": "bracelet-squirrel.webp",
+    "desc": "دستبند طلا با طرح سنجاب",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "گوشواره قلبی",
+    "category": "گوشواره",
+    "image": "earrings-heart.webp",
+    "desc": "گوشواره طلا با طرح قلب",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "گوشواره دو حلقه",
+    "category": "گوشواره",
+    "image": "earrings-double-circle.webp",
+    "desc": "گوشواره طلا با طرح دو حلقه",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "گردنبند سنگ مشکی",
+    "category": "گردنبند",
+    "image": "necklace-black-stones.webp",
+    "desc": "گردنبند طلا با سنگ‌های مشکی",
+    "weight": 0,
+    "wage": 0,
+    "price": 0,
+    "active": true
+  },
+  {
+    "name": "دستبند آویزدار",
+    "category": "دستبند",
+    "image": "bracelet-pendant.webp",
+    "desc": "دستبند طلا با آویز ظریف",
     "weight": 0,
     "wage": 0,
     "price": 0,
