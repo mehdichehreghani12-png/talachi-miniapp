@@ -65,7 +65,7 @@ function panel() {
   <div class="card"><h3>محصولات ثبت‌شده</h3><div id="items" class="muted">در حال دریافت...</div><button class="alt" onclick="load()">به‌روزرسانی فهرست</button><button class="alt" onclick="logout()">خروج امن</button></div></div></main>
   <script>
   const $=id=>document.getElementById(id);
-  document.addEventListener("DOMContentLoaded",()=>{$("loginBtn").addEventListener("click",doLogin);$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")login()})});
+  document.addEventListener("DOMContentLoaded",()=>{$("loginBtn").addEventListener("click",doLogin);$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()})});
   async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'خطا در ارتباط با سرور');return d}
   async function doLogin(){ $('loginMsg').textContent='در حال بررسی...';try{await api('/api/login',{method:'POST',body:JSON.stringify({password:$('pw').value})});$('loginPanel').hidden=true;$('app').hidden=false;load()}catch(e){$('loginMsg').textContent=e.message}}
   async function logout(){await api('/api/logout',{method:'POST'});location.reload()}
