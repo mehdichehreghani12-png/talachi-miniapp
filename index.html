@@ -82,7 +82,36 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#fffdf9ed;border-top:1px s
 .action-link{display:block;text-decoration:none;text-align:center;background:#eee4d5;color:#6c512d;border-radius:12px;padding:13px;margin-top:10px;font-weight:bold}
 footer{text-align:center;color:var(--muted);font-size:10px;padding:25px 0 12px;line-height:2}footer a{color:var(--gold);text-decoration:none;margin:0 6px}.image-fallback{height:100%;min-height:145px;display:grid;place-content:center;text-align:center;color:#987039;font-size:42px;font-weight:bold;background:linear-gradient(145deg,#f8edda,#fffaf1)}.image-fallback small{font-size:10px;font-weight:normal;color:#897b6a}
 @media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}.products{grid-template-columns:repeat(3,1fr)}.product-art{height:190px}}
-.stock{display:inline-flex;align-items:center;gap:5px;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:bold;margin:6px 0 2px}.stock:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.stock.available{background:#e5f3e9;color:#187344}.stock.unavailable{background:#fbe8e8;color:#b43e43}.stock.unknown{background:#f7f0df;color:#8a682b}.category-count{display:block;color:var(--muted);font-size:10px;margin-top:5px}.category-tile.active{background:#e8f0e9;border-color:#9bb9a5;box-shadow:inset 0 0 0 1px #9bb9a5}.product-detail{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}.product-detail img{width:100%;max-height:360px;object-fit:contain;background:#f5f0e6;display:block}.detail-content{padding:16px}.detail-content h3{margin:0 0 8px;color:var(--emerald);font-size:18px}.detail-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.detail-row span{color:var(--muted)}.detail-actions{display:grid;gap:8px;margin-top:14px}.btn-secondary{border:1px solid var(--emerald);border-radius:12px;background:#fff;color:var(--emerald);padding:12px;font-weight:bold}@media(min-width:600px){.product-detail{display:grid;grid-template-columns:1fr 1fr}.product-detail img{height:100%;max-height:480px}}</style>
+.stock{display:inline-flex;align-items:center;gap:5px;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:bold;margin:6px 0 2px}.stock:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.stock.available{background:#e5f3e9;color:#187344}.stock.unavailable{background:#fbe8e8;color:#b43e43}.stock.unknown{background:#f7f0df;color:#8a682b}.category-count{display:block;color:var(--muted);font-size:10px;margin-top:5px}.category-tile.active{background:#e8f0e9;border-color:#9bb9a5;box-shadow:inset 0 0 0 1px #9bb9a5}.product-detail{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}.product-detail img{width:100%;max-height:360px;object-fit:contain;background:#f5f0e6;display:block}.detail-content{padding:16px}.detail-content h3{margin:0 0 8px;color:var(--emerald);font-size:18px}.detail-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.detail-row span{color:var(--muted)}.detail-actions{display:grid;gap:8px;margin-top:14px}.btn-secondary{border:1px solid var(--emerald);border-radius:12px;background:#fff;color:var(--emerald);padding:12px;font-weight:bold}@media(min-width:600px){.product-detail{display:grid;grid-template-columns:1fr 1fr}.product-detail img{height:100%;max-height:480px}}
+.story-section{margin-top:18px}
+.story-list{display:flex;gap:13px;overflow-x:auto;padding:5px 2px 12px;scrollbar-width:none}
+.story-list::-webkit-scrollbar{display:none}
+.story-bubble{flex:0 0 76px;width:76px;border:0;background:transparent;padding:0;color:var(--ink);text-align:center}
+.story-ring{width:68px;height:68px;padding:3px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#d9ad54,#8b5a24,#e8c879);display:block}
+.story-ring img,.story-ring .story-initial{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#f5e9d8}
+.story-initial{display:grid;place-items:center;color:#8b672f;font-size:25px;font-weight:bold}
+.story-caption{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
+.story-date{font-size:10px;color:#e8e1d2;margin-top:8px}
+.story-viewer{position:fixed;inset:0;z-index:30;background:#080b09ed;display:none;align-items:center;justify-content:center;padding:12px}
+.story-viewer.open{display:flex}
+.story-frame{position:relative;width:min(100%,430px);height:min(92dvh,780px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#173e32,#090d0b);color:white;display:flex;flex-direction:column;box-shadow:0 20px 70px #0009}
+.story-progress{height:3px;background:#ffffff55;margin:10px 12px 0;border-radius:5px;overflow:hidden}
+.story-progress span{display:block;height:100%;width:100%;background:#fff}
+.story-top{display:flex;align-items:center;gap:9px;padding:12px 14px}
+.story-top img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid #e6c77e}
+.story-top b{font-size:12px;flex:1}
+.story-close{border:0;background:#ffffff22;color:#fff;border-radius:50%;width:34px;height:34px;font-size:21px}
+.story-photo{flex:1;min-height:0;display:grid;place-items:center;padding:12px}
+.story-photo img{width:100%;height:100%;object-fit:contain}
+.story-info{padding:16px 18px 22px;background:linear-gradient(transparent,#07130f 12%)}
+.story-info h3{margin:0 0 7px;font-size:18px}
+.story-info p{margin:5px 0;color:#e8e1d2;font-size:12px;line-height:1.9}
+.story-info .story-price{color:#f3d99e;font-weight:bold;font-size:13px}
+.story-order{border:0;border-radius:12px;background:#d7b56e;color:#173b2f;padding:12px;width:100%;font-weight:bold;margin-top:10px}
+.story-nav{position:absolute;inset:60px 0 180px;display:flex;justify-content:space-between;pointer-events:none}
+.story-nav button{width:30%;border:0;background:transparent;pointer-events:auto}
+@media(min-width:600px){.story-viewer{padding:20px}.story-frame{height:min(92dvh,820px)}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -98,7 +127,7 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px 0 12px;l
 <section id="home" class="page active">
  <div class="hero">
   <h2>طلای دلخواهت رو هوشمندانه پیدا کن 💛</h2>
-  <p>بودجه‌ات رو بگو، قیمت رو حساب کن و از ویترین گالری «چ» دیدن کن.</p>
+  <p>بودجه‌ات رو بگو، قیمت رو حساب کن و از ویترین گالری «چ» دیدن کن.</p><div class="story-date" id="jalaliToday"></div>
   <div class="search"><span>⌕</span><input id="searchInput" placeholder="جست‌وجوی انگشتر، گردنبند، گوشواره..." oninput="filterProducts(this.value)"></div>
  </div>
 
@@ -289,7 +318,50 @@ let products=[
  {name:'گردنبند و دستبند شبدر',category:'گردنبند',image:'necklace-bracelet.webp',desc:'ست ظریف با طرح شبدر سبز'}
 ];
 
-const toman=n=>Math.round(n).toLocaleString('fa-IR')+' تومان';
+const toman=n=>Math.round(n).toLocaleString('fa-IR')+' تومان';\n
+function jalaliDate(value=new Date(),withTime=false){
+ const date=value instanceof Date?value:new Date(value);
+ if(Number.isNaN(date.getTime()))return String(value||'');
+ return new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn',withTime?{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}:{year:'numeric',month:'long',day:'numeric'}).format(date);
+}
+function showTodayJalali(){
+ const el=document.getElementById('jalaliToday');
+ if(el)el.textContent='امروز: '+jalaliDate(new Date());
+}
+let storyIndex=0;
+function renderStories(){
+ const box=document.getElementById('storyList');
+ if(!box)return;
+ if(!products.length){box.innerHTML='<span class="hint">فعلاً محصولی برای استوری وجود ندارد.</span>';return;}
+ box.innerHTML=products.map((p,i)=>'<button class="story-bubble" type="button" data-story-index="'+i+'"><span class="story-ring">'+(p.image?'<img src="'+safeText(p.image)+'" alt="" onerror="this.outerHTML=\'<span class=&quot;story-initial&quot;>چ</span>\'">':'<span class="story-initial">چ</span>')+'</span><span class="story-caption">'+safeText(p.name)+'</span></button>').join('');
+ box.querySelectorAll('[data-story-index]').forEach(b=>b.addEventListener('click',()=>openStory(Number(b.dataset.storyIndex))));
+}
+function openStory(index){
+ if(!products.length)return;
+ storyIndex=(index+products.length)%products.length;
+ updateStory();
+ const viewer=document.getElementById('storyViewer');
+ viewer.classList.add('open');viewer.setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';
+}
+function closeStory(){
+ const viewer=document.getElementById('storyViewer');
+ viewer.classList.remove('open');viewer.setAttribute('aria-hidden','true');
+ document.body.style.overflow='';
+}
+function moveStory(step){if(!products.length)return;storyIndex=(storyIndex+step+products.length)%products.length;updateStory();}
+function updateStory(){
+ const p=products[storyIndex];if(!p)return;
+ const photo=document.getElementById('storyPhoto');
+ photo.innerHTML='<img src="'+safeText(p.image)+'" alt="'+safeText(p.name)+'" onerror="this.outerHTML=\'<div class=&quot;image-fallback&quot;>چ<br><small>گالری طلای چ</small></div>\'">';
+ document.getElementById('storyName').textContent=p.name;
+ document.getElementById('storyDescription').textContent=p.desc||'انتخابی به ظرافت تو';
+ document.getElementById('storyWeight').textContent='وزن: '+(Number(p.weight)>0?Number(p.weight).toLocaleString('fa-IR')+' گرم':'استعلام از گالری');
+ document.getElementById('storyWage').textContent='اجرت: '+(Number(p.wage)>0?Number(p.wage).toLocaleString('fa-IR')+'٪':'استعلام از گالری');
+ document.getElementById('storyPrice').textContent=productPriceText(p);
+ document.getElementById('storyOrderButton').onclick=()=>{closeStory();openProductOrder(p);};
+}
+
 
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
@@ -426,7 +498,7 @@ async function loadRate(){
   if(!Number.isFinite(value)||value<=0)throw new Error('Invalid rate');
   goldRate=value;
   rateElement.textContent=toman(goldRate);
-  updatedElement.textContent='آخرین به‌روزرسانی: '+(data.updated_at||'طبق فایل نرخ');
+  updatedElement.textContent='آخرین به‌روزرسانی: '+(data.updated_at?jalaliDate(data.updated_at,true):'طبق فایل نرخ');
   renderProducts(products,'homeProducts');
   filterCategory(activeCategory);
  }catch(error){
@@ -480,7 +552,7 @@ function renderOrderDrafts(){
  const box=document.getElementById('orderDrafts');if(!box)return;
  let drafts=[];try{drafts=JSON.parse(localStorage.getItem('talachi_order_drafts')||'[]')}catch(e){}
  if(!drafts.length){box.textContent='هنوز پیش‌نویسی ذخیره نشده است.';return;}
- box.innerHTML=drafts.slice(0,10).map((d,i)=>`<div style="padding:8px 0;border-bottom:1px solid #eadfce"><b>${safeText(d.id)}</b><br><small>${new Date(d.date).toLocaleString('fa-IR')}</small><button class="product-action" style="margin-top:6px" onclick="copyDraft(${i})">کپی دوباره درخواست</button></div>`).join('');
+ box.innerHTML=drafts.slice(0,10).map((d,i)=>`<div style="padding:8px 0;border-bottom:1px solid #eadfce"><b>${safeText(d.id)}</b><br><small>${jalaliDate(d.date,true)}</small><button class="product-action" style="margin-top:6px" onclick="copyDraft(${i})">کپی دوباره درخواست</button></div>`).join('');
 }
 function copyDraft(index){
  try{const drafts=JSON.parse(localStorage.getItem('talachi_order_drafts')||'[]');if(drafts[index]){window.orderMessage=drafts[index].message;copyOrder();}}catch(e){}
