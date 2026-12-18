@@ -54,7 +54,7 @@ function panel() {
   label{display:block;font-weight:bold}button{border:0;border-radius:9px;padding:11px 14px;font:inherit;background:#126447;color:white;margin:4px;cursor:pointer}
   button.alt{background:#e8f0ea;color:#174b36}button.danger{background:#a83232}.item{border-bottom:1px solid #e6eee8;padding:12px 0}
   .muted{color:#718078;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
-  </style><main><h2>پنل مدیریت طلاچی</h2><div id="loginPanel" class="card"><h3>ورود مدیر</h3><label>رمز پنل</label><input id="pw" type="password" autocomplete="current-password"><button id="loginBtn" type="button">ورود</button><p id="loginMsg" class="muted"></p></div>
+  </style><main><h2>پنل مدیریت طلاچی</h2><div id="loginPanel" class="card"><h3>ورود مدیر</h3><label>رمز پنل</label><input id="pw" type="password" autocomplete="current-password"><button id="loginBtn" type="button" onclick="doLogin()">ورود</button><p id="loginMsg" class="muted"></p></div>
   <div id="app" hidden><div class="card"><h3 id="formTitle">افزودن محصول</h3><input id="pid" type="hidden">
   <label>نام محصول</label><input id="name" placeholder="نام محصول">
   <label>دسته‌بندی</label><select id="category"><option>انگشتر</option><option>گردنبند</option><option>گوشواره</option><option>نیم‌ست</option><option>سرویس</option><option>النگو</option><option>دستبند</option><option>طلای کارکرده</option></select>
@@ -65,7 +65,7 @@ function panel() {
   <div class="card"><h3>محصولات ثبت‌شده</h3><div id="items" class="muted">در حال دریافت...</div><button class="alt" onclick="load()">به‌روزرسانی فهرست</button><button class="alt" onclick="logout()">خروج امن</button></div></div></main>
   <script>
   const $=id=>document.getElementById(id);
-  document.addEventListener("DOMContentLoaded",()=>{$("loginBtn").addEventListener("click",doLogin);$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()})});
+  window.addEventListener("load",()=>{$("loginMsg").textContent="آماده ورود";$("loginBtn").addEventListener("click",doLogin);$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()})});
   async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'خطا در ارتباط با سرور');return d}
   async function doLogin(){ $('loginMsg').textContent='در حال بررسی...';try{await api('/api/login',{method:'POST',body:JSON.stringify({password:$('pw').value})});$('loginPanel').hidden=true;$('app').hidden=false;load()}catch(e){$('loginMsg').textContent=e.message}}
   async function logout(){await api('/api/logout',{method:'POST'});location.reload()}
