@@ -136,6 +136,10 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px 0 12px;l
   <span style="font-size:27px">💛</span>
  </div>
 
+ <div class="section story-section">
+  <div class="section-head"><h3>استوری‌های طلاچی</h3><span class="hint">برای دیدن لمس کن</span></div>
+  <div class="story-list" id="storyList"><span class="hint">در حال آماده‌سازی استوری‌ها…</span></div>
+ </div>
  <div class="section">
   <div class="section-head"><h3>دسترسی سریع</h3><span class="hint">خدمات طلاچی</span></div>
   <div class="grid">
@@ -275,6 +279,15 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:25px 0 12px;l
 <footer>گالری طلای «چ» · دوستدار شما: چهرقانی<br>طلاچی؛ انتخابی به ظرافت تو ✨<br><a href="privacy.html">حریم خصوصی</a> · <a href="terms.html">شرایط استفاده</a></footer>
 </div>
 
+<div class="story-viewer" id="storyViewer" aria-hidden="true">
+ <div class="story-frame">
+  <div class="story-progress"><span></span></div>
+  <div class="story-top"><img id="storyBrandImage" src="favicon.svg" alt=""><b>گالری طلای «چ»</b><button class="story-close" type="button" onclick="closeStory()" aria-label="بستن">×</button></div>
+  <div class="story-photo" id="storyPhoto"></div>
+  <div class="story-info"><h3 id="storyName"></h3><p id="storyDescription"></p><p id="storyWeight"></p><p id="storyWage"></p><p class="story-price" id="storyPrice"></p><button class="story-order" type="button" id="storyOrderButton">درخواست این محصول</button></div>
+  <div class="story-nav"><button type="button" onclick="moveStory(-1)" aria-label="استوری قبلی"></button><button type="button" onclick="moveStory(1)" aria-label="استوری بعدی"></button></div>
+ </div>
+</div>
 <nav>
  <div class="nav-inner">
   <button class="nav-btn active" data-page="home" onclick="showPage('home')"><strong>⌂</strong>خانه</button>
@@ -298,6 +311,7 @@ function loadFavorites(){
 function saveFavorites(){
  localStorage.setItem('talachi_favorites',JSON.stringify(favoriteIds));
  renderProducts(favoriteProducts(),'favoriteProducts');
+ renderStories();
 }
 function productKey(p){
  return [p.name,p.category,p.image].join('|');
@@ -637,6 +651,7 @@ async function loadProducts(){
  filterCategory('همه');
 }
 renderOrderDrafts();
+showTodayJalali();
 loadProducts();
 loadRate();
 setInterval(loadRate,5*60*1000);
