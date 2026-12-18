@@ -1,0 +1,8 @@
+name = "talachi-admin-api"
+main = "admin-worker.js"
+compatibility_date = "2026-12-18"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "talachi-products-db"
+database_id = "8f32233b-41d7-4255-ac66-cefccf81703d"
