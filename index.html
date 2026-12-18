@@ -646,6 +646,7 @@ async function loadProducts(){
  }catch(error){console.warn('Using built-in catalog:',error);}
  renderProducts(products,'homeProducts');
  renderProducts(products,'catalogProducts');
+ renderStories();
  renderProducts(favoriteProducts(),'favoriteProducts');
  updateCategoryCounts();
  filterCategory('همه');
