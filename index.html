@@ -547,13 +547,14 @@ function fallbackCopy(){
 
 async function loadProducts(){
  try{
-  const response=await fetch('products.json?t='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw new Error('products.json unavailable');
-  const list=await response.json();
+  const response=await fetch('https://talachi-admin-api.mehdichehreghani12.workers.dev/api/public/products?t='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('Talachi catalog unavailable');
+  const data=await response.json();
+  const list=data.products;
   if(!Array.isArray(list))throw new Error('Invalid product list');
   products=list.filter(p=>p&&p.name&&p.category&&p.image).map(p=>({
    name:String(p.name),category:String(p.category),image:String(p.image),
-   desc:String(p.desc||''),weight:Number(p.weight)||0,wage:Number(p.wage)||0,
+   desc:String(p.desc||p.description||''),weight:Number(p.weight)||0,wage:Number(p.wage)||0,
    price:Number(p.price)||0,available:typeof p.available==='boolean'?p.available:null,active:p.active!==false
   })).filter(p=>p.active);
  }catch(error){console.warn('Using built-in catalog:',error);}
