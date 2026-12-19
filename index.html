@@ -332,7 +332,8 @@ let products=[
  {name:'گردنبند و دستبند شبدر',category:'گردنبند',image:'necklace-bracelet.webp',desc:'ست ظریف با طرح شبدر سبز'}
 ];
 
-const toman=n=>Math.round(n).toLocaleString('fa-IR')+' تومان';\n
+const toman=n=>Math.round(n).toLocaleString('fa-IR')+' تومان';
+
 function jalaliDate(value=new Date(),withTime=false){
  const date=value instanceof Date?value:new Date(value);
  if(Number.isNaN(date.getTime()))return String(value||'');
