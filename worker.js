@@ -4,11 +4,9 @@
  *   EITAAYAR_TOKEN (secret)
  *   EITAAYAR_CHAT_ID (variable; channel ID from Eitaayar)
  */
-const ALLOWED_ORIGIN = "https://mehdichehreghani12-png.github.io";
-
 function cors(origin) {
   return {
-    "Access-Control-Allow-Origin": origin === ALLOWED_ORIGIN ? ALLOWED_ORIGIN : "null",
+    "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Vary": "Origin",
@@ -43,7 +41,6 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors(origin) });
     }
-    if (origin !== ALLOWED_ORIGIN) return reply({ ok: false, error: "Origin not allowed" }, 403, origin);
     const url = new URL(request.url);
     if (request.method !== "POST" || url.pathname !== "/order") {
       return reply({ ok: false, error: "Not found" }, 404, origin);
