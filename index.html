@@ -411,6 +411,26 @@ footer{padding:27px 0 15px;color:#827b6e}
 @media(max-width:520px){.hero.hero-editorial{grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:12px 9px;padding:16px 13px}.hero-photo{height:190px}.hero.hero-editorial h2{font-size:19px;line-height:1.85}.hero.hero-editorial p{font-size:10px;line-height:2}.hero-kicker{font-size:7px;letter-spacing:.7px}.hero-actions{gap:6px;margin-top:10px}.hero-actions button{font-size:9px;padding:9px 8px;min-height:35px}}
 @media(max-width:360px){.hero.hero-editorial{grid-template-columns:1fr;grid-template-areas:"photo" "copy" "search"}.hero-photo{height:180px}}
 
+
+/* Brand and category cards matched to the approved mockups */
+.mark{width:78px;height:78px;flex:0 0 78px;padding:0;border:0;outline:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.mark img{width:100%;height:100%;object-fit:contain;border-radius:0}
+.brand{gap:10px}
+.home-quick .tile{min-height:120px}
+.home-quick .tile .ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#f8efd9,#e9d5a5);border:1px solid #d9bf85}
+.home-quick .tile .ico svg{width:28px;height:28px;stroke:#88662f;stroke-width:1.55}
+.category-ribbon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.category-ribbon button{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:7px;border:1px solid #d9c9aa;border-radius:5px 17px 5px 17px;background:linear-gradient(145deg,#fffdf7,#f3ead9);box-shadow:0 7px 17px #352a1710;color:#173c2e}
+.category-thumb{display:block;width:100%;height:105px;border-radius:4px 12px 4px 12px;background-size:cover;background-position:center;background-color:#eee3cf;border:1px solid #e3d4b8}
+.thumb-ring{background-image:url('ring-04.webp')}.thumb-necklace{background-image:url('necklace-ruby.webp')}.thumb-earring{background-image:url('earrings-double-circle.webp')}.thumb-bracelet{background-image:url('bracelet-flower.webp')}.thumb-set{background-image:url('necklace-bracelet.webp')}
+.category-ribbon button b{display:block;padding:9px 3px 4px;font-size:12px}
+#licenses .field input[type=file]{padding:10px;font-size:11px}
+.license-card{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:center;padding:10px;margin:9px 0;border:1px solid #e3d5bb;border-radius:5px 15px 5px 15px;background:#fffaf0}
+.license-card img{width:86px;height:86px;object-fit:cover;border-radius:4px 10px 4px 10px;border:1px solid #e2d3b6}
+.license-card b{display:block;color:#214a38;font-size:12px}.license-card small{display:block;color:#837760;font-size:10px;line-height:1.8;margin-top:5px}
+.license-card button{margin-top:7px;border:1px solid #d9c9aa;border-radius:8px;background:#fff;color:#8b4b42;padding:6px 10px;font-size:10px}
+@media(max-width:520px){.mark{width:64px;height:64px;flex-basis:64px}.category-ribbon{gap:7px}.category-thumb{height:83px}.category-ribbon button b{font-size:11px;padding:7px 2px 3px}}
+
 </style>
 </head>
 <body>
@@ -457,7 +477,7 @@ footer{padding:27px 0 15px;color:#827b6e}
   <div class="section-head"><h3>استوری‌های طلاچی</h3><span class="hint">برای دیدن لمس کن</span></div>
   <div class="story-list" id="storyList"><span class="hint">در حال آماده‌سازی استوری‌ها…</span></div>
  </div>
- <div class="section">
+ <div class="section home-quick">
   <div class="section-head"><h3>دسترسی سریع</h3><span class="hint">خدمات طلاچی</span></div>
   <div class="grid">
    <button class="tile" onclick="showPage('budget')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M8 6V4h8v2m-4 7v2m-2-1h4"/></svg></div><b>طلا با بودجه من</b><span>با بودجه‌ات چه طلایی می‌تونی بخری؟</span></button>
@@ -468,6 +488,7 @@ footer{padding:27px 0 15px;color:#827b6e}
    <button class="tile" onclick="showPage('story')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></div><b>داستان گالری چ</b><span>داستان یک حرف؛ داستان چ</span></button>
    <button class="tile" onclick="showPage('favorites')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></div><b>علاقه‌مندی‌ها</b><span>مدل‌هایی که پسندیدی</span></button>
    <button class="tile" onclick="showPage('guide')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></div><b>راهنمای خرید</b><span>مراحل سفارش و پاسخ پرسش‌ها</span></button>
+   <button class="tile" onclick="showPage('licenses')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg></div><b>مجوزها و تأییدیه‌ها</b><span>مدارک و اعتبار گالری</span></button>
   </div>
  </div>
 
@@ -568,6 +589,19 @@ footer{padding:27px 0 15px;color:#827b6e}
  </div>
 </section>
 
+
+<section id="licenses" class="page">
+ <button class="back" onclick="showPage('home')">← بازگشت</button>
+ <div class="section-head"><h3>مجوزها و تأییدیه‌های گالری</h3></div>
+ <div class="panel">
+  <div class="field"><label>مرجع صادرکننده</label><select id="licensePlatform"><option>ایتا</option><option>دیوار</option><option>اینماد</option><option>اپل</option><option>اتحادیه</option><option>سایر</option></select></div>
+  <div class="field"><label>عنوان یا توضیح مدرک</label><input id="licenseTitle" placeholder="مثلاً تأیید هویت کانال گالری طلای چ"></div>
+  <div class="field"><label>تصویر مجوز یا تأییدیه</label><input id="licenseFile" type="file" accept="image/*"></div>
+  <button class="btn" type="button" onclick="addLicense()">افزودن مدرک</button>
+  <p class="notice">تصاویر این نسخه روی همین مرورگر و دستگاه ذخیره می‌شوند؛ برای نمایش عمومی و همگام‌سازی باید بعداً فضای ذخیره‌سازی امن متصل شود.</p>
+  <div class="section"><div class="section-head"><h3>مدارک ثبت‌شده</h3></div><div id="licenseList"></div></div>
+ </div>
+</section>
 <section id="story" class="page">
  <button class="back" onclick="showPage('home')">← بازگشت</button>
  <div class="story">
@@ -591,7 +625,7 @@ footer{padding:27px 0 15px;color:#827b6e}
 </section>
 </main>
 
-<footer>گالری طلای «چ» · دوستدار شما: چهرقانی<br>طلاچی؛ انتخابی به ظرافت تو ✨<br><a href="privacy.html">حریم خصوصی</a> · <a href="terms.html">شرایط استفاده</a></footer>
+<footer>گالری طلای «چ» · دوستدار شما: چهرقانی<br>طلاچی؛ انتخابی به ظرافت تو ✨<br><a href="privacy.html">حریم خصوصی</a> · <a href="terms.html">شرایط استفاده</a> · <a href="#" onclick="showPage('licenses');return false">مجوزها</a></footer>
 </div>
 
 <div class="story-viewer" id="storyViewer" aria-hidden="true">
@@ -608,7 +642,7 @@ footer{padding:27px 0 15px;color:#827b6e}
   <button class="nav-btn active" data-page="home" onclick="showPage('home')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"/></svg></strong>خانه</button>
   <button class="nav-btn" data-page="catalog" onclick="showPage('catalog')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9 9-9Z"/></svg></strong>ویترین</button>
   <button class="nav-btn" data-page="calculator" onclick="showPage('calculator')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2"/></svg></strong>محاسبه</button>
-  <button class="nav-btn" data-page="budget" onclick="showPage('budget')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></strong>بودجه من</button>
+  <button class="nav-btn" data-page="budget" onclick="showPage('budget')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M8 6V4h8v2m-4 7v2m-2-1h4"/></svg></strong>بودجه من</button>
   <button class="nav-btn" data-page="favorites" onclick="showPage('favorites')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></strong>پسندیده‌ها</button>
  </div>
 </nav>
@@ -982,7 +1016,36 @@ async function loadProducts(){
  updateCategoryCounts();
  filterCategory('همه');
 }
+
+function renderLicenses(){
+ const box=document.getElementById('licenseList');if(!box)return;
+ let items=[];try{items=JSON.parse(localStorage.getItem('talachi_licenses')||'[]')}catch(e){}
+ if(!items.length){box.innerHTML='<p class="notice">هنوز مدرکی ثبت نشده است.</p>';return;}
+ box.innerHTML=items.map((item,i)=>'<div class="license-card"><img src="'+item.image+'" alt="تصویر '+safeText(item.platform)+'" loading="lazy"><div><b>'+safeText(item.platform)+' · '+safeText(item.title||'مدرک گالری')+'</b><small>'+safeText(jalaliDate(item.date,true))+'</small><button type="button" onclick="removeLicense('+i+')">حذف مدرک</button></div></div>').join('');
+}
+function addLicense(){
+ const fileInput=document.getElementById('licenseFile'),file=fileInput&&fileInput.files&&fileInput.files[0];
+ const platform=document.getElementById('licensePlatform').value,title=document.getElementById('licenseTitle').value.trim();
+ if(!file){alert('لطفاً تصویر مدرک را انتخاب کن.');return;}
+ if(!file.type.startsWith('image/')){alert('فقط فایل تصویری انتخاب کن.');return;}
+ const reader=new FileReader();
+ reader.onload=()=>{const img=new Image();img.onload=()=>{
+  const scale=Math.min(1,1100/Math.max(img.width,img.height)),canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+  const item={platform,title,image:canvas.toDataURL('image/jpeg',.76),date:new Date().toISOString()};
+  try{const items=JSON.parse(localStorage.getItem('talachi_licenses')||'[]');items.unshift(item);localStorage.setItem('talachi_licenses',JSON.stringify(items));fileInput.value='';document.getElementById('licenseTitle').value='';renderLicenses();}
+  catch(e){alert('فضای ذخیره‌سازی این مرورگر کافی نیست. تصویر کوچک‌تری انتخاب کن.');}
+ };img.onerror=()=>alert('خواندن تصویر ممکن نشد.');img.src=reader.result;};
+ reader.onerror=()=>alert('خواندن فایل با خطا روبه‌رو شد.');reader.readAsDataURL(file);
+}
+function removeLicense(index){
+ if(!confirm('این مدرک از همین دستگاه حذف شود؟'))return;
+ try{const items=JSON.parse(localStorage.getItem('talachi_licenses')||'[]');items.splice(index,1);localStorage.setItem('talachi_licenses',JSON.stringify(items));renderLicenses();}catch(e){}
+}
+
 renderOrderDrafts();
+renderLicenses();
 showTodayJalali();
 loadProducts();
 loadRate();
