@@ -1,5 +1,5 @@
-
 <!DOCTYPE html>
+<!-- TALACHI STOREFRONT REDESIGN v3 | 2026-12-19 -->
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#123D32">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="description" content="طلاچی؛ دستیار هوشمند خرید طلا از گالری طلای چ">
+<meta name="description" content="ویترین آنلاین گالری طلای چ؛ مشاهده محصولات، وزن و اجرت و ثبت درخواست خرید">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://mehdichehreghani12-png.github.io/talachi-miniapp/">
 <meta property="og:type" content="website">
@@ -218,7 +218,6 @@ footer a{color:#9a773d}
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
 
-
 /* Refined minimal line icons */
 .tile .ico{width:39px;height:39px;display:grid;place-items:center;margin:0 0 11px;padding:9px;border-radius:13px;background:linear-gradient(145deg,#f8f2e7,#eee5d5);color:#a17b3d}
 .tile .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
@@ -227,7 +226,6 @@ footer a{color:#9a773d}
 .nav-btn strong{height:24px;display:flex;align-items:center;justify-content:center;margin:0 0 3px}
 .nav-btn strong svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .nav-btn[data-page="home"] strong svg{fill:none}
-
 
 /* ATELIER SIGNATURE — premium jewelry boutique finish */
 :root{
@@ -266,8 +264,7 @@ h1{font-size:26px;letter-spacing:.2px}
 .hero:before{
  content:"";position:absolute;inset:10px;border:1px solid rgba(231,211,165,.2);
  border-radius:2px 20px 2px 20px;pointer-events:none
-}
-.hero:after{font-size:210px;left:8px;bottom:-57px;color:#ead7a8;opacity:.07}
+}.hero:after{font-size:210px;left:8px;bottom:-57px;color:#ead7a8;opacity:.07}
 .hero h2{max-width:440px;font-size:clamp(22px,5.2vw,29px);line-height:1.85}
 .hero p{max-width:430px;color:#e8dfcd}
 .search{border-radius:3px 13px 3px 13px;background:#fffdf8f5;border-color:#d8c49b}
@@ -322,13 +319,89 @@ footer{padding-top:30px}
  .tile{min-height:122px}
 }
 
+/* C/HE — consistent premium visual system across every in-app page */
+.mark{overflow:hidden;padding:4px;background:#fffdf8}
+.mark img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
+.brand{min-width:0}
+.brand h1{font-weight:800}
+.category-tile .ico.category-photo{
+ width:100%;height:84px;margin:0 0 11px;padding:0;border:1px solid #dfd0b2;
+ border-radius:4px 14px 4px 14px;overflow:hidden;background:#f3ead9;
+}
+.category-tile .ico.category-photo img{width:100%;height:100%;display:block;object-fit:cover}
+.category-tile{min-height:132px;padding:10px;text-align:right}
+.product-specs{
+ display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0 7px;
+}
+.product-specs span{
+ display:block;padding:8px 6px;border:1px solid #e5dac6;
+ border-radius:4px 10px 4px 10px;background:#faf5eb;
+ color:#756b59;font-size:10px;line-height:1.7;text-align:center
+}
+.product-specs b{display:block;color:#244b3b;font-size:11px;margin-top:2px}
+.product-info p{line-height:1.9}
+.product-art{background:linear-gradient(145deg,#f8f1e4,#e8ddc9)}
+.product-art img{object-fit:cover}
+.product-detail{
+ background:linear-gradient(145deg,#fffefa,#faf5eb);
+ box-shadow:0 15px 40px rgba(31,43,34,.09);
+}
+.detail-content{background:linear-gradient(145deg,#fffefa,#faf5eb)}
+.detail-row{align-items:center}
+.detail-row b{color:#244b3b;text-align:left}
+.detail-actions .btn,.detail-actions .btn-secondary{min-height:47px}
+.page>.section-head{margin-top:10px}
+.page>.panel{margin-bottom:18px}
+.page .notice{line-height:2.15}
+.story-title{font-weight:800}
+.story-viewer .story-frame{border:1px solid #c6a15d}
+.nav-btn.active{color:#123d32}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:2px solid #b89555;outline-offset:2px
+}
+@media(max-width:390px){
+ .app{padding-left:12px;padding-right:12px}
+ .product-art{height:145px}
+ .product-info{padding:10px}
+ .product-specs{gap:4px}
+ .product-specs span{font-size:9px}
+}.product-info .product-desc{display:none}
+.product-info .tag{font-size:9px;border-radius:20px;padding:4px 9px}
+.product-specs{gap:6px;margin:9px 0}
+.product-specs span{background:#faf6ed;border:1px solid #eee4d2;border-radius:8px;font-size:10px;padding:7px 4px}
+.product-specs b{font-size:11px;color:#174b39}
+.product-info .product-price{font-size:10px;line-height:1.8;color:#76603b;font-weight:700;margin:7px 0 2px}
+.product-info .btn-secondary{border:1px solid #d8c49b;background:#fffaf0;color:#765a2d;font-family:inherit;font-size:10px;padding:9px;border-radius:8px}
+.product-action{font-family:inherit;font-size:10px;border-radius:8px;padding:10px}
+.product-tools button{font-family:inherit;font-size:9px;border-radius:8px}
+.product-detail{border-radius:17px;background:#fffefa;border-color:#e8dfd1;box-shadow:var(--shadow)}
+.detail-content{background:#fffefa}.detail-content h3{color:#1b4938}
+.detail-row{font-size:12px}.detail-row b{color:#1b4938}
+.page>.back{font-family:inherit;font-size:12px}
+.page .panel{border-radius:15px;background:#fffefa;box-shadow:var(--shadow)}
+.field input,.field select,.field textarea{font-family:inherit}
+.btn{font-family:inherit;border-radius:9px;background:linear-gradient(120deg,#1d5845,#10392d)}
+nav{background:#fffefaed;backdrop-filter:blur(16px);border-top:1px solid #e9e1d4;box-shadow:0 -8px 25px #28312612;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.nav-inner{max-width:900px}.nav-btn{font-family:inherit;border-radius:10px;font-size:10px;color:#8b867b}.nav-btn.active{background:#f0eadc;color:#194936;box-shadow:inset 0 0 0 1px #e0d0ad}
+footer{padding:27px 0 15px;color:#827b6e}
+@media(max-width:520px){
+ .app{padding-left:13px;padding-right:13px}
+ header{padding:14px 0 16px}.mark{width:45px;height:45px}.brand h1{font-size:21px}.sub{font-size:9px}.pill{font-size:9px;padding:8px}
+ .hero.hero-editorial{grid-template-columns:1fr .72fr;gap:13px 9px;padding:17px 14px;border-radius:19px}
+ .hero-photo{height:170px}.hero.hero-editorial h2{font-size:21px;line-height:1.8}.hero.hero-editorial p{font-size:10px;line-height:2}.hero-kicker{font-size:7px;letter-spacing:1px}.hero-actions{gap:6px;margin-top:12px}.hero-actions button{font-size:9px;padding:8px 9px;min-height:35px}.hero .search{padding:10px 11px}
+ .category-thumb{width:66px;height:66px}.category-ribbon button{flex-basis:70px}
+ .product-art{aspect-ratio:1/1}.product-info{padding:10px}.product-info>b{font-size:11px;min-height:38px}.product-specs span{font-size:9px}.product-specs b{font-size:10px}
+}
+@media(max-width:360px){.hero.hero-editorial{grid-template-columns:1fr}.hero-photo{height:150px;grid-row:1}.hero-copy{grid-row:2}.hero .search{grid-row:3}.hero-photo-caption{font-size:9px}}
+@media(min-width:700px){.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.product-art{aspect-ratio:1/1}.hero-photo{height:245px}.app{padding-left:25px;padding-right:25px}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header>
  <div class="brand">
-  <div class="mark">چ</div>
+  <div class="mark"><img src="logo.jpg" alt="نشان C/HE"></div>
   <div><h1>طلاچی</h1><div class="sub">دستیار هوشمند خرید طلا · گالری طلای «چ»</div></div>
  </div>
  <span class="pill">انتخابی به ظرافت تو ✨</span>
@@ -336,15 +409,32 @@ footer{padding-top:30px}
 
 <main>
 <section id="home" class="page active">
- <div class="hero">
-  <h2>طلای دلخواهت رو هوشمندانه پیدا کن 💛</h2>
-  <p>بودجه‌ات رو بگو، قیمت رو حساب کن و از ویترین گالری «چ» دیدن کن.</p><div class="story-date" id="jalaliToday"></div><div class="story-date" id="jalaliToday"></div>
+ <div class="hero hero-editorial">
+  <div class="hero-copy">
+   <span class="hero-kicker">GALLERY CHE · GOLD COLLECTION</span>
+   <h2>زیبایی، در جزئیاتِ طلاست.</h2>
+   <p>مدل دلخواهت را از میان انتخاب‌های گالری «چ» پیدا کن؛ با نمایش شفاف وزن و اجرت.</p>
+   <div class="hero-actions"><button class="hero-primary" onclick="showPage('catalog')">دیدن ویترین <span>←</span></button><button class="hero-secondary" onclick="showPage('budget')">طلا با بودجه من</button></div>
+   <div class="story-date" id="jalaliToday"></div>
+  </div>
+  <div class="hero-photo" aria-label="تصویر زیورآلات طلایی"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1000&q=88" alt="زیورآلات طلایی ظریف" fetchpriority="high"><span class="hero-photo-caption">ظرافتی که ماندگار می‌ماند</span></div>
   <div class="search"><span>⌕</span><input id="searchInput" placeholder="جست‌وجوی انگشتر، گردنبند، گوشواره..." oninput="filterProducts(this.value)"></div>
  </div>
 
  <div class="rate">
   <div><small>نرخ هر گرم طلای ۱۸ عیار</small><strong id="goldRate">در حال دریافت نرخ…</strong><em id="rateUpdated">در حال اتصال به فایل نرخ</em></div>
   <span style="font-size:27px">💛</span>
+ </div>
+
+ <div class="section home-categories">
+  <div class="section-head"><h3>دسته‌بندی‌های محبوب</h3><button class="back" onclick="showPage('catalog')">همه دسته‌ها ←</button></div>
+  <div class="category-ribbon">
+   <button onclick="showPage('catalog');filterCategory('انگشتر')"><span class="category-thumb thumb-ring"></span><b>انگشتر</b></button>
+   <button onclick="showPage('catalog');filterCategory('گردنبند')"><span class="category-thumb thumb-necklace"></span><b>گردنبند</b></button>
+   <button onclick="showPage('catalog');filterCategory('گوشواره')"><span class="category-thumb thumb-earring"></span><b>گوشواره</b></button>
+   <button onclick="showPage('catalog');filterCategory('دستبند')"><span class="category-thumb thumb-bracelet"></span><b>دستبند</b></button>
+   <button onclick="showPage('catalog');filterCategory('نیم‌ست')"><span class="category-thumb thumb-set"></span><b>نیم‌ست</b></button>
+  </div>
  </div>
 
  <div class="section story-section">
@@ -370,9 +460,7 @@ footer{padding-top:30px}
   <div class="products" id="homeProducts"></div>
  </div>
  <p class="notice">قیمت و موجودی هر محصول پیش از خرید توسط گالری تأیید می‌شود.</p>
-</section>
-
-<section id="budget" class="page">
+</section><section id="budget" class="page">
  <button class="back" onclick="showPage('home')">← بازگشت</button>
  <div class="section-head"><h3>طلا با بودجه من</h3></div>
  <div class="panel">
@@ -514,9 +602,7 @@ const RATE_URL='https://raw.githubusercontent.com/mehdichehreghani12-png/gallery
 const EITAA_CHANNEL='https://eitaa.com/joinchat/264701360C0f718d6342';
 let goldRate=0;
 let activeCategory='همه';
-let favoriteIds=loadFavorites();
-
-function loadFavorites(){
+let favoriteIds=loadFavorites();function loadFavorites(){
  try{return JSON.parse(localStorage.getItem('talachi_favorites')||'[]').map(String)}catch(e){return []}
 }
 function saveFavorites(){
@@ -582,12 +668,11 @@ function updateStory(){
  photo.innerHTML='<img src="'+safeText(p.image)+'" alt="'+safeText(p.name)+'" onerror="this.outerHTML=\'<div class=&quot;image-fallback&quot;>چ<br><small>گالری طلای چ</small></div>\'">';
  document.getElementById('storyName').textContent=p.name;
  document.getElementById('storyDescription').textContent=p.desc||'انتخابی به ظرافت تو';
- document.getElementById('storyWeight').textContent='وزن: '+(Number(p.weight)>0?Number(p.weight).toLocaleString('fa-IR')+' گرم':'استعلام از گالری');
- document.getElementById('storyWage').textContent='اجرت: '+(Number(p.wage)>0?Number(p.wage).toLocaleString('fa-IR')+'٪':'استعلام از گالری');
+ document.getElementById('storyWeight').textContent='وزن: '+(Number(p.weight)>0?Number(p.weight).toLocaleString('fa-IR')+' گرم':'ثبت نشده');
+ document.getElementById('storyWage').textContent='اجرت: '+(Number(p.wage)>0?Number(p.wage).toLocaleString('fa-IR')+'٪':'ثبت نشده');
  document.getElementById('storyPrice').textContent=productPriceText(p);
  document.getElementById('storyOrderButton').onclick=()=>{closeStory();openProductOrder(p);};
 }
-
 
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
@@ -630,10 +715,13 @@ function renderProducts(list,target){
   <div class="product-info">
    <b data-view-index="${i}" style="cursor:pointer">${safeText(p.name)}</b><br>
    ${stockMarkup(p)}
-   <p>${safeText(p.desc)}</p>
+   <p class="product-desc">${safeText(p.desc)}</p>
    <span class="tag">${safeText(p.category)}</span>
-   ${Number(p.weight)>0?'<p>وزن: '+Number(p.weight).toLocaleString('fa-IR')+' گرم</p>':''}
-   <p>${productPriceText(p)}</p>
+   <div class="product-specs">
+    <span>وزن: <b>${Number(p.weight)>0?Number(p.weight).toLocaleString('fa-IR')+' گرم':'ثبت نشده'}</b></span>
+    <span>اجرت: <b>${Number(p.wage)>0?Number(p.wage).toLocaleString('fa-IR')+'٪':'ثبت نشده'}</b></span>
+   </div>
+   <p class="product-price">${productPriceText(p)}</p>
    <button class="btn-secondary" style="width:100%;margin-top:7px" type="button" data-view-index="${i}">مشاهده جزئیات</button>
    <button class="product-action" type="button" data-product-index="${i}">درخواست این محصول</button>
    <div class="product-tools">
@@ -661,8 +749,8 @@ function showProductDetails(product){
  <img src="${safeText(product.image)}" alt="${safeText(product.name)}" onerror="this.outerHTML='<div class=&quot;image-fallback&quot;>چ<br><small>گالری طلای چ</small></div>'">
  <div class="detail-content"><span class="tag">${safeText(product.category)}</span><h3>${safeText(product.name)}</h3>${stockMarkup(product)}
  <p style="line-height:2;color:var(--muted);font-size:12px">${safeText(product.desc||'برای دریافت اطلاعات بیشتر با گالری هماهنگ کنید.')}</p>
- <div class="detail-row"><span>وزن</span><b>${Number(product.weight)>0?Number(product.weight).toLocaleString('fa-IR')+' گرم':'پس از استعلام'}</b></div>
- <div class="detail-row"><span>اجرت</span><b>${Number(product.wage)>0?Number(product.wage).toLocaleString('fa-IR')+'٪':'پس از استعلام'}</b></div>
+ <div class="detail-row"><span>وزن</span><b>${Number(product.weight)>0?Number(product.weight).toLocaleString('fa-IR')+' گرم':'ثبت نشده'}</b></div>
+ <div class="detail-row"><span>اجرت</span><b>${Number(product.wage)>0?Number(product.wage).toLocaleString('fa-IR')+'٪':'ثبت نشده'}</b></div>
  <div class="detail-row"><span>قیمت</span><b>${safeText(productPriceText(product))}</b></div>
  <div class="detail-actions"><button class="btn" id="detailOrderButton">درخواست این محصول</button><button class="btn-secondary" id="detailShareButton">اشتراک‌گذاری محصول</button></div>
  <p class="notice">قیمت و موجودی نهایی پیش از پرداخت توسط گالری تأیید می‌شود.</p></div></article>`;
@@ -671,8 +759,7 @@ function showProductDetails(product){
  showPage('productDetail');
 }
 async function shareProduct(product){
- if(!product)return;
- const text='از ویترین گالری طلای چ این مدل را ببین:\n'+product.name+'\n'+(product.desc||'')+'\n'+location.href;
+ if(!product)return; const text='از ویترین گالری طلای چ این مدل را ببین:\n'+product.name+'\n'+(product.desc||'')+'\n'+location.href;
  if(navigator.share){
   try{await navigator.share({title:product.name,text});}
   catch(error){if(error&&error.name!=='AbortError')alert(text);}
@@ -707,6 +794,22 @@ function updateCategoryCounts(){
  const defs=[['همه','all'],['انگشتر','ring'],['گردنبند','necklace'],['گوشواره','earrings'],['نیم‌ست','set'],['سرویس','service'],['النگو','bangle'],['دستبند','bracelet'],['کارکرده','used']];
  defs.forEach(([cat,id])=>{const el=document.getElementById('count-'+id);if(el)el.textContent=(cat==='همه'?products.length:products.filter(p=>categoryMatches(p.category,cat)).length)+' محصول';});
 }
+
+function decorateCategoryTiles(){
+ const tiles=document.querySelectorAll('.category-tile');
+ tiles.forEach(tile=>{
+  const category=tile.dataset.category;
+  const product=category==='همه'
+   ? products.find(p=>p.image)
+   : products.find(p=>categoryMatches(p.category,category)&&p.image);
+  if(!product)return;
+  const ico=tile.querySelector('.ico');
+  if(!ico)return;
+  ico.innerHTML='<img src="'+safeText(product.image)+'" alt="" loading="lazy">';
+  ico.classList.add('category-photo');
+ });
+}
+
 function filterCategory(cat){
  activeCategory=cat;
  document.querySelectorAll('.category-tile').forEach(button=>button.classList.toggle('active',button.dataset.category===cat));
