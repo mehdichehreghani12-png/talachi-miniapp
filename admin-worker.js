@@ -46,7 +46,7 @@ async function validSession(request, env) {
 }
 const cookieOptions = "Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=" + MAX_AGE;
 function panel() {
-  return \`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پنل مدیریت طلاچی</title>
+  return `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پنل مدیریت طلاچی</title>
   <style>
   *{box-sizing:border-box}body{margin:0;background:#f5f8f5;color:#183b2c;font:15px Tahoma,Arial;padding:14px}
   main{max-width:760px;margin:auto}h2{text-align:center;color:#126447}.card{background:white;border:1px solid #dce9df;border-radius:16px;padding:16px;margin:12px 0}
@@ -110,7 +110,7 @@ function panel() {
     $('refreshBtn').addEventListener('click',loadProducts);
     $('logoutBtn').addEventListener('click',async function(){try{await api('/api/logout',{method:'POST'});}finally{location.reload();}});
   })();
-  </script></body></html>\`;
+  </script></body></html>`;
 }
 export default {
  async fetch(request, env) {
