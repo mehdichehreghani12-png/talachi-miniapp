@@ -431,6 +431,15 @@ footer{padding:27px 0 15px;color:#827b6e}
 .license-card button{margin-top:7px;border:1px solid #d9c9aa;border-radius:8px;background:#fff;color:#8b4b42;padding:6px 10px;font-size:10px}
 @media(max-width:520px){.mark{width:64px;height:64px;flex-basis:64px}.category-ribbon{gap:7px}.category-thumb{height:83px}.category-ribbon button b{font-size:11px;padding:7px 2px 3px}}
 
+
+/* Homepage order follows the reference: hero, tools, categories, products */
+#home.page.active{display:flex;flex-direction:column}
+#home .hero{order:1}#home .rate{order:2}#home .home-quick{order:3}
+#home .home-categories{order:4}#home .story-section{order:5}
+#home .section:not(.home-quick):not(.home-categories):not(.story-section){order:6}
+#home>.notice{order:7}
+.thumb-bangle{background-image:url('bracelet-drops.webp')}
+
 </style>
 </head>
 <body>
@@ -469,6 +478,7 @@ footer{padding:27px 0 15px;color:#827b6e}
    <button onclick="showPage('catalog');filterCategory('گردنبند')"><span class="category-thumb thumb-necklace"></span><b>گردنبند</b></button>
    <button onclick="showPage('catalog');filterCategory('گوشواره')"><span class="category-thumb thumb-earring"></span><b>گوشواره</b></button>
    <button onclick="showPage('catalog');filterCategory('دستبند')"><span class="category-thumb thumb-bracelet"></span><b>دستبند</b></button>
+   <button onclick="showPage('catalog');filterCategory('النگو')"><span class="category-thumb thumb-bangle"></span><b>النگو</b></button>
    <button onclick="showPage('catalog');filterCategory('نیم‌ست')"><span class="category-thumb thumb-set"></span><b>نیم‌ست</b></button>
   </div>
  </div>
@@ -484,7 +494,7 @@ footer{padding:27px 0 15px;color:#827b6e}
    <button class="tile" onclick="showPage('calculator')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h2m4 0h2"/></svg></div><b>محاسبه قیمت</b><span>وزن و اجرت رو وارد کن</span></button>
    <button class="tile" onclick="showPage('catalog')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 6 8l6 12 6-12-2-4zM6 8h12M8 4l4 4 4-4"/></svg></div><b>ویترین طلا</b><span>مدل‌های گالری رو ببین</span></button>
    <button class="tile" onclick="showPage('gift')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v11H3zM2 7h20v3H2zM12 7v14M12 7H8.5a2.5 2.5 0 1 1 2.5-2.5V7Zm0 0h3.5A2.5 2.5 0 1 0 13 4.5V7Z"/></svg></div><b>کادویاب</b><span>پیشنهاد هدیه با بودجه تو</span></button>
-   <button class="tile" onclick="showPage('order')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Zm4 0a4 4 0 0 1 8 0"/></svg></div><b>درخواست سفارش</b><span>مدل دلخواهت رو سفارش بده</span></button>
+   <button class="tile" onclick="showPage('order')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10M7 5l10 4"/></svg></div><b>درخواست سفارش</b><span>مدل دلخواهت رو سفارش بده</span></button>
    <button class="tile" onclick="showPage('story')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></div><b>داستان گالری چ</b><span>داستان یک حرف؛ داستان چ</span></button>
    <button class="tile" onclick="showPage('favorites')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></div><b>علاقه‌مندی‌ها</b><span>مدل‌هایی که پسندیدی</span></button>
    <button class="tile" onclick="showPage('guide')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></div><b>راهنمای خرید</b><span>مراحل سفارش و پاسخ پرسش‌ها</span></button>
