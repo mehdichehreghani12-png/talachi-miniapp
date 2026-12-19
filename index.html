@@ -218,6 +218,16 @@ footer a{color:#9a773d}
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
 
+
+/* Refined minimal line icons */
+.tile .ico{width:39px;height:39px;display:grid;place-items:center;margin:0 0 11px;padding:9px;border-radius:13px;background:linear-gradient(145deg,#f8f2e7,#eee5d5);color:#a17b3d}
+.tile .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.category-tile .ico{width:35px;height:35px;padding:7px;margin-bottom:8px;background:transparent;border:1px solid #e8dcc5;border-radius:11px}
+.category-tile .ico svg{width:21px;height:21px}
+.nav-btn strong{height:24px;display:flex;align-items:center;justify-content:center;margin:0 0 3px}
+.nav-btn strong svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.nav-btn[data-page="home"] strong svg{fill:none}
+
 </style>
 </head>
 <body>
@@ -250,14 +260,14 @@ footer a{color:#9a773d}
  <div class="section">
   <div class="section-head"><h3>دسترسی سریع</h3><span class="hint">خدمات طلاچی</span></div>
   <div class="grid">
-   <button class="tile" onclick="showPage('budget')"><div class="ico">💰</div><b>طلا با بودجه من</b><span>با بودجه‌ات چه طلایی می‌تونی بخری؟</span></button>
-   <button class="tile" onclick="showPage('calculator')"><div class="ico">🧮</div><b>محاسبه قیمت</b><span>وزن و اجرت رو وارد کن</span></button>
-   <button class="tile" onclick="showPage('catalog')"><div class="ico">💍</div><b>ویترین طلا</b><span>مدل‌های گالری رو ببین</span></button>
-   <button class="tile" onclick="showPage('gift')"><div class="ico">🎁</div><b>کادویاب</b><span>پیشنهاد هدیه با بودجه تو</span></button>
-   <button class="tile" onclick="showPage('order')"><div class="ico">🛍️</div><b>درخواست سفارش</b><span>مدل دلخواهت رو سفارش بده</span></button>
-   <button class="tile" onclick="showPage('story')"><div class="ico">💛</div><b>داستان گالری چ</b><span>داستان یک حرف؛ داستان چ</span></button>
-   <button class="tile" onclick="showPage('favorites')"><div class="ico">💗</div><b>علاقه‌مندی‌ها</b><span>مدل‌هایی که پسندیدی</span></button>
-   <button class="tile" onclick="showPage('guide')"><div class="ico">ℹ️</div><b>راهنمای خرید</b><span>مراحل سفارش و پاسخ پرسش‌ها</span></button>
+   <button class="tile" onclick="showPage('budget')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M8 6V4h8v2m-4 7v2m-2-1h4"/></svg></div><b>طلا با بودجه من</b><span>با بودجه‌ات چه طلایی می‌تونی بخری؟</span></button>
+   <button class="tile" onclick="showPage('calculator')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h2m4 0h2"/></svg></div><b>محاسبه قیمت</b><span>وزن و اجرت رو وارد کن</span></button>
+   <button class="tile" onclick="showPage('catalog')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 6 8l6 12 6-12-2-4zM6 8h12M8 4l4 4 4-4"/></svg></div><b>ویترین طلا</b><span>مدل‌های گالری رو ببین</span></button>
+   <button class="tile" onclick="showPage('gift')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v11H3zM2 7h20v3H2zM12 7v14M12 7H8.5a2.5 2.5 0 1 1 2.5-2.5V7Zm0 0h3.5A2.5 2.5 0 1 0 13 4.5V7Z"/></svg></div><b>کادویاب</b><span>پیشنهاد هدیه با بودجه تو</span></button>
+   <button class="tile" onclick="showPage('order')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Zm4 0a4 4 0 0 1 8 0"/></svg></div><b>درخواست سفارش</b><span>مدل دلخواهت رو سفارش بده</span></button>
+   <button class="tile" onclick="showPage('story')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></div><b>داستان گالری چ</b><span>داستان یک حرف؛ داستان چ</span></button>
+   <button class="tile" onclick="showPage('favorites')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></div><b>علاقه‌مندی‌ها</b><span>مدل‌هایی که پسندیدی</span></button>
+   <button class="tile" onclick="showPage('guide')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></div><b>راهنمای خرید</b><span>مراحل سفارش و پاسخ پرسش‌ها</span></button>
   </div>
  </div>
 
@@ -296,15 +306,15 @@ footer a{color:#9a773d}
  <button class="back" onclick="showPage('home')">← بازگشت</button>
  <div class="section-head"><h3>ویترین گالری چ</h3></div>
  <div class="grid" id="categoryFilters" style="margin-bottom:13px">
-<button class="tile category-tile active" data-category="همه" onclick="filterCategory('همه')"><div class="ico">✨</div><b>همه محصولات</b><span class="category-count" id="count-all"></span></button>
-<button class="tile category-tile" data-category="انگشتر" onclick="filterCategory('انگشتر')"><div class="ico">💍</div><b>انگشتر</b><span class="category-count" id="count-ring"></span></button>
-<button class="tile category-tile" data-category="گردنبند" onclick="filterCategory('گردنبند')"><div class="ico">📿</div><b>گردنبند</b><span class="category-count" id="count-necklace"></span></button>
-<button class="tile category-tile" data-category="گوشواره" onclick="filterCategory('گوشواره')"><div class="ico">🌼</div><b>گوشواره</b><span class="category-count" id="count-earrings"></span></button>
-<button class="tile category-tile" data-category="نیم‌ست" onclick="filterCategory('نیم‌ست')"><div class="ico">💎</div><b>نیم‌ست</b><span class="category-count" id="count-set"></span></button>
-<button class="tile category-tile" data-category="سرویس" onclick="filterCategory('سرویس')"><div class="ico">👑</div><b>سرویس</b><span class="category-count" id="count-service"></span></button>
-<button class="tile category-tile" data-category="النگو" onclick="filterCategory('النگو')"><div class="ico">⭕</div><b>النگو</b><span class="category-count" id="count-bangle"></span></button>
-<button class="tile category-tile" data-category="دستبند" onclick="filterCategory('دستبند')"><div class="ico">✨</div><b>دستبند</b><span class="category-count" id="count-bracelet"></span></button>
-<button class="tile category-tile" data-category="کارکرده" onclick="filterCategory('کارکرده')"><div class="ico">♻️</div><b>طلای کارکرده</b><span class="category-count" id="count-used"></span></button>
+<button class="tile category-tile active" data-category="همه" onclick="filterCategory('همه')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6L12 2Zm7 13 .7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7L19 15Z"/></svg></div><b>همه محصولات</b><span class="category-count" id="count-all"></span></button>
+<button class="tile category-tile" data-category="انگشتر" onclick="filterCategory('انگشتر')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 6 8l6 12 6-12-2-4zM6 8h12M8 4l4 4 4-4"/></svg></div><b>انگشتر</b><span class="category-count" id="count-ring"></span></button>
+<button class="tile category-tile" data-category="گردنبند" onclick="filterCategory('گردنبند')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4c0 5 10 5 10 10a5 5 0 0 1-10 0c0-5 10-5 10-10"/><circle cx="7" cy="4" r="1.5"/><circle cx="17" cy="4" r="1.5"/></svg></div><b>گردنبند</b><span class="category-count" id="count-necklace"></span></button>
+<button class="tile category-tile" data-category="گوشواره" onclick="filterCategory('گوشواره')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M12 4c2.4 0 3.2 3.1 1.4 4.5M20 12c0 2.4-3.1 3.2-4.5 1.4M12 20c-2.4 0-3.2-3.1-1.4-4.5M4 12c0-2.4 3.1-3.2 4.5-1.4M8 5.2c2-1.4 4.4.7 3.6 2.8m7.2.0c1.4 2-.7 4.4-2.8 3.6m0 7.2c-2 1.4-4.4-.7-3.6-2.8m-7.2 0c-1.4-2 .7-4.4 2.8-3.6"/></svg></div><b>گوشواره</b><span class="category-count" id="count-earrings"></span></button>
+<button class="tile category-tile" data-category="نیم‌ست" onclick="filterCategory('نیم‌ست')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 4-5h8l4 5-8 13L4 8Z M4 8h16M8 3l4 5 4-5M8 8l4 13 4-13"/></svg></div><b>نیم‌ست</b><span class="category-count" id="count-set"></span></button>
+<button class="tile category-tile" data-category="سرویس" onclick="filterCategory('سرویس')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 5 4 4-7 4 7 5-4-2 13H5L3 7Z M5 17h14"/></svg></div><b>سرویس</b><span class="category-count" id="count-service"></span></button>
+<button class="tile category-tile" data-category="النگو" onclick="filterCategory('النگو')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="7.5" ry="9"/><ellipse cx="12" cy="12" rx="4.8" ry="6.2"/></svg></div><b>النگو</b><span class="category-count" id="count-bangle"></span></button>
+<button class="tile category-tile" data-category="دستبند" onclick="filterCategory('دستبند')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6L12 2Zm7 13 .7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7L19 15Z"/></svg></div><b>دستبند</b><span class="category-count" id="count-bracelet"></span></button>
+<button class="tile category-tile" data-category="کارکرده" onclick="filterCategory('کارکرده')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 2-3 3 1-1 2m4 2 3 1 1 4-3 1m-8 5-3 1-3-3 2-2m4-8 3 1 2 3m-8 3 2-3 3-1"/></svg></div><b>طلای کارکرده</b><span class="category-count" id="count-used"></span></button>
 </div>
  <div class="products" id="catalogProducts"></div>
 </section>
@@ -397,11 +407,11 @@ footer a{color:#9a773d}
 </div>
 <nav>
  <div class="nav-inner">
-  <button class="nav-btn active" data-page="home" onclick="showPage('home')"><strong>⌂</strong>خانه</button>
-  <button class="nav-btn" data-page="catalog" onclick="showPage('catalog')"><strong>◇</strong>ویترین</button>
-  <button class="nav-btn" data-page="calculator" onclick="showPage('calculator')"><strong>▦</strong>محاسبه</button>
-  <button class="nav-btn" data-page="budget" onclick="showPage('budget')"><strong>♡</strong>بودجه من</button>
-  <button class="nav-btn" data-page="favorites" onclick="showPage('favorites')"><strong>♥</strong>پسندیده‌ها</button>
+  <button class="nav-btn active" data-page="home" onclick="showPage('home')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"/></svg></strong>خانه</button>
+  <button class="nav-btn" data-page="catalog" onclick="showPage('catalog')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9 9-9Z"/></svg></strong>ویترین</button>
+  <button class="nav-btn" data-page="calculator" onclick="showPage('calculator')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2"/></svg></strong>محاسبه</button>
+  <button class="nav-btn" data-page="budget" onclick="showPage('budget')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></strong>بودجه من</button>
+  <button class="nav-btn" data-page="favorites" onclick="showPage('favorites')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></strong>پسندیده‌ها</button>
  </div>
 </nav>
 
