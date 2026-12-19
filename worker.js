@@ -24,6 +24,21 @@ function reply(data, status, origin) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname === "/health") {
+      const tokenConfigured = Boolean(env.EITAAYAR_TOKEN);
+      const channelConfigured = Boolean(env.EITAAYAR_CHAT_ID);
+      return new Response(JSON.stringify({
+        ok: true,
+        service: "talachi-orders",
+        tokenConfigured,
+        channelConfigured,
+        ready: tokenConfigured && channelConfigured
+      }), {
+        status: 200,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+      });
+    }
     const origin = request.headers.get("Origin") || "";
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors(origin) });
