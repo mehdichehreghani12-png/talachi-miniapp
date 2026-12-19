@@ -46,7 +46,7 @@ async function validSession(request, env) {
 }
 const cookieOptions = "Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=" + MAX_AGE;
 function panel() {
-  return `<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پنل مدیریت طلاچی</title>
+  return \`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پنل مدیریت طلاچی</title>
   <style>
   *{box-sizing:border-box}body{margin:0;background:#f5f8f5;color:#183b2c;font:15px Tahoma,Arial;padding:14px}
   main{max-width:760px;margin:auto}h2{text-align:center;color:#126447}.card{background:white;border:1px solid #dce9df;border-radius:16px;padding:16px;margin:12px 0}
@@ -54,30 +54,63 @@ function panel() {
   label{display:block;font-weight:bold}button{border:0;border-radius:9px;padding:11px 14px;font:inherit;background:#126447;color:white;margin:4px;cursor:pointer}
   button.alt{background:#e8f0ea;color:#174b36}button.danger{background:#a83232}.item{border-bottom:1px solid #e6eee8;padding:12px 0}
   .muted{color:#718078;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
-  </style><main><h2>پنل مدیریت طلاچی</h2><div id="loginPanel" class="card"><h3>ورود مدیر</h3><label>رمز پنل</label><input id="pw" type="password" autocomplete="current-password"><button id="loginBtn" type="button" onclick="doLogin()">ورود</button><p id="loginMsg" class="muted"></p></div>
-  <div id="app" hidden><div class="card"><h3 id="formTitle">افزودن محصول</h3><input id="pid" type="hidden">
-  <label>نام محصول</label><input id="name" placeholder="نام محصول">
-  <label>دسته‌بندی</label><select id="category"><option>انگشتر</option><option>گردنبند</option><option>گوشواره</option><option>نیم‌ست</option><option>سرویس</option><option>النگو</option><option>دستبند</option><option>طلای کارکرده</option></select>
-  <div class="grid"><div><label>وزن (گرم)</label><input id="weight" type="number" step="0.001" min="0"></div><div><label>اجرت (درصد)</label><input id="wage" type="number" step="0.1" min="0"></div></div>
-  <label>نشانی یا نام فایل عکس</label><input id="image" placeholder="مثلاً ring.webp">
-  <label>توضیحات</label><textarea id="description" rows="3"></textarea>
-  <button onclick="save()">ذخیره محصول</button><button class="alt" onclick="resetForm()">پاک‌کردن فرم</button></div>
-  <div class="card"><h3>محصولات ثبت‌شده</h3><div id="items" class="muted">در حال دریافت...</div><button class="alt" onclick="load()">به‌روزرسانی فهرست</button><button class="alt" onclick="logout()">خروج امن</button></div></div></main>
+  </style></head><body><main><h2>پنل مدیریت طلاچی</h2>
+  <section id="loginPanel" class="card"><h3>ورود مدیر</h3><form id="loginForm"><label for="pw">رمز پنل</label><input id="pw" type="password" autocomplete="current-password" required><button id="loginBtn" type="submit">ورود</button></form><p id="loginMsg" class="muted" role="status">برای ورود، رمز پنل را وارد کنید.</p></section>
+  <section id="app" hidden><div class="card"><h3 id="formTitle">افزودن محصول</h3><form id="productForm"><input id="pid" type="hidden">
+  <label for="name">نام محصول</label><input id="name" required placeholder="نام محصول">
+  <label for="category">دسته‌بندی</label><select id="category"><option>انگشتر</option><option>گردنبند</option><option>گوشواره</option><option>نیم‌ست</option><option>سرویس</option><option>النگو</option><option>دستبند</option><option>طلای کارکرده</option></select>
+  <div class="grid"><div><label for="weight">وزن (گرم)</label><input id="weight" type="number" step="0.001" min="0"></div><div><label for="wage">اجرت (درصد)</label><input id="wage" type="number" step="0.1" min="0"></div></div>
+  <label for="image">نشانی یا نام فایل عکس</label><input id="image" placeholder="مثلاً ring.webp">
+  <label for="description">توضیحات</label><textarea id="description" rows="3"></textarea>
+  <button type="submit">ذخیره محصول</button><button class="alt" id="resetBtn" type="button">پاک‌کردن فرم</button></form></div>
+  <div class="card"><h3>محصولات ثبت‌شده</h3><div id="items" class="muted">در حال دریافت...</div><button class="alt" id="refreshBtn" type="button">به‌روزرسانی فهرست</button><button class="alt" id="logoutBtn" type="button">خروج امن</button></div></section></main>
   <script>
-  const $=id=>document.getElementById(id);
-  window.addEventListener("load",()=>{$("loginMsg").textContent="آماده ورود";$("loginBtn").addEventListener("click",doLogin);$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()})});
-  async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'خطا در ارتباط با سرور');return d}
-  async function doLogin(){ $('loginMsg').textContent='در حال بررسی...';try{await api('/api/login',{method:'POST',body:JSON.stringify({password:$('pw').value})});$('loginPanel').hidden=true;$('app').hidden=false;load()}catch(e){$('loginMsg').textContent=e.message}}
-  async function logout(){await api('/api/logout',{method:'POST'});location.reload()}
-  function resetForm(){['pid','name','weight','wage','image','description'].forEach(x=>$(x).value='');$('formTitle').textContent='افزودن محصول'}
-  async function save(){const id=$('pid').value;const p={name:$('name').value.trim(),category:$('category').value,weight:Number($('weight').value)||0,wage:Number($('wage').value)||0,image:$('image').value.trim(),description:$('description').value.trim(),active:true};if(!p.name){alert('نام محصول را وارد کن');return}try{await api(id?'/api/products/'+encodeURIComponent(id):'/api/products',{method:id?'PATCH':'POST',body:JSON.stringify(p)});resetForm();await load();alert('ذخیره شد')}catch(e){alert(e.message)}}
-  function edit(p){$('pid').value=p.id;$('name').value=p.name||'';$('category').value=p.category||'انگشتر';$('weight').value=p.weight||0;$('wage').value=p.wage||0;$('image').value=p.image||'';$('description').value=p.description||p.desc||'';$('formTitle').textContent='ویرایش محصول';window.scrollTo({top:0,behavior:'smooth'})}
-  async function toggle(p){try{await api('/api/products/'+encodeURIComponent(p.id),{method:'PATCH',body:JSON.stringify({active:!p.active})});load()}catch(e){alert(e.message)}}
-  async function remove(p){if(!confirm('این محصول حذف شود؟'))return;try{await api('/api/products/'+encodeURIComponent(p.id),{method:'DELETE'});load()}catch(e){alert(e.message)}}
-  async function load(){try{const d=await api('/api/products');$('items').innerHTML=d.products.map(p=>'<div class="item"><b>'+esc(p.name)+'</b><div class="muted">'+esc(p.category||'')+' | '+Number(p.weight||0)+' گرم | اجرت '+Number(p.wage||0)+'٪ | '+(p.active?'فعال':'غیرفعال')+'</div><button class="alt" onclick="editById(\''+escAttr(p.id)+'\')">ویرایش</button><button class="alt" onclick="toggleById(\''+escAttr(p.id)+'\')">'+(p.active?'غیرفعال‌کردن':'فعال‌کردن')+'</button><button class="danger" onclick="removeById(\''+escAttr(p.id)+'\')">حذف</button></div>').join('')||'محصولی ثبت نشده است';window.products=d.products}catch(e){$('items').textContent=e.message;if(String(e.message).includes('Unauthorized')){$('loginPanel').hidden=false;$('app').hidden=true}}}
-  function editById(id){edit(window.products.find(p=>p.id===id))}function toggleById(id){toggle(window.products.find(p=>p.id===id))}function removeById(id){remove(window.products.find(p=>p.id===id))}
-  function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escAttr(s){return String(s??'').replace(/\\/g,'').replace(/'/g,'')}
-  </script></html>`;
+  (function(){
+    const $=id=>document.getElementById(id);
+    let products=[];
+    async function api(url,opts){
+      opts=opts||{};opts.headers=Object.assign({'Content-Type':'application/json'},opts.headers||{});
+      let response;
+      try{response=await fetch(url,opts)}catch(e){throw new Error('ارتباط با سرور برقرار نشد؛ اینترنت را بررسی کنید.')}
+      let data={};try{data=await response.json()}catch(e){}
+      if(!response.ok)throw new Error(data.error||('خطای سرور: '+response.status));
+      return data;
+    }
+    $('loginForm').addEventListener('submit',async function(e){
+      e.preventDefault();const button=$('loginBtn');button.disabled=true;$('loginMsg').textContent='در حال بررسی رمز...';
+      try{await api('/api/login',{method:'POST',body:JSON.stringify({password:$('pw').value})});$('loginPanel').hidden=true;$('app').hidden=false;await loadProducts();}
+      catch(err){$('loginMsg').textContent=err.message;}
+      finally{button.disabled=false;}
+    });
+    $('productForm').addEventListener('submit',async function(e){
+      e.preventDefault();const id=$('pid').value;
+      const p={name:$('name').value.trim(),category:$('category').value,weight:Number($('weight').value)||0,wage:Number($('wage').value)||0,image:$('image').value.trim(),description:$('description').value.trim(),active:true};
+      try{await api(id?'/api/products/'+encodeURIComponent(id):'/api/products',{method:id?'PATCH':'POST',body:JSON.stringify(p)});resetForm();await loadProducts();alert('محصول ذخیره شد.');}
+      catch(err){alert(err.message);}
+    });
+    function resetForm(){['pid','name','weight','wage','image','description'].forEach(id=>$(id).value='');$('formTitle').textContent='افزودن محصول';}
+    function safe(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+    async function loadProducts(){
+      $('items').textContent='در حال دریافت...';
+      try{const data=await api('/api/products');products=data.products||[];render();}
+      catch(err){$('items').textContent=err.message;if(err.message==='Unauthorized'){$('loginPanel').hidden=false;$('app').hidden=true;}}
+    }
+    function render(){
+      $('items').innerHTML=products.map((p,i)=>'<div class="item"><b>'+safe(p.name)+'</b><div class="muted">'+safe(p.category)+' | '+Number(p.weight||0)+' گرم | اجرت '+Number(p.wage||0)+'٪ | '+(p.active?'فعال':'غیرفعال')+'</div><button class="alt" type="button" data-action="edit" data-index="'+i+'">ویرایش</button><button class="alt" type="button" data-action="toggle" data-index="'+i+'">'+(p.active?'غیرفعال‌کردن':'فعال‌کردن')+'</button><button class="danger" type="button" data-action="delete" data-index="'+i+'">حذف</button></div>').join('')||'محصولی ثبت نشده است';
+    }
+    $('items').addEventListener('click',async function(e){
+      const button=e.target.closest('button[data-action]');if(!button)return;const p=products[Number(button.dataset.index)];if(!p)return;
+      try{
+        if(button.dataset.action==='edit'){$('pid').value=p.id;$('name').value=p.name||'';$('category').value=p.category||'انگشتر';$('weight').value=p.weight||0;$('wage').value=p.wage||0;$('image').value=p.image||'';$('description').value=p.description||p.desc||'';$('formTitle').textContent='ویرایش محصول';window.scrollTo(0,0);}
+        if(button.dataset.action==='toggle'){await api('/api/products/'+encodeURIComponent(p.id),{method:'PATCH',body:JSON.stringify({active:!p.active})});await loadProducts();}
+        if(button.dataset.action==='delete'&&confirm('این محصول حذف شود؟')){await api('/api/products/'+encodeURIComponent(p.id),{method:'DELETE'});await loadProducts();}
+      }catch(err){alert(err.message);}
+    });
+    $('resetBtn').addEventListener('click',resetForm);
+    $('refreshBtn').addEventListener('click',loadProducts);
+    $('logoutBtn').addEventListener('click',async function(){try{await api('/api/logout',{method:'POST'});}finally{location.reload();}});
+  })();
+  </script></body></html>\`;
 }
 export default {
  async fetch(request, env) {
