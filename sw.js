@@ -1,4 +1,4 @@
-const CACHE_NAME = 'talachi-shell-v7';
+const CACHE_NAME = 'talachi-v20261220-hero';
 const APP_SHELL = [
   './',
   './index.html',
