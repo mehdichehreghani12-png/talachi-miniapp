@@ -931,16 +931,13 @@ function calculatePrice(){
 function giftSuggest(){
  const b=Number(document.getElementById('giftBudget').value);
  const o=document.getElementById('giftOccasion').value;
- const out=document.getElementById('giftResult');
- out.hidden=false;
- if(!b||b<=0||!goldRate){
-  out.textContent='بودجه را وارد کنید و از دریافت نرخ روز مطمئن شوید.';
-  return;
- }
- const weight=b/(goldRate*1.07);
- out.innerHTML=`برای مناسبت «${o}»، با بودجه ${toman(b)} می‌توانی مدل‌های ظریف با وزن تقریبی تا <b>${weight.toFixed(3).replace('.', '٫')} گرم</b> را بررسی کنی.`;
+ const out=document.getElementById('giftResult');out.hidden=false;
+ if(!b||b<=0||!goldRate){out.textContent='بودجه را وارد کن و از دریافت نرخ روز مطمئن شو.';return;}
+ const eligible=products.map(p=>{const fixed=Number(p.price)||0,w=Number(p.weight)||0,fee=Number(p.wage)||0;const price=fixed>0?fixed:(w>0?goldRate*w*(1+fee/100):0);return {p,price};}).filter(x=>x.price>0&&x.price<=b).sort((a,b)=>a.price-b.price);
+ if(!eligible.length){out.textContent='فعلاً محصولی با قیمت قابل محاسبه در این بودجه پیدا نشد. برای پیشنهاد دقیق، قیمت یا وزن و اجرت محصولات باید تکمیل شود.';return;}
+ out.innerHTML='پیشنهادها برای «'+safeText(o)+'» با بودجه تو:<div>'+eligible.slice(0,6).map(x=>'<div class="license-card"><img src="'+safeText(x.p.image)+'" alt=""><div><b>'+safeText(x.p.name)+'</b><small>برآورد: '+toman(x.price)+'</small><button type="button" data-gift-add="'+safeText(x.p.name)+'">افزودن به سبد</button></div></div>').join('')+'</div>';
+ out.querySelectorAll('[data-gift-add]').forEach(btn=>btn.addEventListener('click',()=>{const p=products.find(x=>x.name===btn.dataset.giftAdd);if(p)addToCart(p);}));
 }
-
 function renderOrderDrafts(){
  const box=document.getElementById('orderDrafts');if(!box)return;
  let drafts=[];try{drafts=JSON.parse(localStorage.getItem('talachi_order_drafts')||'[]')}catch(e){}
