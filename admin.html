@@ -74,7 +74,7 @@ small{color:#8b7770}
 
 <div class="card">
 <h3>اتصال امن برای انتشار مستقیم</h3>
-<p><small>برای انتشار مستقیم، یک توکن محدود گیت‌هاب لازم است. توکن فقط در همین نشست مرورگر نگهداری می‌شود و به سرور دیگری ارسال نمی‌شود.</small></p>
+<p><small>برای انتشار مستقیم، یک توکن محدود گیت‌هاب لازم است. توکن روی همین مرورگر و دستگاه ذخیره می‌شود تا هر بار نیاز به واردکردن دوباره نباشد. آن را روی دستگاه عمومی ذخیره نکن.</small></p>
 <label>توکن دسترسی گیت‌هاب</label>
 <input id="githubToken" type="password" autocomplete="off" placeholder="github_pat_..." />
 <button class="secondary" onclick="saveToken()">ذخیره موقت توکن</button>
@@ -101,12 +101,13 @@ function setStatus(message,isError=false){
 function saveToken(){
  const token=document.getElementById('githubToken').value.trim();
  if(!token){alert('توکن را وارد کن.');return}
- sessionStorage.setItem('talachi_github_token',token);
+ localStorage.setItem('talachi_github_token',token);
+ sessionStorage.removeItem('talachi_github_token');
  document.getElementById('githubToken').value='';
- setStatus('توکن فقط تا پایان این نشست مرورگر نگهداری می‌شود.');
+ setStatus('توکن در همین مرورگر ذخیره شد؛ دفعات بعد نیاز به ورود دوباره نیست.');
 }
 function getToken(){
- return sessionStorage.getItem('talachi_github_token')||'';
+ return localStorage.getItem('talachi_github_token')||sessionStorage.getItem('talachi_github_token')||'';
 }
 async function githubRequest(path,options={}){
  const token=getToken();
