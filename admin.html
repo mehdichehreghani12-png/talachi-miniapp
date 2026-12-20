@@ -178,7 +178,8 @@ function addProduct(){
   price:Number(document.getElementById('price').value)||0,
   image:pendingImage||document.getElementById('image').value.trim(),
   desc:document.getElementById('desc').value.trim(),
-  active:true
+  active:true,
+  available:true
  };
  if(!p.name){alert('نام محصول را وارد کن');return}
  if(!p.image){alert('عکس محصول را انتخاب کن یا نام فایل عکس را وارد کن.');return}
@@ -199,7 +200,7 @@ function render(){
  </div>
  <div style="display:flex;flex-direction:column;gap:4px">
  <button class="secondary" onclick="editProduct(${i})">ویرایش</button>
- <button class="secondary" onclick="toggleProduct(${i})">${p.active===false?'فعال‌سازی':'ناموجود کردن'}</button>
+ <button class="secondary" onclick="toggleProduct(${i})">${p.available===false?'موجود کردن':'ناموجود کردن'}</button>
  <button class="secondary" onclick="removeProduct(${i})">حذف</button>
  </div>
  </div>`).join('');
@@ -213,7 +214,7 @@ function editProduct(i){
  const desc=prompt('توضیحات محصول:',p.desc||'');if(desc===null)return;
  p.name=name.trim()||p.name;p.weight=Math.max(0,Number(weight)||0);p.wage=Math.max(0,Number(wage)||0);p.price=Math.max(0,Number(price)||0);p.desc=desc.trim();save();
 }
-function toggleProduct(i){if(!products[i])return;products[i].active=products[i].active===false?true:false;save()}
+function toggleProduct(i){if(!products[i])return;products[i].available=products[i].available===false?true:false;products[i].active=true;save()}
 function removeProduct(i){products.splice(i,1);save()}
 function save(){localStorage.setItem('talachi_admin_products',JSON.stringify(products));localStorage.setItem('talachi_catalog_dirty','1');render()}
 function clearAll(){
