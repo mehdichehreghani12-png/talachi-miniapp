@@ -550,7 +550,7 @@ footer{padding:27px 0 15px;color:#827b6e}
 
 <section id="productDetail" class="page"><button class="back" onclick="showPage('catalog')">← بازگشت به ویترین</button><div id="productDetailContent"></div></section>
 
-<section id="gift" class="page">
+<section id="cart" class="page"><button class="back" onclick="showPage('home')">← بازگشت</button><div class="section-head"><h3>سبد انتخاب‌های من</h3><span id="cartCount" class="hint">۰ محصول</span></div><div class="panel"><div id="cartItems"></div><div id="cartSummary"></div><button class="btn" onclick="continueCartOrder()">ادامه و ثبت درخواست</button><button class="btn-secondary" style="width:100%;margin-top:8px" onclick="clearCart()">خالی‌کردن سبد</button><p class="notice">پرداخت آنلاین در این نسخه فعال نیست؛ این بخش درخواست خرید را برای بررسی گالری آماده می‌کند.</p></div></section><section id="trust" class="page"><button class="back" onclick="showPage('home')">← بازگشت</button><div class="section-head"><h3>راهنمای خرید مطمئن</h3></div><div class="panel"><h4>پیش از پرداخت</h4><p class="notice">وزن، عیار، اجرت، قیمت نهایی، موجودی، مشخصات فاکتور، هزینه و روش ارسال را به‌صورت مکتوب از گالری تأیید بگیر.</p><h4>فاکتور و اصالت</h4><p class="notice">پیش از واریز وجه، درباره مشخصات فاکتور و مدارک محصول سؤال کن و تا دریافت پاسخ روشن پرداخت نکن.</p><h4>ارسال و پیگیری</h4><p class="notice">روش ارسال، بیمه مرسوله، هزینه، زمان تحویل و کد رهگیری را پیش از نهایی‌شدن سفارش هماهنگ کن.</p><h4>تعویض و مرجوعی</h4><p class="notice">شرایط انصراف، تعویض یا مرجوعی را برای همان محصول پیش از پرداخت به‌صورت مکتوب دریافت کن.</p><a class="action-link" href="https://eitaa.com/joinchat/264701360C0f718d6342" target="_blank" rel="noopener">ارتباط با پشتیبانی گالری چ</a></div></section><section id="gift" class="page">
  <button class="back" onclick="showPage('home')">← بازگشت</button>
  <div class="section-head"><h3>کادویاب طلا</h3></div>
  <div class="panel">
@@ -783,7 +783,7 @@ function renderProducts(list,target){
    </div>
    <p class="product-price">${productPriceText(p)}</p>
    <button class="btn-secondary" style="width:100%;margin-top:7px" type="button" data-view-index="${i}">مشاهده جزئیات</button>
-   <button class="product-action" type="button" data-product-index="${i}">درخواست این محصول</button>
+   <button class="product-action" type="button" data-product-index="${i}">درخواست این محصول</button><button class="btn-secondary" style="width:100%;margin-top:6px" type="button" data-cart-index="${i}">افزودن به سبد</button>
    <div class="product-tools">
     <button type="button" data-favorite-key="${encodeURIComponent(key)}" class="${isSaved?'saved':''}">${isSaved?'♥ ذخیره شد':'♡ پسندیدم'}</button>
     <button type="button" data-share-index="${i}">اشتراک‌گذاری</button>
@@ -796,6 +796,7 @@ function renderProducts(list,target){
   button.addEventListener('click',open);
   if(button.tagName!=='BUTTON')button.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
  });
+ el.querySelectorAll('[data-cart-index]').forEach(button=>button.addEventListener('click',()=>addToCart(list[Number(button.dataset.cartIndex)])));
  el.querySelectorAll('[data-product-index]').forEach(button=>{
   button.addEventListener('click',()=>{const p=list[Number(button.dataset.productIndex)];if(p)openProductOrder(p);});
  });
@@ -1027,6 +1028,15 @@ async function loadProducts(){
  filterCategory('همه');
 }
 
+
+let cartItems=JSON.parse(localStorage.getItem('talachi_cart')||'[]');
+function saveCart(){localStorage.setItem('talachi_cart',JSON.stringify(cartItems));renderCart();}
+function addToCart(p){if(!p)return;let x=cartItems.find(x=>x.key===productKey(p));if(x)x.qty=Math.min(20,x.qty+1);else cartItems.push({key:productKey(p),name:p.name,category:p.category,image:p.image,weight:Number(p.weight)||0,wage:Number(p.wage)||0,price:Number(p.price)||0,qty:1});saveCart();alert('به سبد اضافه شد.');}
+function changeCartQty(i,d){if(!cartItems[i])return;cartItems[i].qty+=d;cartItems=cartItems.filter(x=>x.qty>0&&x.qty<=20);saveCart();}
+function clearCart(){if(!confirm('سبد خالی شود؟'))return;cartItems=[];saveCart();}
+function renderCart(){const box=document.getElementById('cartItems'),sum=document.getElementById('cartSummary');if(!box)return;const count=cartItems.reduce((n,x)=>n+x.qty,0);document.getElementById('cartCount').textContent=count.toLocaleString('fa-IR')+' محصول';if(!cartItems.length){box.innerHTML='<p class="notice">سبد خالی است؛ از ویترین محصول اضافه کن.</p>';sum.innerHTML='';return;}box.innerHTML=cartItems.map((x,i)=>'<div class="license-card"><img src="'+safeText(x.image)+'" alt=""><div><b>'+safeText(x.name)+'</b><small>'+safeText(x.category)+' · تعداد '+x.qty+'</small><small>وزن: '+(x.weight||'ثبت نشده')+' گرم · اجرت: '+(x.wage||'ثبت نشده')+'٪</small><button onclick="changeCartQty('+i+',-1)">−</button> <button onclick="changeCartQty('+i+',1)">+</button></div></div>').join('');const valid=cartItems.every(x=>x.price>0||(goldRate>0&&x.weight>0));const amount=cartItems.reduce((n,x)=>n+(x.price>0?x.price:goldRate*x.weight*(1+x.wage/100))*x.qty,0);sum.innerHTML='<p class="notice">'+(valid?'جمع برآوردی: <b>'+toman(amount)+'</b>':'برای برآورد جمع، قیمت یا وزن و اجرت محصولات باید تکمیل شود.')+'</p>';}
+function continueCartOrder(){if(!cartItems.length){alert('سبد خالی است.');return;}showPage('order');document.getElementById('orderProduct').value='سایر';document.getElementById('orderDetails').value='درخواست بررسی سبد خرید:\n'+cartItems.map(x=>'• '+x.name+' × '+x.qty+' | وزن: '+(x.weight||'ثبت نشده')+' گرم | اجرت: '+(x.wage||'ثبت نشده')+'٪').join('\n')+'\nلطفاً قیمت نهایی و موجودی را اعلام کنید.';document.getElementById('orderResult').hidden=true;}
+
 function renderLicenses(){
  const box=document.getElementById('licenseList');if(!box)return;
  let items=[];try{items=JSON.parse(localStorage.getItem('talachi_licenses')||'[]')}catch(e){}
@@ -1056,6 +1066,7 @@ function removeLicense(index){
 
 renderOrderDrafts();
 renderLicenses();
+renderCart();
 showTodayJalali();
 loadProducts();
 loadRate();
