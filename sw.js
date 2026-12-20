@@ -1,4 +1,4 @@
-const CACHE_NAME = 'talachi-v20261220-hero';
+const CACHE_NAME = 'talachi-v20261220-cart-trust';
 const APP_SHELL = [
   './',
   './index.html',
