@@ -1,4 +1,3 @@
-
 [
   {
     "name": "انگشتر طلای رنگی",
@@ -48,7 +47,8 @@
     "weight": 0,
     "wage": 0,
     "price": 0,
-    "active": true
+    "active": true,
+    "available": false
   },
   {
     "name": "دستبند برگ",
@@ -58,7 +58,7 @@
     "weight": 0,
     "wage": 0,
     "price": 0,
-    "active": true
+    "active": false
   },
   {
     "name": "دستبند قطره‌ای",
@@ -88,7 +88,8 @@
     "weight": 0,
     "wage": 0,
     "price": 0,
-    "active": true
+    "active": true,
+    "available": false
   },
   {
     "name": "گوشواره قلبی",
@@ -218,6 +219,16 @@
     "weight": 0,
     "wage": 0,
     "price": 0,
+    "active": true
+  },
+  {
+    "name": "نیم ست طرح گل",
+    "category": "طلای کارکرده",
+    "weight": 11.1,
+    "wage": 6,
+    "price": 0,
+    "image": "uploads/product-1797751687987-23.webp",
+    "desc": "کاملا سالم؛ بدون اجرت و مالیات فقط و فقط ۶ درصد",
     "active": true
   }
 ]
