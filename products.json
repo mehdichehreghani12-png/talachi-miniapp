@@ -371,5 +371,71 @@
     "desc": "",
     "active": true,
     "available": true
+  },
+  {
+    "name": "انگشتر دی زی جی",
+    "category": "انگشتر",
+    "weight": 4.76,
+    "wage": 7.5,
+    "price": 0,
+    "image": "uploads/product-1798571025343-36.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "انگشتر دی زی جی",
+    "category": "انگشتر",
+    "weight": 3.82,
+    "wage": 7.5,
+    "price": 0,
+    "image": "uploads/product-1798571032352-37.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "انگشتر کاسیو",
+    "category": "انگشتر",
+    "weight": 2.76,
+    "wage": 7.5,
+    "price": 0,
+    "image": "uploads/product-1798571035725-38.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "انگشتر کاسیو",
+    "category": "انگشتر",
+    "weight": 2.88,
+    "wage": 7.5,
+    "price": 0,
+    "image": "uploads/product-1798571040378-39.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "انگشتر کاسیو",
+    "category": "انگشتر",
+    "weight": 2.71,
+    "wage": 7.5,
+    "price": 0,
+    "image": "uploads/product-1798571045525-40.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "انگشتر بوچلاتی",
+    "category": "انگشتر",
+    "weight": 1.2,
+    "wage": 7.5,
+    "price": 0,
+    "image": "uploads/product-1798571047386-41.webp",
+    "desc": "",
+    "active": true,
+    "available": true
   }
 ]
