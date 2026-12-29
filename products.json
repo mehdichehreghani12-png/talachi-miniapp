@@ -4,8 +4,8 @@
     "category": "انگشتر",
     "image": "ring.webp",
     "desc": "انگشتر طلای ظریف با نگین‌های رنگی",
-    "weight": 0,
-    "wage": 0,
+    "weight": 3.68,
+    "wage": 8,
     "price": 0,
     "active": true
   },
@@ -14,8 +14,8 @@
     "category": "گوشواره",
     "image": "earrings.webp",
     "desc": "گوشواره حلقه‌ای با آویز ظریف",
-    "weight": 0,
-    "wage": 0,
+    "weight": 1.38,
+    "wage": 8,
     "price": 0,
     "active": true
   },
@@ -24,8 +24,8 @@
     "category": "گردنبند",
     "image": "necklace-bracelet.webp",
     "desc": "ست ظریف با طرح شبدر سبز",
-    "weight": 0,
-    "wage": 0,
+    "weight": 1.63,
+    "wage": 12,
     "price": 0,
     "active": true
   },
@@ -34,18 +34,19 @@
     "category": "گوشواره",
     "image": "earrings-star.webp",
     "desc": "گوشواره طلا با طرح ستاره",
-    "weight": 0,
-    "wage": 0,
+    "weight": 1.27,
+    "wage": 6,
     "price": 0,
-    "active": true
+    "active": true,
+    "available": false
   },
   {
     "name": "دستبند گل",
     "category": "دستبند",
     "image": "bracelet-flower.webp",
     "desc": "دستبند طلا با طرح گل",
-    "weight": 0,
-    "wage": 0,
+    "weight": 1.32,
+    "wage": 7,
     "price": 0,
     "active": true,
     "available": false
@@ -55,28 +56,30 @@
     "category": "دستبند",
     "image": "bracelet-leaf.webp",
     "desc": "دستبند طلا با طرح برگ",
-    "weight": 0,
-    "wage": 0,
+    "weight": 1.27,
+    "wage": 7,
     "price": 0,
-    "active": false
+    "active": true,
+    "available": false
   },
   {
     "name": "دستبند قطره‌ای",
     "category": "دستبند",
     "image": "bracelet-drops.webp",
     "desc": "دستبند طلای ظریف با طرح قطره",
-    "weight": 0,
-    "wage": 0,
+    "weight": 1.32,
+    "wage": 7,
     "price": 0,
-    "active": true
+    "active": true,
+    "available": false
   },
   {
     "name": "گردنبند یاقوتی",
     "category": "گردنبند",
     "image": "necklace-ruby.webp",
     "desc": "گردنبند طلا با نگین قرمز",
-    "weight": 0,
-    "wage": 0,
+    "weight": 2.38,
+    "wage": 13,
     "price": 0,
     "active": true
   },
@@ -96,8 +99,8 @@
     "category": "گوشواره",
     "image": "earrings-heart.webp",
     "desc": "گوشواره طلا با طرح قلب",
-    "weight": 0,
-    "wage": 0,
+    "weight": 1.24,
+    "wage": 11,
     "price": 0,
     "active": true
   },
@@ -106,18 +109,18 @@
     "category": "گوشواره",
     "image": "earrings-double-circle.webp",
     "desc": "گوشواره طلا با طرح دو حلقه",
-    "weight": 0,
-    "wage": 0,
+    "weight": 2.64,
+    "wage": 11,
     "price": 0,
     "active": true
   },
   {
-    "name": "گردنبند سنگ مشکی",
+    "name": "گردنبند سنگ سرخ",
     "category": "گردنبند",
     "image": "necklace-black-stones.webp",
     "desc": "گردنبند طلا با سنگ‌های مشکی",
-    "weight": 0,
-    "wage": 0,
+    "weight": 2.76,
+    "wage": 13,
     "price": 0,
     "active": true
   },
@@ -126,18 +129,19 @@
     "category": "دستبند",
     "image": "bracelet-pendant.webp",
     "desc": "دستبند طلا با آویز ظریف",
-    "weight": 0,
-    "wage": 0,
+    "weight": 1.38,
+    "wage": 7,
     "price": 0,
-    "active": true
+    "active": true,
+    "available": false
   },
   {
     "name": "انگشتر طلای نگین رنگی",
     "category": "انگشتر",
     "image": "ring-04.webp",
     "desc": "انگشتر طلای طرح بافت با نگین‌های رنگی",
-    "weight": 0,
-    "wage": 0,
+    "weight": 3.83,
+    "wage": 8,
     "price": 0,
     "active": true
   },
@@ -146,8 +150,8 @@
     "category": "انگشتر",
     "image": "ring-05.webp",
     "desc": "انگشتر طلای ظریف با طرح پاپیون و نگین رنگی",
-    "weight": 0,
-    "wage": 0,
+    "weight": 3.91,
+    "wage": 8,
     "price": 0,
     "active": true
   },
@@ -156,28 +160,30 @@
     "category": "انگشتر",
     "image": "ring-06.webp",
     "desc": "انگشتر طلای دو تکه با طراحی پیچشی و نگین‌های رنگی",
-    "weight": 0,
-    "wage": 0,
+    "weight": 3.68,
+    "wage": 8,
     "price": 0,
-    "active": true
+    "active": true,
+    "available": false
   },
   {
     "name": "انگشتر قلب قفل‌دار",
     "category": "انگشتر",
     "image": "ring-07.webp",
     "desc": "انگشتر طلای طرح قلب و قفل",
-    "weight": 0,
-    "wage": 0,
+    "weight": 5.49,
+    "wage": 8,
     "price": 0,
-    "active": true
+    "active": true,
+    "available": false
   },
   {
     "name": "انگشتر نگین‌دار سلطنتی",
     "category": "انگشتر",
     "image": "ring-08.webp",
     "desc": "انگشتر طلای نگین‌دار با طراحی پرجزئیات",
-    "weight": 0,
-    "wage": 0,
+    "weight": 3.18,
+    "wage": 8,
     "price": 0,
     "active": true
   },
@@ -186,18 +192,19 @@
     "category": "انگشتر",
     "image": "ring-09.webp",
     "desc": "انگشتر طلای ساده و شیک با ردیف‌های موازی",
-    "weight": 0,
-    "wage": 0,
+    "weight": 2.14,
+    "wage": 8,
     "price": 0,
-    "active": true
+    "active": true,
+    "available": false
   },
   {
     "name": "انگشتر طلای چندلایه",
     "category": "انگشتر",
     "image": "ring-10.webp",
     "desc": "انگشتر طلای چندلایه با ترکیب رنگی و نگین‌کاری",
-    "weight": 0,
-    "wage": 0,
+    "weight": 2.24,
+    "wage": 8,
     "price": 0,
     "active": true
   },
@@ -206,8 +213,8 @@
     "category": "انگشتر",
     "image": "ring-11.webp",
     "desc": "انگشتر طلای ظریف با طراحی موجی و نگین‌های درخشان",
-    "weight": 0,
-    "wage": 0,
+    "weight": 3.18,
+    "wage": 8,
     "price": 0,
     "active": true
   },
@@ -216,10 +223,11 @@
     "category": "انگشتر",
     "image": "ring-12.webp",
     "desc": "انگشتر طلای چند ردیفه با قاب بیضی و نگین‌های درخشان",
-    "weight": 0,
-    "wage": 0,
+    "weight": 3.27,
+    "wage": 8,
     "price": 0,
-    "active": true
+    "active": true,
+    "available": false
   },
   {
     "name": "نیم ست طرح گل",
