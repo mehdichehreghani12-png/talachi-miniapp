@@ -229,7 +229,8 @@
     "price": 0,
     "image": "uploads/product-1797751687987-23.webp",
     "desc": "کاملا سالم؛ بدون اجرت و مالیات فقط و فقط ۶ درصد",
-    "active": true
+    "active": true,
+    "available": false
   },
   {
     "name": "پلاک تک",
