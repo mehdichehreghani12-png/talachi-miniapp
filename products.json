@@ -316,5 +316,60 @@
     "desc": "",
     "active": true,
     "available": false
+  },
+  {
+    "name": "دستبند زرو",
+    "category": "دستبند",
+    "weight": 4.1,
+    "wage": 7.5,
+    "price": 0,
+    "image": "uploads/product-1798559087607-31.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "دستبند زرو",
+    "category": "دستبند",
+    "weight": 3.22,
+    "wage": 7.5,
+    "price": 0,
+    "image": "uploads/product-1798559091553-32.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "دستبند زرو",
+    "category": "دستبند",
+    "weight": 3.24,
+    "wage": 7.5,
+    "price": 0,
+    "image": "uploads/product-1798559093440-33.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "دستبند زرو",
+    "category": "دستبند",
+    "weight": 4.2,
+    "wage": 7.5,
+    "price": 0,
+    "image": "uploads/product-1798559095558-34.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "دستبند زرو",
+    "category": "دستبند",
+    "weight": 3.85,
+    "wage": 7.5,
+    "price": 0,
+    "image": "uploads/product-1798559097369-35.webp",
+    "desc": "",
+    "active": true,
+    "available": true
   }
 ]
