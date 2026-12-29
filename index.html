@@ -426,7 +426,7 @@ footer{padding:27px 0 15px;color:#827b6e}
 .category-ribbon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .category-ribbon button{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:7px;border:1px solid #d9c9aa;border-radius:5px 17px 5px 17px;background:linear-gradient(145deg,#fffdf7,#f3ead9);box-shadow:0 7px 17px #352a1710;color:#173c2e}
 .category-thumb{display:block;width:100%;height:105px;border-radius:4px 12px 4px 12px;background-size:cover;background-position:center;background-color:#eee3cf;border:1px solid #e3d4b8}
-.thumb-ring{background-image:url('ring-04.webp')}.thumb-necklace{background-image:url('necklace-ruby.webp')}.thumb-earring{background-image:url('earrings-double-circle.webp')}.thumb-bracelet{background-image:url('bracelet-flower.webp')}.thumb-set{background-image:url('necklace-bracelet.webp')}
+.thumb-ring{background-image:url('ring-04.webp')}.thumb-plaque{background:radial-gradient(circle at 50% 42%,#f8e8b9 0 8%,transparent 9%),linear-gradient(135deg,#d9c18b,#f8efd9 48%,#b58a43)}.thumb-necklace{background-image:url('necklace-ruby.webp')}.thumb-earring{background-image:url('earrings-double-circle.webp')}.thumb-bracelet{background-image:url('bracelet-flower.webp')}.thumb-set{background-image:url('necklace-bracelet.webp')}
 .category-ribbon button b{display:block;padding:9px 3px 4px;font-size:12px}
 #licenses .field input[type=file]{padding:10px;font-size:11px}
 .license-card{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:center;padding:10px;margin:9px 0;border:1px solid #e3d5bb;border-radius:5px 15px 5px 15px;background:#fffaf0}
@@ -571,6 +571,7 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
    <button onclick="showPage('catalog');filterCategory('دستبند')"><span class="category-thumb thumb-bracelet"></span><b>دستبند</b></button>
    <button onclick="showPage('catalog');filterCategory('النگو')"><span class="category-thumb thumb-bangle"></span><b>النگو</b></button>
    <button onclick="showPage('catalog');filterCategory('نیم‌ست')"><span class="category-thumb thumb-set"></span><b>نیم‌ست</b></button>
+   <button onclick="showPage('catalog');filterCategory('پلاک')"><span class="category-thumb thumb-plaque"></span><b>پلاک</b></button>
   </div>
  </div>
 
@@ -646,6 +647,7 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
 <button class="tile category-tile" data-category="سرویس" onclick="filterCategory('سرویس')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 5 4 4-7 4 7 5-4-2 13H5L3 7Z M5 17h14"/></svg></div><b>سرویس</b><span class="category-count" id="count-service"></span></button>
 <button class="tile category-tile" data-category="النگو" onclick="filterCategory('النگو')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="7.5" ry="9"/><ellipse cx="12" cy="12" rx="4.8" ry="6.2"/></svg></div><b>النگو</b><span class="category-count" id="count-bangle"></span></button>
 <button class="tile category-tile" data-category="دستبند" onclick="filterCategory('دستبند')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6L12 2Zm7 13 .7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7L19 15Z"/></svg></div><b>دستبند</b><span class="category-count" id="count-bracelet"></span></button>
+<button class="tile category-tile" data-category="پلاک" onclick="filterCategory('پلاک')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3c0 5 10 5 10 10a5 5 0 0 1-10 0c0-5 10-5 10-10"/><circle cx="7" cy="3" r="1.5"/><circle cx="17" cy="3" r="1.5"/></svg></div><b>پلاک</b><span class="category-count" id="count-plaque"></span></button>
 <button class="tile category-tile" data-category="کارکرده" onclick="filterCategory('کارکرده')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 2-3 3 1-1 2m4 2 3 1 1 4-3 1m-8 5-3 1-3-3 2-2m4-8 3 1 2 3m-8 3 2-3 3-1"/></svg></div><b>طلای کارکرده</b><span class="category-count" id="count-used"></span></button>
 </div>
  <div class="products" id="catalogProducts"></div>
@@ -669,7 +671,7 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
  <div class="section-head"><h3>درخواست سفارش</h3></div>
  <div class="panel">
   <div class="field"><label>نام شما</label><input id="customerName" placeholder="نام و نام خانوادگی"></div>
-  <div class="field"><label>نوع محصول</label><select id="orderProduct"><option>انگشتر</option><option>گردنبند</option><option>گوشواره</option><option>نیم‌ست</option><option>سرویس</option><option>النگو</option><option>دستبند</option><option>طلای کارکرده</option><option>سایر</option></select></div>
+  <div class="field"><label>نوع محصول</label><select id="orderProduct"><option>انگشتر</option><option>گردنبند</option><option>گوشواره</option><option>نیم‌ست</option><option>سرویس</option><option>النگو</option><option>دستبند</option><option>پلاک</option><option>طلای کارکرده</option><option>سایر</option></select></div>
   <div class="field"><label>بودجه تقریبی (تومان)</label><input id="orderBudget" type="number" placeholder="مثلاً ۲۰۰۰۰۰۰۰"></div>
   <div class="field"><label>توضیحات مدل دلخواه</label><textarea id="orderDetails" placeholder="مثلاً ظریف، سبک، مناسب هدیه..."></textarea></div>
   <button class="btn" onclick="prepareOrder()">آماده‌سازی درخواست</button>
@@ -991,7 +993,7 @@ function categoryMatches(value,selected){
  return c===selected;
 }
 function updateCategoryCounts(){
- const defs=[['همه','all'],['انگشتر','ring'],['گردنبند','necklace'],['گوشواره','earrings'],['نیم‌ست','set'],['سرویس','service'],['النگو','bangle'],['دستبند','bracelet'],['کارکرده','used']];
+ const defs=[['همه','all'],['انگشتر','ring'],['گردنبند','necklace'],['گوشواره','earrings'],['نیم‌ست','set'],['سرویس','service'],['النگو','bangle'],['دستبند','bracelet'],['پلاک','plaque'],['کارکرده','used']];
  defs.forEach(([cat,id])=>{const el=document.getElementById('count-'+id);if(el)el.textContent=(cat==='همه'?products.length:products.filter(p=>categoryMatches(p.category,cat)).length)+' محصول';});
 }
 
