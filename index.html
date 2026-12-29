@@ -532,6 +532,35 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
   .nav-btn { font-size: 11px; }
 }
 
+
+/* Compact product cards: mobile-first, keep essential buying information */
+.product-info{padding:10px!important;display:flex;flex-direction:column;gap:5px}
+.product-info>.product-name{display:block!important;font-size:15px!important;line-height:1.65!important;min-height:0!important;margin:0 0 1px;color:#203e31}
+.product-status-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-height:24px}
+.product-status-line .tag,.product-status-line .stock{margin:0;font-size:10px!important;padding:3px 8px;line-height:1.6}
+.product-specs-compact{display:flex!important;gap:7px!important;margin:3px 0!important}
+.product-specs-compact span{flex:1;display:flex!important;align-items:center;justify-content:center;gap:4px;padding:6px 4px!important;border-radius:8px;background:#faf6ed;border:1px solid #eee4d2;font-size:10px!important;line-height:1.5!important;white-space:nowrap}
+.product-specs-compact b{display:inline!important;margin:0!important;font-size:11px!important}
+.product-price-block{padding:7px 5px 5px;margin-top:1px;border-top:1px solid #eee5d6;text-align:center;display:flex;flex-direction:column;gap:1px}
+.product-price-label{font-size:10px;color:#76603b;font-weight:700;line-height:1.6}
+.product-price-value{font-size:clamp(13px,3.7vw,17px);font-weight:900;color:#174b39;line-height:1.7;overflow-wrap:anywhere}
+.product-price-block small{font-size:9px;color:#8b8374;line-height:1.5}
+.product-main-actions{display:grid;grid-template-columns:.82fr 1.35fr;gap:6px;margin-top:3px}
+.product-main-actions button{width:100%;min-width:0;min-height:39px;margin:0!important;padding:7px 4px!important;font-size:10px!important;line-height:1.5;border-radius:8px}
+.product-main-actions .product-action{margin:0!important}
+.product-cart-compact{width:100%;min-height:32px;margin:0;padding:5px;border:1px solid #e5dac5;border-radius:8px;background:#fffaf0;color:#765a2d;font-family:inherit;font-size:10px;font-weight:700}
+.product-tools{margin-top:2px!important;gap:5px}
+.product-tools button{padding:6px 3px!important;font-size:9px!important}
+.product-price-note{display:none!important}
+@media(max-width:390px){
+ .product-info{padding:8px!important}
+ .product-info>.product-name{font-size:13px!important}
+ .product-specs-compact span{font-size:9px!important;gap:3px}
+ .product-specs-compact b{font-size:10px!important}
+ .product-main-actions button{font-size:9px!important}
+ .product-price-value{font-size:13px}
+}
+
 </style>
 </head>
 <body>
@@ -923,18 +952,22 @@ function renderProducts(list,target){
    <img src="${safeText(p.image)}" alt="${safeText(p.name)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;image-fallback&quot;>چ<br><small>گالری طلای چ</small></div>'">
   </div>
   <div class="product-info">
-   <b data-view-index="${i}" style="cursor:pointer">${safeText(p.name)}</b><br>
-   ${stockMarkup(p)}
-   <p class="product-desc">${safeText(p.desc)}</p>
-   <span class="tag">${safeText(p.category)}</span>
-   <div class="product-specs">
-    <span>وزن: <b>${Number(p.weight)>0?Number(p.weight).toLocaleString('fa-IR')+' گرم':'ثبت نشده'}</b></span>
-    <span>اجرت: <b>${Number(p.wage)>0?Number(p.wage).toLocaleString('fa-IR')+'٪':'ثبت نشده'}</b></span>
+   <b class="product-name" data-view-index="${i}" style="cursor:pointer">${safeText(p.name)}</b>
+   <div class="product-status-line">${stockMarkup(p)}<span class="tag">${safeText(p.category)}</span></div>
+   <div class="product-specs product-specs-compact">
+    <span>وزن <b>${Number(p.weight)>0?Number(p.weight).toLocaleString('fa-IR')+' گرم':'ثبت نشده'}</b></span>
+    <span>اجرت <b>${Number(p.wage)>0?Number(p.wage).toLocaleString('fa-IR')+'٪':'ثبت نشده'}</b></span>
    </div>
-   <p class="product-price">${productPriceText(p)}</p>
-   <p class="product-price-note">محاسبه بر اساس نرخ زنده طلای ۱۸ عیار، وزن و اجرت ثبت‌شده؛ بدون سود و مالیات. مبلغ نهایی پیش از خرید تأیید می‌شود.</p>
-   <button class="btn-secondary" style="width:100%;margin-top:7px" type="button" data-view-index="${i}">مشاهده جزئیات</button>
-   <button class="product-action" type="button" data-product-index="${i}">درخواست این محصول</button><button class="btn-secondary" style="width:100%;margin-top:6px" type="button" data-cart-index="${i}">افزودن به سبد</button>
+   <div class="product-price-block">
+    <span class="product-price-label">${goldRate>0&&Number(p.weight)>0?'قیمت تقریبی روز':(Number(p.price)>0?'قیمت ثبت‌شده':'قیمت تقریبی')}</span>
+    <strong class="product-price-value">${goldRate>0&&Number(p.weight)>0?toman(estimateProductPrice(p)):(Number(p.price)>0?toman(Number(p.price)):'پس از تکمیل اطلاعات')}</strong>
+    ${goldRate>0&&Number(p.weight)>0?'<small>تومان · با احتساب اجرت</small>':(Number(p.price)>0?'<small>تومان</small>':'<small>وزن و اجرت لازم است</small>')}
+   </div>
+   <div class="product-main-actions">
+    <button class="btn-secondary" type="button" data-view-index="${i}">جزئیات</button>
+    <button class="product-action" type="button" data-product-index="${i}">درخواست محصول</button>
+   </div>
+   <button class="product-cart-compact" type="button" data-cart-index="${i}">افزودن به سبد</button>
    <div class="product-tools">
     <button type="button" data-favorite-key="${encodeURIComponent(key)}" class="${isSaved?'saved':''}">${isSaved?'♥ ذخیره شد':'♡ پسندیدم'}</button>
     <button type="button" data-share-index="${i}">اشتراک‌گذاری</button>
