@@ -440,6 +440,51 @@ footer{padding:27px 0 15px;color:#827b6e}
 #home>.notice{order:7}
 .thumb-bangle{background-image:url('bracelet-drops.webp')}
 
+
+/* GALLERY CHE NEWS FEED */
+.news-feed{display:grid;gap:14px;margin-top:14px}
+.news-card{overflow:hidden;background:linear-gradient(145deg,#fffefa,#fbf7ee);border:1px solid #e5dac5;border-radius:18px;box-shadow:0 8px 22px rgba(35,45,36,.055)}
+.news-media{width:100%;max-height:360px;object-fit:contain;display:block;background:#f1eadc}
+.news-content{padding:15px}
+.news-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px;margin-bottom:10px}
+.news-text{font-size:13px;line-height:2.15;white-space:pre-line;overflow-wrap:anywhere;color:var(--ink)}
+.news-open{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:10px 14px;border-radius:11px;background:linear-gradient(135deg,#1d5b45,#0d3028);border:1px solid rgba(207,174,105,.55);color:#fff;text-decoration:none;font-size:11px;font-weight:bold}
+.news-empty{background:var(--paper);border:1px dashed #d9c9aa;border-radius:16px;padding:18px;text-align:center;color:var(--muted);font-size:12px;line-height:2}
+.news-refresh{width:auto;padding:8px 13px;border:1px solid #d9c9aa;border-radius:10px;background:#fffaf0;color:#806334;font-size:11px;font-weight:bold}
+.news-note{font-size:10px;color:var(--muted);line-height:1.9;margin-top:12px}
+
+
+/* خوانایی فارسی و اندازه‌گذاری هماهنگ */
+body{font-size:15px}
+h1{font-size:clamp(23px,5vw,27px)}
+h2{line-height:1.85}
+h3{font-size:19px;line-height:1.8}
+.sub{font-size:11px;line-height:1.8}
+.hero p{font-size:14px;line-height:2.15}
+.search input{font-size:15px}
+.rate small{font-size:13px}
+.rate strong{font-size:clamp(20px,5vw,24px)}
+.rate em{font-size:11px;line-height:1.8}
+.section-head h3{font-size:19px}
+.tile b,.tile strong{font-size:14px}
+.tile span{font-size:12px;line-height:1.9}
+.product-info .product-name{font-size:14px;line-height:1.9}
+.product-info .product-price{font-size:12px;line-height:1.9}
+.product-info .btn-secondary,.product-action{font-size:12px}
+.product-tools button{font-size:11px}
+.news-meta{font-size:12px}
+.news-text{font-size:15px;line-height:2.15}
+.news-open,.news-refresh{font-size:13px}
+.news-empty,.news-note{font-size:12px;line-height:2}
+.nav-btn{font-size:11px}
+button,input,select,textarea{line-height:1.8}
+@media(max-width:520px){
+ body{font-size:15px}
+ .hero p{font-size:14px}
+ .product-info .product-name{font-size:14px}
+ .product-info .product-price{font-size:12px}
+ .nav-btn{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -499,6 +544,7 @@ footer{padding:27px 0 15px;color:#827b6e}
    <button class="tile" onclick="showPage('story')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></div><b>داستان گالری چ</b><span>داستان یک حرف؛ داستان چ</span></button>
    <button class="tile" onclick="showPage('favorites')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></div><b>علاقه‌مندی‌ها</b><span>مدل‌هایی که پسندیدی</span></button>
    <button class="tile" onclick="showPage('guide')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></div><b>راهنمای خرید</b><span>مراحل سفارش و پاسخ پرسش‌ها</span></button>
+   <button class="tile" onclick="showPage('news');loadNews()"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h5"/></svg></div><b>تازه‌های گالری</b><span>پست‌ها و تصاویر جدید کانال گالری چ</span></button>
    <button class="tile" onclick="showPage('licenses')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg></div><b>مجوزها و تأییدیه‌ها</b><span>مدارک و اعتبار گالری</span></button>
   </div>
  </div>
@@ -508,7 +554,17 @@ footer{padding:27px 0 15px;color:#827b6e}
   <div class="products" id="homeProducts"></div>
  </div>
  <p class="notice">قیمت و موجودی هر محصول پیش از خرید توسط گالری تأیید می‌شود.</p>
-</section><section id="budget" class="page">
+</section>
+
+<section id="news" class="page">
+ <button class="back" onclick="showPage('home')">← بازگشت</button>
+ <div class="section-head"><h3>تازه‌های گالری</h3><button class="news-refresh" type="button" onclick="loadNews()">به‌روزرسانی</button></div>
+ <p class="notice">آخرین مطالب و تصاویر منتشرشده در کانال ایتای گالری طلای «چ»</p>
+ <div id="newsFeed" class="news-feed"><div class="news-empty">در حال دریافت تازه‌های گالری…</div></div>
+ <p class="news-note">مطالب از کانال رسمی گالری دریافت می‌شوند. برای مشاهده نسخه اصلی هر مطلب، روی «مشاهده در ایتا» بزنید.</p>
+</section>
+
+<section id="budget" class="page">
  <button class="back" onclick="showPage('home')">← بازگشت</button>
  <div class="section-head"><h3>طلا با بودجه من</h3></div>
  <div class="panel">
@@ -660,7 +716,7 @@ footer{padding:27px 0 15px;color:#827b6e}
 </nav>
 
 <script>
-const RATE_URL='https://raw.githubusercontent.com/mehdichehreghani12-png/gallery-che-calculator/main/rate.json';
+const LIVE_RATE_API='https://talachi-live-rate.mehdichehreghani12.workers.dev/rate';
 const EITAA_CHANNEL='https://eitaa.com/joinchat/264701360C0f718d6342';
 let goldRate=0;
 let activeCategory='همه';
@@ -744,6 +800,40 @@ function showPage(id){
 
 function safeText(value){
  return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+
+const NEWS_API='https://talachi-news-feed.mehdichehreghani12.workers.dev/posts';
+async function loadNews(){
+ const box=document.getElementById('newsFeed');
+ if(!box)return;
+ box.innerHTML='<div class="news-empty">در حال دریافت تازه‌های گالری…</div>';
+ try{
+  const response=await fetch(NEWS_API+'?t='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(!data||data.ok!==true||!Array.isArray(data.posts))throw new Error('پاسخ سرویس معتبر نیست');
+  const posts=data.posts;
+  if(!posts.length){box.innerHTML='<div class="news-empty">هنوز مطلبی برای نمایش دریافت نشده است.</div>';return;}
+  box.innerHTML=posts.map(post=>{
+   const text=String(post.message_text||'').trim();
+   const image=String(post.media_url||'').trim();
+   let source='';
+   try{const u=new URL(String(post.source_url||''));if(u.protocol==='https:'&&u.hostname==='eitaa.com')source=u.href;}catch(e){}
+   const date=post.published_at?jalaliDate(post.published_at,true):'تازه‌های گالری';
+   return `<article class="news-card">
+    ${image?`<img class="news-media" src="${safeText(image)}" alt="تصویر پست گالری طلای چ" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
+    <div class="news-content">
+     <div class="news-meta"><b>گالری طلای «چ»</b><span>${safeText(date)}</span></div>
+     ${text?`<div class="news-text">${safeText(text)}</div>`:''}
+     ${source?`<a class="news-open" href="${safeText(source)}" target="_blank" rel="noopener noreferrer">مشاهده پست در ایتا ←</a>`:''}
+    </div>
+   </article>`;
+  }).join('');
+ }catch(error){
+  console.error('Gallery news load failed:',error);
+  box.innerHTML='<div class="news-empty">دریافت تازه‌های گالری با مشکل روبه‌رو شد. اتصال را بررسی کنید و دوباره تلاش کنید.</div>';
+ }
 }
 
 function productPriceText(p){
@@ -884,20 +974,32 @@ async function loadRate(){
  const rateElement=document.getElementById('goldRate');
  const updatedElement=document.getElementById('rateUpdated');
  try{
-  const response=await fetch(RATE_URL+'?t='+Date.now(),{cache:'no-store'});
+  const response=await fetch(LIVE_RATE_API+'?t='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw new Error('HTTP '+response.status);
   const data=await response.json();
   const value=Number(data.rate);
   if(!Number.isFinite(value)||value<=0)throw new Error('Invalid rate');
   goldRate=value;
+  try{localStorage.setItem('talachi_live_gold_rate',String(value));}catch(e){}
   rateElement.textContent=toman(goldRate);
-  updatedElement.textContent='آخرین به‌روزرسانی: '+(data.updated_at?jalaliDate(data.updated_at,true):'طبق فایل نرخ');
+  const stamp=data.market_time||data.updated_at||'';
+  updatedElement.textContent='نرخ زنده بازار · آخرین دریافت: '+(stamp?jalaliDate(stamp,true):jalaliDate(new Date().toISOString(),true));
   renderProducts(products,'homeProducts');
   filterCategory(activeCategory);
  }catch(error){
-  console.error('Gold rate error:',error);
-  rateElement.textContent='دریافت نرخ ناموفق بود';
-  updatedElement.textContent='اتصال به فایل نرخ برقرار نشد؛ دوباره تلاش کنید.';
+  console.error('Live gold rate error:',error);
+  if(!goldRate){
+   try{const saved=Number(localStorage.getItem('talachi_live_gold_rate'));if(saved>0)goldRate=saved;}catch(e){}
+  }
+  if(goldRate>0){
+   rateElement.textContent=toman(goldRate);
+   updatedElement.textContent='اتصال به نرخ زنده برقرار نشد؛ نرخ قبلی نمایش داده می‌شود.';
+   renderProducts(products,'homeProducts');
+   filterCategory(activeCategory);
+  }else{
+   rateElement.textContent='دریافت نرخ ناموفق بود';
+   updatedElement.textContent='اتصال به منبع نرخ بازار برقرار نشد.';
+  }
  }
 }
 
@@ -1069,7 +1171,8 @@ renderCart();
 showTodayJalali();
 loadProducts();
 loadRate();
-setInterval(loadRate,5*60*1000);
+loadNews();
+setInterval(loadRate,60*1000);
 
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA offline setup unavailable',e)));}
 
