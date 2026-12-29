@@ -230,5 +230,82 @@
     "image": "uploads/product-1797751687987-23.webp",
     "desc": "کاملا سالم؛ بدون اجرت و مالیات فقط و فقط ۶ درصد",
     "active": true
+  },
+  {
+    "name": "پلاک تک",
+    "category": "گردنبند",
+    "weight": 0.95,
+    "wage": 7,
+    "price": 0,
+    "image": "uploads/product-1798531108500-24.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "پلاک تک",
+    "category": "گردنبند",
+    "weight": 1.02,
+    "wage": 7,
+    "price": 0,
+    "image": "uploads/product-1798531110963-25.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "پلاک تک",
+    "category": "گردنبند",
+    "weight": 0.95,
+    "wage": 7,
+    "price": 0,
+    "image": "uploads/product-1798531112929-26.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "پلاک تک",
+    "category": "گردنبند",
+    "weight": 0.93,
+    "wage": 7,
+    "price": 0,
+    "image": "uploads/product-1798531114813-27.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "پلاک تک",
+    "category": "گردنبند",
+    "weight": 0.94,
+    "wage": 7,
+    "price": 0,
+    "image": "uploads/product-1798531116910-28.webp",
+    "desc": "",
+    "active": true,
+    "available": false
+  },
+  {
+    "name": "پلاک تک",
+    "category": "گردنبند",
+    "weight": 0.86,
+    "wage": 7,
+    "price": 0,
+    "image": "uploads/product-1798531118599-29.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "پلاک تک",
+    "category": "گردنبند",
+    "weight": 0.86,
+    "wage": 7,
+    "price": 0,
+    "image": "uploads/product-1798531120489-30.webp",
+    "desc": "",
+    "active": true,
+    "available": false
   }
 ]
