@@ -375,6 +375,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .product-specs span{background:#faf6ed;border:1px solid #eee4d2;border-radius:8px;font-size:10px;padding:7px 4px}
 .product-specs b{font-size:11px;color:#174b39}
 .product-info .product-price{font-size:10px;line-height:1.8;color:#76603b;font-weight:700;margin:7px 0 2px}
+.product-info .product-price-note{font-size:10px!important;line-height:1.8!important;color:#8b8374;margin:2px 0 7px!important}
 .product-info .btn-secondary{border:1px solid #d8c49b;background:#fffaf0;color:#765a2d;font-family:inherit;font-size:10px;padding:9px;border-radius:8px}
 .product-action{font-family:inherit;font-size:10px;border-radius:8px;padding:10px}
 .product-tools button{font-family:inherit;font-size:9px;border-radius:8px}
@@ -884,16 +885,25 @@ async function loadNews(){
  }
 }
 
-function productPriceText(p){
- const fixed=Number(p.price)||0;
- if(fixed>0)return 'قیمت ثبت‌شده: '+toman(fixed);
+function estimateProductPrice(p){
  const weight=Number(p.weight)||0;
  const wage=Number(p.wage)||0;
- if(goldRate>0&&weight>0){
-  const estimate=weight*goldRate*(1+wage/100);
-  return 'قیمت تقریبی: '+toman(estimate);
+ if(goldRate>0&&weight>0&&wage>=0){
+  return weight*goldRate*(1+wage/100);
  }
- return 'قیمت و موجودی: استعلام از گالری';
+ const fixed=Number(p.price)||0;
+ return fixed>0?fixed:0;
+}
+function productPriceText(p){
+ const weight=Number(p.weight)||0;
+ const wage=Number(p.wage)||0;
+ if(goldRate>0&&weight>0&&wage>=0){
+  const estimate=estimateProductPrice(p);
+  return 'قیمت تقریبی روز: '+toman(estimate)+' · با احتساب اجرت';
+ }
+ const fixed=Number(p.price)||0;
+ if(fixed>0)return 'قیمت ثبت‌شده گالری: '+toman(fixed);
+ return 'قیمت تقریبی پس از دریافت نرخ و تکمیل وزن و اجرت نمایش داده می‌شود.';
 }
 
 function stockMarkup(p){
@@ -922,6 +932,7 @@ function renderProducts(list,target){
     <span>اجرت: <b>${Number(p.wage)>0?Number(p.wage).toLocaleString('fa-IR')+'٪':'ثبت نشده'}</b></span>
    </div>
    <p class="product-price">${productPriceText(p)}</p>
+   <p class="product-price-note">محاسبه بر اساس نرخ زنده طلای ۱۸ عیار، وزن و اجرت ثبت‌شده؛ بدون سود و مالیات. مبلغ نهایی پیش از خرید تأیید می‌شود.</p>
    <button class="btn-secondary" style="width:100%;margin-top:7px" type="button" data-view-index="${i}">مشاهده جزئیات</button>
    <button class="product-action" type="button" data-product-index="${i}">درخواست این محصول</button><button class="btn-secondary" style="width:100%;margin-top:6px" type="button" data-cart-index="${i}">افزودن به سبد</button>
    <div class="product-tools">
@@ -1034,6 +1045,7 @@ async function loadRate(){
   updatedElement.textContent='نرخ زنده بازار · آخرین دریافت: '+(stamp?jalaliDate(stamp,true):jalaliDate(new Date().toISOString(),true));
   renderProducts(products,'homeProducts');
   filterCategory(activeCategory);
+  renderProducts(favoriteProducts(),'favoriteProducts');
  }catch(error){
   console.error('Live gold rate error:',error);
   if(!goldRate){
@@ -1044,6 +1056,7 @@ async function loadRate(){
    updatedElement.textContent='اتصال به نرخ زنده برقرار نشد؛ نرخ قبلی نمایش داده می‌شود.';
    renderProducts(products,'homeProducts');
    filterCategory(activeCategory);
+   renderProducts(favoriteProducts(),'favoriteProducts');
   }else{
    rateElement.textContent='دریافت نرخ ناموفق بود';
    updatedElement.textContent='اتصال به منبع نرخ بازار برقرار نشد.';
@@ -1083,7 +1096,7 @@ function giftSuggest(){
  const o=document.getElementById('giftOccasion').value;
  const out=document.getElementById('giftResult');out.hidden=false;
  if(!b||b<=0||!goldRate){out.textContent='بودجه را وارد کن و از دریافت نرخ روز مطمئن شو.';return;}
- const eligible=products.map(p=>{const fixed=Number(p.price)||0,w=Number(p.weight)||0,fee=Number(p.wage)||0;const price=fixed>0?fixed:(w>0?goldRate*w*(1+fee/100):0);return {p,price};}).filter(x=>x.price>0&&x.price<=b).sort((a,b)=>a.price-b.price);
+ const eligible=products.map(p=>({p,price:estimateProductPrice(p)})).filter(x=>x.price>0&&x.price<=b).sort((a,b)=>a.price-b.price);
  if(!eligible.length){out.textContent='فعلاً محصولی با قیمت قابل محاسبه در این بودجه پیدا نشد. برای پیشنهاد دقیق، قیمت یا وزن و اجرت محصولات باید تکمیل شود.';return;}
  out.innerHTML='پیشنهادها برای «'+safeText(o)+'» با بودجه تو:<div>'+eligible.slice(0,6).map(x=>'<div class="license-card"><img src="'+safeText(x.p.image)+'" alt=""><div><b>'+safeText(x.p.name)+'</b><small>برآورد: '+toman(x.price)+'</small><button type="button" data-gift-add="'+safeText(x.p.name)+'">افزودن به سبد</button></div></div>').join('')+'</div>';
  out.querySelectorAll('[data-gift-add]').forEach(btn=>btn.addEventListener('click',()=>{const p=products.find(x=>x.name===btn.dataset.giftAdd);if(p)addToCart(p);}));
@@ -1183,7 +1196,7 @@ function saveCart(){localStorage.setItem('talachi_cart',JSON.stringify(cartItems
 function addToCart(p){if(!p)return;let x=cartItems.find(x=>x.key===productKey(p));if(x)x.qty=Math.min(20,x.qty+1);else cartItems.push({key:productKey(p),name:p.name,category:p.category,image:p.image,weight:Number(p.weight)||0,wage:Number(p.wage)||0,price:Number(p.price)||0,qty:1});saveCart();alert('به سبد اضافه شد.');}
 function changeCartQty(i,d){if(!cartItems[i])return;cartItems[i].qty+=d;cartItems=cartItems.filter(x=>x.qty>0&&x.qty<=20);saveCart();}
 function clearCart(){if(!confirm('سبد خالی شود؟'))return;cartItems=[];saveCart();}
-function renderCart(){const box=document.getElementById('cartItems'),sum=document.getElementById('cartSummary');if(!box)return;const count=cartItems.reduce((n,x)=>n+x.qty,0);document.getElementById('cartCount').textContent=count.toLocaleString('fa-IR')+' محصول';if(!cartItems.length){box.innerHTML='<p class="notice">سبد خالی است؛ از ویترین محصول اضافه کن.</p>';sum.innerHTML='';return;}box.innerHTML=cartItems.map((x,i)=>'<div class="license-card"><img src="'+safeText(x.image)+'" alt=""><div><b>'+safeText(x.name)+'</b><small>'+safeText(x.category)+' · تعداد '+x.qty+'</small><small>وزن: '+(x.weight||'ثبت نشده')+' گرم · اجرت: '+(x.wage||'ثبت نشده')+'٪</small><button onclick="changeCartQty('+i+',-1)">−</button> <button onclick="changeCartQty('+i+',1)">+</button></div></div>').join('');const valid=cartItems.every(x=>x.price>0||(goldRate>0&&x.weight>0));const amount=cartItems.reduce((n,x)=>n+(x.price>0?x.price:goldRate*x.weight*(1+x.wage/100))*x.qty,0);sum.innerHTML='<p class="notice">'+(valid?'جمع برآوردی: <b>'+toman(amount)+'</b>':'برای برآورد جمع، قیمت یا وزن و اجرت محصولات باید تکمیل شود.')+'</p>';}
+function renderCart(){const box=document.getElementById('cartItems'),sum=document.getElementById('cartSummary');if(!box)return;const count=cartItems.reduce((n,x)=>n+x.qty,0);document.getElementById('cartCount').textContent=count.toLocaleString('fa-IR')+' محصول';if(!cartItems.length){box.innerHTML='<p class="notice">سبد خالی است؛ از ویترین محصول اضافه کن.</p>';sum.innerHTML='';return;}box.innerHTML=cartItems.map((x,i)=>'<div class="license-card"><img src="'+safeText(x.image)+'" alt=""><div><b>'+safeText(x.name)+'</b><small>'+safeText(x.category)+' · تعداد '+x.qty+'</small><small>وزن: '+(x.weight||'ثبت نشده')+' گرم · اجرت: '+(x.wage||'ثبت نشده')+'٪</small><button onclick="changeCartQty('+i+',-1)">−</button> <button onclick="changeCartQty('+i+',1)">+</button></div></div>').join('');const valid=cartItems.every(x=>estimateProductPrice(x)>0);const amount=cartItems.reduce((n,x)=>n+estimateProductPrice(x)*x.qty,0);sum.innerHTML='<p class="notice">'+(valid?'جمع برآوردی: <b>'+toman(amount)+'</b>':'برای برآورد جمع، قیمت یا وزن و اجرت محصولات باید تکمیل شود.')+'</p>';}
 function continueCartOrder(){if(!cartItems.length){alert('سبد خالی است.');return;}showPage('order');document.getElementById('orderProduct').value='سایر';document.getElementById('orderDetails').value='درخواست بررسی سبد خرید:\n'+cartItems.map(x=>'• '+x.name+' × '+x.qty+' | وزن: '+(x.weight||'ثبت نشده')+' گرم | اجرت: '+(x.wage||'ثبت نشده')+'٪').join('\n')+'\nلطفاً قیمت نهایی و موجودی را اعلام کنید.';document.getElementById('orderResult').hidden=true;}
 
 function renderLicenses(){
