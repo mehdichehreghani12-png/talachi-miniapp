@@ -711,13 +711,20 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
  <button class="back" onclick="showPage('home')">← بازگشت</button>
  <div class="section-head"><h3>درخواست سفارش</h3></div>
  <div class="panel">
-  <div class="field"><label>نام شما</label><input id="customerName" placeholder="نام و نام خانوادگی"></div>
+  <div class="field"><label>نام شما</label><input id="customerName" autocomplete="name" placeholder="نام و نام خانوادگی"></div>
+  <div class="field"><label>شماره همراه</label><input id="customerPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="09xxxxxxxxx"></div>
   <div class="field"><label>نوع محصول</label><select id="orderProduct"><option>انگشتر</option><option>گردنبند</option><option>گوشواره</option><option>نیم‌ست</option><option>سرویس</option><option>النگو</option><option>بنگل</option><option>دستبند</option><option>پلاک</option><option>طلای کارکرده</option><option>سایر</option></select></div>
   <div class="field"><label>بودجه تقریبی (تومان)</label><input id="orderBudget" type="number" placeholder="مثلاً ۲۰۰۰۰۰۰۰"></div>
   <div class="field"><label>توضیحات مدل دلخواه</label><textarea id="orderDetails" placeholder="مثلاً ظریف، سبک، مناسب هدیه..."></textarea></div>
   <button class="btn" onclick="prepareOrder()">آماده‌سازی درخواست</button>
   <div id="orderResult" class="result" hidden></div>
-  <p class="notice">این بخش فعلاً متن درخواست را آماده می‌کند؛ سفارش قطعی پس از هماهنگی و تأیید گالری انجام می‌شود.</p>
+  <p class="notice">درخواست در سامانه گالری ثبت می‌شود. قیمت نهایی و اطلاعات پرداخت پس از بررسی توسط گالری اعلام خواهد شد.</p>
+  <div class="section"><div class="section-head"><h3>پیگیری سفارش</h3></div>
+   <div class="field"><label>کد پیگیری</label><input id="trackingCodeInput" placeholder="کد پیگیری سفارش"></div>
+   <div class="field"><label>شماره همراه ثبت‌شده</label><input id="trackingPhoneInput" type="tel" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx"></div>
+   <button class="btn-secondary" type="button" onclick="trackOrder()">نمایش وضعیت سفارش</button>
+   <div id="trackingResult" class="result" hidden></div>
+  </div>
   <div class="section"><div class="section-head"><h3>پیش‌نویس‌های اخیر من</h3></div><div id="orderDrafts" class="result">هنوز درخواستی ذخیره نشده است.</div></div>
  </div>
 </section>
@@ -1156,34 +1163,60 @@ function copyDraft(index){
 }
 function prepareOrder(){
  const name=document.getElementById('customerName').value.trim();
+ const phone=document.getElementById('customerPhone').value.replace(/[^0-9]/g,'').trim();
  const product=document.getElementById('orderProduct').value;
  const budget=document.getElementById('orderBudget').value;
  const details=document.getElementById('orderDetails').value.trim();
  const out=document.getElementById('orderResult');
  out.hidden=false;
  if(!name||!details){out.textContent='لطفاً نام و توضیحات مدل دلخواه را وارد کن.';return;}
+ if(!/^09[0-9]{9}$/.test(phone)){out.textContent='شماره همراه را به‌صورت ۱۱ رقمی و با 09 وارد کن.';return;}
  const requestId='TC-'+Date.now().toString(36).toUpperCase();
- window.orderMessage=`سلام، برای گالری طلای چ درخواست سفارش دارم.\nکد درخواست: ${requestId}\nنام: ${name}\nمحصول: ${product}\nبودجه: ${budget?Number(budget).toLocaleString('fa-IR')+' تومان':'تعیین نشده'}\nتوضیحات: ${details}\n\nلطفاً قیمت و موجودی نهایی را اعلام کنید.`;
+ window.orderMessage=`سلام، برای گالری طلای چ درخواست سفارش دارم.\nکد درخواست: ${requestId}\nنام: ${name}\nشماره همراه: ${phone}\nمحصول: ${product}\nبودجه: ${budget?Number(budget).toLocaleString('fa-IR')+' تومان':'تعیین نشده'}\nتوضیحات: ${details}\n\nلطفاً قیمت و موجودی نهایی را اعلام کنید.`;
  try{
   const drafts=JSON.parse(localStorage.getItem('talachi_order_drafts')||'[]');
   drafts.unshift({id:requestId,date:new Date().toISOString(),message:window.orderMessage});
   localStorage.setItem('talachi_order_drafts',JSON.stringify(drafts.slice(0,10)));
  }catch(e){}
- out.innerHTML=`<b>درخواست آماده شد 🌷</b><br>کد درخواست: <b>${requestId}</b><br>در حال ارسال درخواست به گالری…`;
+ out.innerHTML=`<b>در حال ثبت درخواست…</b><br>لطفاً تا دریافت نتیجه منتظر بمانید.`;
  fetch('https://talachi-orders.mehdichehreghani12.workers.dev/order',{
   method:'POST',
   headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({name,product,budget:budget?Number(budget).toLocaleString('fa-IR')+' تومان':'',details,requestId})
+  body:JSON.stringify({name,phone,product,budget:budget?Number(budget).toLocaleString('fa-IR')+' تومان':'',details,requestId})
  }).then(async response=>{
   const result=await response.json().catch(()=>({}));
-  if(!response.ok||!result.ok)throw new Error(result.error||'ارسال ناموفق بود');
-  out.innerHTML=`<b>درخواست با موفقیت ارسال شد 💛</b><br>کد پیگیری: <b>${requestId}</b><br>پیام درخواست به کانال گالری ارسال شد.`;
+  if(!response.ok||!result.ok)throw new Error(result.error||'ثبت سفارش ناموفق بود');
+  const code=result.trackingCode||requestId;
+  out.innerHTML=`<b>درخواست با موفقیت ثبت شد 💛</b><br>کد پیگیری: <b>${safeText(code)}</b><br>این کد را نگه دار؛ برای پیگیری به آن و شماره همراه نیاز داری.`;
+  document.getElementById('trackingCodeInput').value=code;
+  document.getElementById('trackingPhoneInput').value=phone;
+  renderOrderDrafts();
  }).catch(error=>{
   console.error('Order submit failed:',error);
-  out.innerHTML=`<b>ارسال خودکار انجام نشد.</b><br>کد درخواست: <b>${requestId}</b><br>می‌توانی متن را کپی کنی و دستی در ایتا بفرستی.<button class="btn" style="margin-top:10px" onclick="copyOrder()">کپی متن درخواست</button><a class="action-link" href="${EITAA_CHANNEL}" target="_blank" rel="noopener">رفتن به کانال گالری چ</a>`;
+  out.innerHTML=`<b>ثبت خودکار انجام نشد.</b><br>${safeText(error.message||'خطای ارتباط با سرور')}<br><button class="btn" style="margin-top:10px" onclick="copyOrder()">کپی متن درخواست</button><a class="action-link" href="${EITAA_CHANNEL}" target="_blank" rel="noopener">رفتن به کانال گالری چ</a>`;
  });
 }
 
+async function trackOrder(){
+ const code=document.getElementById('trackingCodeInput').value.trim();
+ const phone=document.getElementById('trackingPhoneInput').value.replace(/[^0-9]/g,'').trim();
+ const out=document.getElementById('trackingResult');
+ out.hidden=false;
+ if(!code||!/^09[0-9]{9}$/.test(phone)){out.textContent='کد پیگیری و شماره همراه معتبر را وارد کن.';return;}
+ out.textContent='در حال دریافت وضعیت سفارش…';
+ try{
+  const url='https://talachi-orders.mehdichehreghani12.workers.dev/track?code='+encodeURIComponent(code)+'&phone='+encodeURIComponent(phone);
+  const response=await fetch(url,{cache:'no-store'});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.ok)throw new Error(result.error||'سفارش پیدا نشد.');
+  const order=result.order||{};
+  out.innerHTML='<b>وضعیت سفارش: '+safeText(order.status||'در حال بررسی')+'</b>'+
+   (Number(order.final_amount)>0?'<div>مبلغ نهایی: <b>'+toman(Number(order.final_amount))+'</b></div>':'')+
+   (order.payment_details?'<div>اطلاعات پرداخت: '+safeText(order.payment_details)+'</div>':'')+
+   (order.admin_note?'<div>پیام گالری: '+safeText(order.admin_note)+'</div>':'')+
+   '<div class="notice">کد پیگیری: '+safeText(order.tracking_code||code)+'</div>';
+ }catch(error){out.textContent=error.message||'دریافت وضعیت سفارش ناموفق بود.';}
+}
 async function shareOrder(){
  if(!window.orderMessage)return;
  if(navigator.share){
