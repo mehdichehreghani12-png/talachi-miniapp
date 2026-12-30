@@ -570,6 +570,23 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
 .home-quick .tile span{font-size:9px;line-height:1.6;margin-top:3px}
 .thumb-alango{background:radial-gradient(ellipse at center,#f4e7c8 0 27%,#b58d4b 29% 34%,#f8efd9 36% 43%,#c6a15c 45% 50%,#f8efd9 52%)}
 @media(max-width:520px){.home-quick .tile{min-height:82px;padding:9px}.home-quick .tile .ico{width:33px;height:33px;margin-bottom:6px}.home-quick .tile span{font-size:8.5px}}
+
+/* Talachi order progress tracker */
+.order-progress{margin:0 0 14px;padding:13px 10px 11px;background:linear-gradient(135deg,#fbfaf5,#f4f8f4);border:1px solid #e8e4d8;border-radius:14px;overflow:hidden}
+.order-progress-title{font-size:12px;font-weight:800;color:#24483b;margin:0 0 13px;text-align:right}
+.order-progress-track{display:flex;align-items:flex-start;direction:rtl;gap:0;width:100%}
+.order-progress-step{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;position:relative;text-align:center;gap:6px}
+.order-progress-step:not(:last-child)::after{content:"";position:absolute;top:10px;right:calc(50% + 13px);width:calc(100% - 26px);border-top:2px dotted #c9c9bd}
+.order-progress-step.done:not(:last-child)::after{border-top:2px solid #b08a45}
+.order-progress-dot{width:21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e5e6df;border:1px solid #d1d4ca;color:#778077;font-size:10px;font-weight:800;z-index:1;box-sizing:border-box}
+.order-progress-step.done .order-progress-dot{background:#1c7658;border-color:#1c7658;color:#fff}
+.order-progress-step.current .order-progress-dot{background:#fff;border:2px solid #b08a45;color:#795b22;box-shadow:0 0 0 3px #b08a4520}
+.order-progress-label{font-size:9px;line-height:1.5;color:#85877e;white-space:normal;max-width:58px}
+.order-progress-step.done .order-progress-label,.order-progress-step.current .order-progress-label{color:#315342;font-weight:800}
+.order-progress-current{font-size:11px;color:#315342;font-weight:700;margin-top:11px;text-align:right}
+.order-progress-note{font-size:10px;color:#9a5c36;margin-top:7px;text-align:right}
+@media(max-width:380px){.order-progress{padding:11px 6px}.order-progress-label{font-size:8px;max-width:48px}.order-progress-step:not(:last-child)::after{right:calc(50% + 11px);width:calc(100% - 22px)}.order-progress-dot{width:19px;height:19px}}
+
 </style>
 </head>
 <body>
@@ -627,6 +644,7 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
    <button class="tile" onclick="showPage('catalog')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 6 8l6 12 6-12-2-4zM6 8h12M8 4l4 4 4-4"/></svg></div><b>ویترین طلا</b><span>مدل‌های گالری رو ببین</span></button>
    <button class="tile" onclick="showPage('gift')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v11H3zM2 7h20v3H2zM12 7v14M12 7H8.5a2.5 2.5 0 1 1 2.5-2.5V7Zm0 0h3.5A2.5 2.5 0 1 0 13 4.5V7Z"/></svg></div><b>کادویاب</b><span>پیشنهاد هدیه با بودجه تو</span></button>
    <button class="tile" onclick="showPage('order')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10M7 5l10 4"/></svg></div><b>درخواست سفارش</b><span>مدل دلخواهت رو سفارش بده</span></button>
+   <button class="tile" onclick="showPage('myOrders');loadMyOrders()"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div><b>سفارش‌های من</b><span>وضعیت خریدهایت را ببین</span></button>
    <button class="tile" onclick="showPage('trust')"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/><path d="m8 12 2.5 2.5L16 9"/></svg></div><b>خرید مطمئن</b><span>نکات مهم پیش از پرداخت</span></button>
    <button class="tile" onclick="showPage('story')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></div><b>داستان گالری چ</b><span>داستان یک حرف؛ داستان چ</span></button>
    <button class="tile" onclick="showPage('favorites')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></div><b>علاقه‌مندی‌ها</b><span>مدل‌هایی که پسندیدی</span></button>
@@ -1191,6 +1209,8 @@ function prepareOrder(){
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.ok)throw new Error(result.error||'ثبت سفارش ناموفق بود');
   const code=result.trackingCode||requestId;
+  saveTalachiOrder(code,phone);
+  window.talachiLastOrder={code,phone};
   out.innerHTML=`<b>درخواست با موفقیت ثبت شد 💛</b><br>کد پیگیری: <b>${safeText(code)}</b><br>این کد را نگه دار؛ برای پیگیری به آن و شماره همراه نیاز داری.`;
   document.getElementById('trackingCodeInput').value=code;
   document.getElementById('trackingPhoneInput').value=phone;
@@ -1199,6 +1219,40 @@ function prepareOrder(){
   console.error('Order submit failed:',error);
   out.innerHTML=`<b>ثبت خودکار انجام نشد.</b><br>${safeText(error.message||'خطای ارتباط با سرور')}<br><button class="btn" style="margin-top:10px" onclick="copyOrder()">کپی متن درخواست</button><a class="action-link" >ثبت سفارش را دوباره امتحان کن</span>`;
  });
+}
+
+
+function getTalachiOrders(){try{return JSON.parse(localStorage.getItem('talachi_my_orders')||'[]').filter(x=>x&&x.code&&x.phone)}catch(e){return []}}
+function saveTalachiOrder(code,phone){const list=getTalachiOrders().filter(x=>x.code!==code);list.unshift({code:String(code),phone:String(phone).replace(/[^0-9]/g,''),savedAt:new Date().toISOString()});localStorage.setItem('talachi_my_orders',JSON.stringify(list.slice(0,30)));}
+async function loadMyOrders(){
+ const box=document.getElementById('myOrdersList');if(!box)return;const list=getTalachiOrders();
+ if(!list.length){box.innerHTML='هنوز سفارشی روی این دستگاه ذخیره نشده است. پس از ثبت سفارش، اینجا به‌صورت خودکار نمایش داده می‌شود.';return;}
+ box.innerHTML='در حال دریافت آخرین وضعیت سفارش‌ها…';
+ const cards=await Promise.all(list.map(async item=>{try{const u=TALACHI_API+'/track?code='+encodeURIComponent(item.code)+'&phone='+encodeURIComponent(item.phone);const r=await fetch(u,{cache:'no-store'});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'سفارش پیدا نشد');const o=d.order||{};return '<div class="panel" style="margin-top:12px"><b>'+safeText(o.product||'سفارش طلا')+'</b><div class="notice">کد سفارش: '+safeText(item.code)+'</div>'+renderOrderProgress(o.status||'در انتظار بررسی')+'<div class="notice">وضعیت: '+safeText(o.status||'در حال بررسی')+'</div>'+(Number(o.final_amount)>0?'<div>مبلغ نهایی: <b>'+toman(Number(o.final_amount))+'</b></div>':'')+(o.payment_details?'<div class="notice">اطلاعات پرداخت: '+safeText(o.payment_details)+'</div>':'')+'<button class="btn-secondary" onclick="openSavedOrderChat(this.dataset.code,this.dataset.phone)" data-code="'+safeText(item.code)+'" data-phone="'+safeText(item.phone)+'">گفت‌وگو و ارسال فیش</button></div>';}catch(e){return '<div class="panel" style="margin-top:12px"><b>سفارش '+safeText(item.code)+'</b><p class="notice">'+safeText(e.message||'وضعیت دریافت نشد')+'</p></div>';}}));
+ box.innerHTML=cards.join('');
+}
+function openSavedOrderChat(code,phone){document.getElementById('chatTrackCode').value=code;document.getElementById('chatTrackPhone').value=phone;showPage('customerOrderChat');loadCustomerMessages();}
+
+function renderOrderProgress(status){
+ const steps=['ثبت سفارش','پرداخت تأیید','دریافت سفارش','آماده‌سازی','بسته‌بندی','ارسال','تحویل'];
+ const normalized=String(status||'').trim();
+ const map={
+  'در انتظار بررسی':0,'سفارش ثبت شد':0,'در انتظار پرداخت':0,'فیش ارسال شده':0,
+  'پرداخت رد شد':-1,'پرداخت تأیید شد':1,'پرداخت شد':1,
+  'سفارش دریافت شد':2,'دریافت سفارش':2,
+  'در حال آماده‌سازی':3,'در حال آماده سازی':3,
+  'بسته‌بندی شد':4,'بسته بندی شد':4,
+  'ارسال شد':5,'تحویل مشتری شد':6,'تحویل شد':6
+ };
+ const current=Object.prototype.hasOwnProperty.call(map,normalized)?map[normalized]:0;
+ const safeLabel=normalized==='پرداخت رد شد'?'پرداخت نیاز به بررسی دارد':(normalized==='فیش ارسال شده'?'فیش دریافت شد؛ در انتظار بررسی':normalized);
+ const items=steps.map((label,i)=>{
+  const state=i<current?'done':i===current?'current':'';
+  const mark=i<current?'✓':String(i+1);
+  return '<div class="order-progress-step '+state+'"><span class="order-progress-dot">'+mark+'</span><span class="order-progress-label">'+label+'</span></div>';
+ }).join('');
+ const warning=normalized==='پرداخت رد شد'?'<div class="order-progress-note">پرداخت تأیید نشده است؛ لطفاً پیام گالری را بررسی کن.</div>':'';
+ return '<div class="order-progress"><div class="order-progress-title">مسیر سفارش شما</div><div class="order-progress-track">'+items+'</div><div class="order-progress-current">مرحله فعلی: '+safeText(safeLabel)+'</div>'+warning+'</div>';
 }
 
 async function trackOrder(){
@@ -1376,6 +1430,12 @@ function openReceiptForOrder(){
 }
 async function sendCustomerReceipt(){const code=document.getElementById('chatTrackCode').value.trim(),phone=document.getElementById('chatTrackPhone').value.replace(/[^0-9]/g,''),file=document.getElementById('customerReceiptFile').files[0];if(!file)return alert('تصویر فیش را انتخاب کن.');try{const data=await new Promise((resolve,reject)=>{const rd=new FileReader();rd.onload=()=>resolve(rd.result);rd.onerror=reject;rd.readAsDataURL(file)});const r=await fetch(TALACHI_API+'/customer/receipt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,phone,dataUrl:data})});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'ارسال فیش ناموفق بود');alert('فیش دریافت شد.');}catch(e){alert('خطا: '+e.message)}}
 </script>
+
+<section id="myOrders" class="page">
+<button class="back" onclick="showPage('home')">← بازگشت به خانه</button>
+<div class="section-head"><h3>سفارش‌های من</h3></div>
+<div class="panel"><p class="notice">سفارش‌هایی که روی همین گوشی و همین مرورگر ثبت کرده‌ای، اینجا نمایش داده می‌شوند. برای دیدن سفارش در دستگاه دیگر، از پیگیری با کد سفارش استفاده کن.</p><button class="btn-secondary" onclick="loadMyOrders()">به‌روزرسانی وضعیت سفارش‌ها</button><div id="myOrdersList" class="result">در حال بررسی سفارش‌های ذخیره‌شده…</div></div>
+</section>
 
 <section id="customerOrderChat" class="page">
 <button class="back" onclick="showPage('home')">← بازگشت</button>
