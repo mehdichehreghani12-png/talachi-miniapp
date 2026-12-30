@@ -21,7 +21,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-<script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+<script src="https://developer.eitaa.com/eitaa-web-app.js">
+const TALACHI_API='https://talachi-orders.mehdichehreghani12.workers.dev';
+async function loadCustomerMessages(){const code=document.getElementById('chatTrackCode').value.trim(),phone=document.getElementById('chatTrackPhone').value.replace(/[^0-9]/g,'');const box=document.getElementById('customerMessages');if(!code||!/^09[0-9]{9}$/.test(phone)){box.textContent='کد پیگیری و شماره همراه معتبر را وارد کن.';return}try{const r=await fetch(TALACHI_API+'/customer/messages?code='+encodeURIComponent(code)+'&phone='+encodeURIComponent(phone));const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'سفارش پیدا نشد');box.innerHTML=(d.messages||[]).map(m=>'<p><b>'+(m.sender==='admin'?'گالری چ':'شما')+':</b> '+safeText(m.message)+'</p>').join('')||'هنوز پیامی وجود ندارد.';document.getElementById('customerOrderInfo').textContent='وضعیت: '+(d.order?.status||'')+' | مبلغ نهایی: '+(Number(d.order?.final_amount||0).toLocaleString('fa-IR'))+' تومان | '+(d.order?.payment_details||'')}catch(e){box.textContent='خطا: '+e.message}}
+async function sendCustomerMessage(){const code=document.getElementById('chatTrackCode').value.trim(),phone=document.getElementById('chatTrackPhone').value.replace(/[^0-9]/g,''),message=document.getElementById('customerMessageText').value.trim();if(!message)return alert('متن پیام را بنویس.');try{const r=await fetch(TALACHI_API+'/customer/message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,phone,message})});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'ارسال نشد');document.getElementById('customerMessageText').value='';await loadCustomerMessages();alert('پیام ارسال شد.')}catch(e){alert('خطا: '+e.message)}}
+async function sendCustomerReceipt(){const code=document.getElementById('chatTrackCode').value.trim(),phone=document.getElementById('chatTrackPhone').value.replace(/[^0-9]/g,''),file=document.getElementById('customerReceiptFile').files[0];if(!file)return alert('تصویر فیش را انتخاب کن.');try{const data=await new Promise((resolve,reject)=>{const rd=new FileReader();rd.onload=()=>resolve(rd.result);rd.onerror=reject;rd.readAsDataURL(file)});const r=await fetch(TALACHI_API+'/customer/receipt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,phone,dataUrl:data})});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'ارسال فیش ناموفق بود');alert('فیش دریافت شد.');}catch(e){alert('خطا: '+e.message)}}
+</script>
 <style>
 :root{--bg:#f6f1e7;--paper:#fffdf8;--ink:#26352e;--muted:#78847c;--gold:#c9a45f;--line:#e7dfd0;--green:#17634d;--emerald:#123d32;--emerald2:#1e5143;--red:#b64045}
 *{box-sizing:border-box}
@@ -697,7 +702,7 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
 <section id="productDetail" class="page"><button class="back" onclick="showPage('catalog')">← بازگشت به ویترین</button><div id="productDetailContent"></div></section>
 
 <section id="cart" class="page"><button class="back" onclick="showPage('catalog')">← بازگشت به ویترین</button><div class="section-head"><h3>سبد خرید من</h3><span id="cartCount" class="hint">۰ محصول</span></div><div class="panel"><div id="cartItems"></div><div id="cartSummary"></div><button class="btn" onclick="continueCartOrder()">ادامه خرید و تسویه‌حساب</button><button class="btn-secondary" style="width:100%;margin-top:8px" onclick="clearCart()">خالی‌کردن سبد</button><p class="notice">مبلغ نمایش‌داده‌شده تقریبی است؛ مبلغ قطعی پس از بررسی وزن، موجودی و نرخ روز توسط گالری اعلام می‌شود.</p></div></section>
-<section id="checkout" class="page"><button class="back" onclick="showPage('cart')">← بازگشت به سبد خرید</button><div class="section-head"><h3>اطلاعات خریدار و ارسال</h3></div><div class="panel"><div id="checkoutSummary" class="result"></div><div class="field"><label>نام</label><input id="checkoutFirstName" autocomplete="given-name" placeholder="نام"></div><div class="field"><label>نام خانوادگی</label><input id="checkoutLastName" autocomplete="family-name" placeholder="نام خانوادگی"></div><div class="field"><label>شماره همراه</label><input id="checkoutPhone" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel" placeholder="09xxxxxxxxx"></div><div class="field"><label>نشانی کامل گیرنده</label><textarea id="checkoutAddress" autocomplete="street-address" placeholder="استان، شهر، خیابان، پلاک و کدپستی"></textarea></div><div class="field"><label>توضیحات سفارش (اختیاری)</label><textarea id="checkoutNote" placeholder="سایز، رنگ یا توضیح تکمیلی"></textarea></div><button class="btn" id="checkoutSubmit" onclick="submitCheckout()">ثبت سفارش و دریافت کد پیگیری</button><div id="checkoutResult" class="result" hidden></div><p class="notice">پس از ثبت سفارش، گالری موجودی و مبلغ نهایی را بررسی می‌کند و اطلاعات پرداخت را برایت ارسال خواهد کرد. فعلاً وجهی واریز نکن.</p></div></section><section id="trust" class="page"><button class="back" onclick="showPage('home')">← بازگشت</button><div class="section-head"><h3>راهنمای خرید مطمئن</h3></div><div class="panel"><h4>پیش از پرداخت</h4><p class="notice">وزن، عیار، اجرت، قیمت نهایی، موجودی، مشخصات فاکتور، هزینه و روش ارسال را به‌صورت مکتوب از گالری تأیید بگیر.</p><h4>فاکتور و اصالت</h4><p class="notice">پیش از واریز وجه، درباره مشخصات فاکتور و مدارک محصول سؤال کن و تا دریافت پاسخ روشن پرداخت نکن.</p><h4>ارسال و پیگیری</h4><p class="notice">روش ارسال، بیمه مرسوله، هزینه، زمان تحویل و کد رهگیری را پیش از نهایی‌شدن سفارش هماهنگ کن.</p><h4>تعویض و مرجوعی</h4><p class="notice">شرایط انصراف، تعویض یا مرجوعی را برای همان محصول پیش از پرداخت به‌صورت مکتوب دریافت کن.</p><a class="action-link" href="https://eitaa.com/joinchat/264701360C0f718d6342" target="_blank" rel="noopener">ارتباط با پشتیبانی گالری چ</a></div></section><section id="gift" class="page">
+<section id="checkout" class="page"><button class="back" onclick="showPage('cart')">← بازگشت به سبد خرید</button><div class="section-head"><h3>اطلاعات خریدار و ارسال</h3></div><div class="panel"><div id="checkoutSummary" class="result"></div><div class="field"><label>نام</label><input id="checkoutFirstName" autocomplete="given-name" placeholder="نام"></div><div class="field"><label>نام خانوادگی</label><input id="checkoutLastName" autocomplete="family-name" placeholder="نام خانوادگی"></div><div class="field"><label>شماره همراه</label><input id="checkoutPhone" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel" placeholder="09xxxxxxxxx"></div><div class="field"><label>نشانی کامل گیرنده</label><textarea id="checkoutAddress" autocomplete="street-address" placeholder="استان، شهر، خیابان، پلاک و کدپستی"></textarea></div><div class="field"><label>توضیحات سفارش (اختیاری)</label><textarea id="checkoutNote" placeholder="سایز، رنگ یا توضیح تکمیلی"></textarea></div><button class="btn" id="checkoutSubmit" onclick="submitCheckout()">ثبت سفارش و دریافت کد پیگیری</button><div id="checkoutResult" class="result" hidden></div><p class="notice">پس از ثبت سفارش، گالری موجودی و مبلغ نهایی را بررسی می‌کند و اطلاعات پرداخت را برایت ارسال خواهد کرد. فعلاً وجهی واریز نکن.</p></div></section><section id="trust" class="page"><button class="back" onclick="showPage('home')">← بازگشت</button><div class="section-head"><h3>راهنمای خرید مطمئن</h3></div><div class="panel"><h4>پیش از پرداخت</h4><p class="notice">وزن، عیار، اجرت، قیمت نهایی، موجودی، مشخصات فاکتور، هزینه و روش ارسال را به‌صورت مکتوب از گالری تأیید بگیر.</p><h4>فاکتور و اصالت</h4><p class="notice">پیش از واریز وجه، درباره مشخصات فاکتور و مدارک محصول سؤال کن و تا دریافت پاسخ روشن پرداخت نکن.</p><h4>ارسال و پیگیری</h4><p class="notice">روش ارسال، بیمه مرسوله، هزینه، زمان تحویل و کد رهگیری را پیش از نهایی‌شدن سفارش هماهنگ کن.</p><p><a class="action-link" href="https://eitaa.com/gallery_che" target="_blank" rel="noopener">عضویت اختیاری در کانال گالری طلای چ</a></p><h4>تعویض و مرجوعی</h4><p class="notice">شرایط انصراف، تعویض یا مرجوعی را برای همان محصول پیش از پرداخت به‌صورت مکتوب دریافت کن.</p><a class="action-link" href="https://eitaa.com/admingallery_che" target="_blank" rel="noopener">ارتباط با پشتیبانی گالری چ</a></div></section><section id="gift" class="page">
  <button class="back" onclick="showPage('home')">← بازگشت</button>
  <div class="section-head"><h3>کادویاب طلا</h3></div>
  <div class="panel">
@@ -724,6 +729,7 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
    <div class="field"><label>کد پیگیری</label><input id="trackingCodeInput" placeholder="کد پیگیری سفارش"></div>
    <div class="field"><label>شماره همراه ثبت‌شده</label><input id="trackingPhoneInput" type="tel" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx"></div>
    <button class="btn-secondary" type="button" onclick="trackOrder()">نمایش وضعیت سفارش</button>
+   <button class="btn-secondary" type="button" onclick="showPage('customerOrderChat')">گفت‌وگوی خصوصی با گالری و ارسال فیش</button>
    <div id="trackingResult" class="result" hidden></div>
   </div>
   <div class="section"><div class="section-head"><h3>پیش‌نویس‌های اخیر من</h3></div><div id="orderDrafts" class="result">هنوز درخواستی ذخیره نشده است.</div></div>
@@ -816,7 +822,7 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
 
 <script>
 const LIVE_RATE_API='https://talachi-live-rate.mehdichehreghani12.workers.dev/rate';
-const EITAA_CHANNEL='https://eitaa.com/joinchat/264701360C0f718d6342';
+const EITAA_CHANNEL='https://eitaa.com/gallery_che';
 let goldRate=0;
 let activeCategory='همه';
 let favoriteIds=loadFavorites();function loadFavorites(){
@@ -1196,7 +1202,7 @@ function prepareOrder(){
   renderOrderDrafts();
  }).catch(error=>{
   console.error('Order submit failed:',error);
-  out.innerHTML=`<b>ثبت خودکار انجام نشد.</b><br>${safeText(error.message||'خطای ارتباط با سرور')}<br><button class="btn" style="margin-top:10px" onclick="copyOrder()">کپی متن درخواست</button><a class="action-link" href="${EITAA_CHANNEL}" target="_blank" rel="noopener">رفتن به کانال گالری چ</a>`;
+  out.innerHTML=`<b>ثبت خودکار انجام نشد.</b><br>${safeText(error.message||'خطای ارتباط با سرور')}<br><button class="btn" style="margin-top:10px" onclick="copyOrder()">کپی متن درخواست</button><a class="action-link" >ثبت سفارش را دوباره امتحان کن</span>`;
  });
 }
 
@@ -1348,6 +1354,26 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
 if(window.Eitaa&&window.Eitaa.WebApp){
  try{window.Eitaa.WebApp.ready();window.Eitaa.WebApp.expand();}catch(e){}
 }
+
+const TALACHI_API='https://talachi-orders.mehdichehreghani12.workers.dev';
+async function loadCustomerMessages(){const code=document.getElementById('chatTrackCode').value.trim(),phone=document.getElementById('chatTrackPhone').value.replace(/[^0-9]/g,'');const box=document.getElementById('customerMessages');if(!code||!/^09[0-9]{9}$/.test(phone)){box.textContent='کد پیگیری و شماره همراه معتبر را وارد کن.';return}try{const r=await fetch(TALACHI_API+'/customer/messages?code='+encodeURIComponent(code)+'&phone='+encodeURIComponent(phone));const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'سفارش پیدا نشد');box.innerHTML=(d.messages||[]).map(m=>'<p><b>'+(m.sender==='admin'?'گالری چ':'شما')+':</b> '+safeText(m.message)+'</p>').join('')||'هنوز پیامی وجود ندارد.';document.getElementById('customerOrderInfo').textContent='وضعیت: '+(d.order?.status||'')+' | مبلغ نهایی: '+(Number(d.order?.final_amount||0).toLocaleString('fa-IR'))+' تومان | '+(d.order?.payment_details||'')}catch(e){box.textContent='خطا: '+e.message}}
+async function sendCustomerMessage(){const code=document.getElementById('chatTrackCode').value.trim(),phone=document.getElementById('chatTrackPhone').value.replace(/[^0-9]/g,''),message=document.getElementById('customerMessageText').value.trim();if(!message)return alert('متن پیام را بنویس.');try{const r=await fetch(TALACHI_API+'/customer/message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,phone,message})});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'ارسال نشد');document.getElementById('customerMessageText').value='';await loadCustomerMessages();alert('پیام ارسال شد.')}catch(e){alert('خطا: '+e.message)}}
+async function sendCustomerReceipt(){const code=document.getElementById('chatTrackCode').value.trim(),phone=document.getElementById('chatTrackPhone').value.replace(/[^0-9]/g,''),file=document.getElementById('customerReceiptFile').files[0];if(!file)return alert('تصویر فیش را انتخاب کن.');try{const data=await new Promise((resolve,reject)=>{const rd=new FileReader();rd.onload=()=>resolve(rd.result);rd.onerror=reject;rd.readAsDataURL(file)});const r=await fetch(TALACHI_API+'/customer/receipt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,phone,dataUrl:data})});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'ارسال فیش ناموفق بود');alert('فیش دریافت شد.');}catch(e){alert('خطا: '+e.message)}}
 </script>
+
+<section id="customerOrderChat" class="page">
+<button class="back" onclick="showPage('home')">← بازگشت</button>
+<div class="section-head"><h3>پیگیری سفارش و گفت‌وگوی خصوصی</h3></div>
+<div class="panel">
+<p class="notice">کد پیگیری و همان شماره همراه ثبت‌شده در سفارش را وارد کن.</p>
+<div class="field"><label>کد پیگیری</label><input id="chatTrackCode" placeholder="کد سفارش"></div>
+<div class="field"><label>شماره همراه</label><input id="chatTrackPhone" inputmode="numeric" placeholder="09xxxxxxxxx"></div>
+<button class="btn" onclick="loadCustomerMessages()">نمایش پیام‌ها</button>
+<div id="customerOrderInfo" class="result"></div><div id="customerMessages" class="result"></div>
+<div class="field"><label>پیام به گالری</label><textarea id="customerMessageText" placeholder="مثلاً لطفاً اطلاعات پرداخت را ارسال کنید."></textarea></div>
+<button class="btn" onclick="sendCustomerMessage()">ارسال پیام</button>
+<div class="field"><label>ارسال تصویر فیش (پس از دریافت اطلاعات پرداخت)</label><input id="customerReceiptFile" type="file" accept="image/*"></div>
+<button class="btn" onclick="sendCustomerReceipt()">ارسال فیش</button>
+</div></section>
 </body>
 </html>
