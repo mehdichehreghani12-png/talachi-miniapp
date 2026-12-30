@@ -696,7 +696,8 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
 
 <section id="productDetail" class="page"><button class="back" onclick="showPage('catalog')">← بازگشت به ویترین</button><div id="productDetailContent"></div></section>
 
-<section id="cart" class="page"><button class="back" onclick="showPage('home')">← بازگشت</button><div class="section-head"><h3>سبد انتخاب‌های من</h3><span id="cartCount" class="hint">۰ محصول</span></div><div class="panel"><div id="cartItems"></div><div id="cartSummary"></div><button class="btn" onclick="continueCartOrder()">ادامه و ثبت درخواست</button><button class="btn-secondary" style="width:100%;margin-top:8px" onclick="clearCart()">خالی‌کردن سبد</button><p class="notice">پرداخت آنلاین در این نسخه فعال نیست؛ این بخش درخواست خرید را برای بررسی گالری آماده می‌کند.</p></div></section><section id="trust" class="page"><button class="back" onclick="showPage('home')">← بازگشت</button><div class="section-head"><h3>راهنمای خرید مطمئن</h3></div><div class="panel"><h4>پیش از پرداخت</h4><p class="notice">وزن، عیار، اجرت، قیمت نهایی، موجودی، مشخصات فاکتور، هزینه و روش ارسال را به‌صورت مکتوب از گالری تأیید بگیر.</p><h4>فاکتور و اصالت</h4><p class="notice">پیش از واریز وجه، درباره مشخصات فاکتور و مدارک محصول سؤال کن و تا دریافت پاسخ روشن پرداخت نکن.</p><h4>ارسال و پیگیری</h4><p class="notice">روش ارسال، بیمه مرسوله، هزینه، زمان تحویل و کد رهگیری را پیش از نهایی‌شدن سفارش هماهنگ کن.</p><h4>تعویض و مرجوعی</h4><p class="notice">شرایط انصراف، تعویض یا مرجوعی را برای همان محصول پیش از پرداخت به‌صورت مکتوب دریافت کن.</p><a class="action-link" href="https://eitaa.com/joinchat/264701360C0f718d6342" target="_blank" rel="noopener">ارتباط با پشتیبانی گالری چ</a></div></section><section id="gift" class="page">
+<section id="cart" class="page"><button class="back" onclick="showPage('catalog')">← بازگشت به ویترین</button><div class="section-head"><h3>سبد خرید من</h3><span id="cartCount" class="hint">۰ محصول</span></div><div class="panel"><div id="cartItems"></div><div id="cartSummary"></div><button class="btn" onclick="continueCartOrder()">ادامه خرید و تسویه‌حساب</button><button class="btn-secondary" style="width:100%;margin-top:8px" onclick="clearCart()">خالی‌کردن سبد</button><p class="notice">مبلغ نمایش‌داده‌شده تقریبی است؛ مبلغ قطعی پس از بررسی وزن، موجودی و نرخ روز توسط گالری اعلام می‌شود.</p></div></section>
+<section id="checkout" class="page"><button class="back" onclick="showPage('cart')">← بازگشت به سبد خرید</button><div class="section-head"><h3>اطلاعات خریدار و ارسال</h3></div><div class="panel"><div id="checkoutSummary" class="result"></div><div class="field"><label>نام</label><input id="checkoutFirstName" autocomplete="given-name" placeholder="نام"></div><div class="field"><label>نام خانوادگی</label><input id="checkoutLastName" autocomplete="family-name" placeholder="نام خانوادگی"></div><div class="field"><label>شماره همراه</label><input id="checkoutPhone" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel" placeholder="09xxxxxxxxx"></div><div class="field"><label>نشانی کامل گیرنده</label><textarea id="checkoutAddress" autocomplete="street-address" placeholder="استان، شهر، خیابان، پلاک و کدپستی"></textarea></div><div class="field"><label>توضیحات سفارش (اختیاری)</label><textarea id="checkoutNote" placeholder="سایز، رنگ یا توضیح تکمیلی"></textarea></div><button class="btn" id="checkoutSubmit" onclick="submitCheckout()">ثبت سفارش و دریافت کد پیگیری</button><div id="checkoutResult" class="result" hidden></div><p class="notice">پس از ثبت سفارش، گالری موجودی و مبلغ نهایی را بررسی می‌کند و اطلاعات پرداخت را برایت ارسال خواهد کرد. فعلاً وجهی واریز نکن.</p></div></section><section id="trust" class="page"><button class="back" onclick="showPage('home')">← بازگشت</button><div class="section-head"><h3>راهنمای خرید مطمئن</h3></div><div class="panel"><h4>پیش از پرداخت</h4><p class="notice">وزن، عیار، اجرت، قیمت نهایی، موجودی، مشخصات فاکتور، هزینه و روش ارسال را به‌صورت مکتوب از گالری تأیید بگیر.</p><h4>فاکتور و اصالت</h4><p class="notice">پیش از واریز وجه، درباره مشخصات فاکتور و مدارک محصول سؤال کن و تا دریافت پاسخ روشن پرداخت نکن.</p><h4>ارسال و پیگیری</h4><p class="notice">روش ارسال، بیمه مرسوله، هزینه، زمان تحویل و کد رهگیری را پیش از نهایی‌شدن سفارش هماهنگ کن.</p><h4>تعویض و مرجوعی</h4><p class="notice">شرایط انصراف، تعویض یا مرجوعی را برای همان محصول پیش از پرداخت به‌صورت مکتوب دریافت کن.</p><a class="action-link" href="https://eitaa.com/joinchat/264701360C0f718d6342" target="_blank" rel="noopener">ارتباط با پشتیبانی گالری چ</a></div></section><section id="gift" class="page">
  <button class="back" onclick="showPage('home')">← بازگشت</button>
  <div class="section-head"><h3>کادویاب طلا</h3></div>
  <div class="panel">
@@ -800,6 +801,8 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
   <div class="story-nav"><button type="button" onclick="moveStory(-1)" aria-label="استوری قبلی"></button><button type="button" onclick="moveStory(1)" aria-label="استوری بعدی"></button></div>
  </div>
 </div>
+<a class="live-support" href="https://eitaa.com/admingallery_che" target="_blank" rel="noopener" aria-label="ارتباط با پشتیبانی گالری طلای چ"><span class="support-dot"></span><span class="support-icon">🎧</span><span>پشتیبانی آنلاین</span></a>
+<style>.live-support{position:fixed;z-index:12;left:14px;bottom:88px;display:flex;align-items:center;gap:7px;padding:9px 12px;border-radius:30px;background:#123d32;color:#fff;text-decoration:none;font-size:11px;font-weight:bold;box-shadow:0 5px 18px #123d3240;border:1px solid #c7a15b}.support-dot{width:8px;height:8px;border-radius:50%;background:#42d477;box-shadow:0 0 0 4px #42d4772b}.support-icon{font-size:17px}@media(min-width:600px){.live-support{left:calc(50% - 385px)}}</style>
 <nav>
  <div class="nav-inner">
   <button class="nav-btn active" data-page="home" onclick="showPage('home')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"/></svg></strong>خانه</button>
@@ -1274,7 +1277,35 @@ function addToCart(p){if(!p)return;let x=cartItems.find(x=>x.key===productKey(p)
 function changeCartQty(i,d){if(!cartItems[i])return;cartItems[i].qty+=d;cartItems=cartItems.filter(x=>x.qty>0&&x.qty<=20);saveCart();}
 function clearCart(){if(!confirm('سبد خالی شود؟'))return;cartItems=[];saveCart();}
 function renderCart(){const box=document.getElementById('cartItems'),sum=document.getElementById('cartSummary');if(!box)return;const count=cartItems.reduce((n,x)=>n+x.qty,0);document.getElementById('cartCount').textContent=count.toLocaleString('fa-IR')+' محصول';if(!cartItems.length){box.innerHTML='<p class="notice">سبد خالی است؛ از ویترین محصول اضافه کن.</p>';sum.innerHTML='';return;}box.innerHTML=cartItems.map((x,i)=>'<div class="license-card"><img src="'+safeText(x.image)+'" alt=""><div><b>'+safeText(x.name)+'</b><small>'+safeText(x.category)+' · تعداد '+x.qty+'</small><small>وزن: '+(x.weight||'ثبت نشده')+' گرم · اجرت: '+(x.wage||'ثبت نشده')+'٪</small><button onclick="changeCartQty('+i+',-1)">−</button> <button onclick="changeCartQty('+i+',1)">+</button></div></div>').join('');const valid=cartItems.every(x=>estimateProductPrice(x)>0);const amount=cartItems.reduce((n,x)=>n+estimateProductPrice(x)*x.qty,0);sum.innerHTML='<p class="notice">'+(valid?'جمع برآوردی: <b>'+toman(amount)+'</b>':'برای برآورد جمع، قیمت یا وزن و اجرت محصولات باید تکمیل شود.')+'</p>';}
-function continueCartOrder(){if(!cartItems.length){alert('سبد خالی است.');return;}showPage('order');document.getElementById('orderProduct').value='سایر';document.getElementById('orderDetails').value='درخواست بررسی سبد خرید:\n'+cartItems.map(x=>'• '+x.name+' × '+x.qty+' | وزن: '+(x.weight||'ثبت نشده')+' گرم | اجرت: '+(x.wage||'ثبت نشده')+'٪').join('\n')+'\nلطفاً قیمت نهایی و موجودی را اعلام کنید.';document.getElementById('orderResult').hidden=true;}
+function continueCartOrder(){if(!cartItems.length){alert('سبد خرید خالی است.');return;}const summary=document.getElementById('checkoutSummary');summary.innerHTML='<b>خلاصه سبد خرید</b><br>'+cartItems.map(x=>safeText(x.name)+' × '+x.qty).join('<br>')+'<br><small>جمع تقریبی: '+toman(cartItems.reduce((n,x)=>n+estimateProductPrice(x)*x.qty,0))+'</small>';document.getElementById('checkoutResult').hidden=true;showPage('checkout');}
+async function submitCheckout(){
+ const first=document.getElementById('checkoutFirstName').value.trim();
+ const last=document.getElementById('checkoutLastName').value.trim();
+ const phone=document.getElementById('checkoutPhone').value.replace(/[^0-9]/g,'').trim();
+ const address=document.getElementById('checkoutAddress').value.trim();
+ const note=document.getElementById('checkoutNote').value.trim();
+ const out=document.getElementById('checkoutResult');const btn=document.getElementById('checkoutSubmit');
+ out.hidden=false;
+ if(!first||!last||!address){out.textContent='نام، نام خانوادگی و نشانی را کامل کن.';return;}
+ if(!/^09[0-9]{9}$/.test(phone)){out.textContent='شماره همراه را با 09 و به‌صورت ۱۱ رقمی وارد کن.';return;}
+ if(!cartItems.length){out.textContent='سبد خرید خالی است.';return;}
+ const requestId='TC-'+Date.now().toString(36).toUpperCase();
+ const name=first+' '+last;
+ const product=cartItems.map(x=>x.name+' × '+x.qty).join('، ');
+ const details='اقلام سبد خرید:\n'+cartItems.map(x=>'• '+x.name+' × '+x.qty+' | وزن: '+(x.weight||'ثبت نشده')+' گرم | اجرت: '+(x.wage||'ثبت نشده')+'٪').join('\n')+(note?'\nتوضیحات مشتری: '+note:'');
+ const estimatedPrice=cartItems.reduce((n,x)=>n+estimateProductPrice(x)*x.qty,0);
+ btn.disabled=true;btn.textContent='در حال ثبت سفارش…';out.textContent='لطفاً منتظر بمان…';
+ try{
+  const response=await fetch('https://talachi-orders.mehdichehreghani12.workers.dev/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,product,budget:'',details,address,estimatedPrice,requestId})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.ok)throw new Error(result.error||'ثبت سفارش انجام نشد');
+  const code=result.trackingCode||requestId;
+  out.innerHTML='<b>سفارش با موفقیت ثبت شد 💛</b><br>کد پیگیری: <b>'+safeText(code)+'</b><br>گالری پس از بررسی، مبلغ نهایی و اطلاعات پرداخت را اعلام می‌کند. فعلاً پرداختی انجام نده.';
+  document.getElementById('trackingCodeInput').value=code;document.getElementById('trackingPhoneInput').value=phone;
+  cartItems=[];saveCart();
+ }catch(error){out.innerHTML='<b>ثبت سفارش ناموفق بود.</b><br>'+safeText(error.message||'خطای ارتباط با سرور')+'<br>اطلاعات واردشده پاک نشده؛ دوباره تلاش کن.';}
+ finally{btn.disabled=false;btn.textContent='ثبت سفارش و دریافت کد پیگیری';}
+}
 
 function renderLicenses(){
  const box=document.getElementById('licenseList');if(!box)return;
