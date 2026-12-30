@@ -437,5 +437,60 @@
     "desc": "",
     "active": true,
     "available": true
+  },
+  {
+    "name": "دستبند لونا",
+    "category": "دستبند",
+    "weight": 1.26,
+    "wage": 7.5,
+    "price": 0,
+    "image": "uploads/product-1798613897851-42.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "دستبند لونا",
+    "category": "دستبند",
+    "weight": 1.21,
+    "wage": 7.5,
+    "price": 0,
+    "image": "uploads/product-1798613900266-43.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "دستبند لونا",
+    "category": "دستبند",
+    "weight": 0.92,
+    "wage": 7.5,
+    "price": 0,
+    "image": "uploads/product-1798613901870-44.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "دستبند لونا",
+    "category": "دستبند",
+    "weight": 1.22,
+    "wage": 7.5,
+    "price": 0,
+    "image": "uploads/product-1798613905709-45.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "دستبند لونا",
+    "category": "دستبند",
+    "weight": 0.95,
+    "wage": 7.5,
+    "price": 0,
+    "image": "uploads/product-1798613909318-46.webp",
+    "desc": "",
+    "active": true,
+    "available": true
   }
 ]
