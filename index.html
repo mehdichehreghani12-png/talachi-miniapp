@@ -1276,6 +1276,8 @@ async function trackOrder(){
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.ok)throw new Error(result.error||'سفارش پیدا نشد.');
   const order=result.order||{};
+  // پس از پیگیری موفق، سفارش را برای نمایش در «سفارش‌های من» روی همین مرورگر ذخیره کن.
+  saveTalachiOrder(order.tracking_code||code,phone);
   out.innerHTML=renderOrderProgress(order.status||'در انتظار بررسی')+
    '<b>وضعیت سفارش: '+safeText(order.status||'در حال بررسی')+'</b>'+
    (Number(order.final_amount)>0?'<div>مبلغ نهایی: <b>'+toman(Number(order.final_amount))+'</b></div>':'')+
