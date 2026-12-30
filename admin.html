@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -62,6 +63,8 @@ small{color:#8b7770}
 
 <label>توضیحات</label>
 <textarea id="desc" rows="3" placeholder="توضیحات محصول"></textarea>
+
+<label style="display:flex;align-items:center;gap:8px"><input id="active" type="checkbox" checked style="width:auto"> انتشار در ویترین مشتریان (در صورت برداشتن تیک، پیش‌نویس می‌ماند)</label>
 
 <button class="primary" onclick="addProduct()">افزودن محصول</button>
 </div>
@@ -181,13 +184,14 @@ function addProduct(){
   price:Number(document.getElementById('price').value)||0,
   image:pendingImage||document.getElementById('image').value.trim(),
   desc:document.getElementById('desc').value.trim(),
-  active:true,
+  active:document.getElementById('active').checked,
   available:true
  };
  if(!p.name){alert('نام محصول را وارد کن');return}
  if(!p.image){alert('عکس محصول را انتخاب کن یا نام فایل عکس را وارد کن.');return}
  products.push(p);save();
  ['name','weight','wage','price','image','desc'].forEach(id=>document.getElementById(id).value='');
+ document.getElementById('active').checked=true;
  document.getElementById('imageFile').value='';pendingImage='';
  document.getElementById('imagePreview').style.display='none';
  alert('محصول در فهرست پنل ثبت شد. برای نمایش عمومی، دکمه انتشار مستقیم را بزن.');
@@ -199,11 +203,12 @@ function render(){
  <div class="item">
  <div style="display:flex;align-items:center;gap:9px">
  ${p.image?'<img src="'+safe(p.image)+'" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:8px">':''}
- <div><b>${safe(p.name)}</b><br><small>${safe(p.category||'')} | ${Number(p.weight)||0} گرم | اجرت ${Number(p.wage)||0}%</small></div>
+ <div><b>${safe(p.name)}</b><br><small>${safe(p.category||'')} | ${Number(p.weight)||0} گرم | اجرت ${Number(p.wage)||0}%</small><br><small style="color:${p.active===false?'#b7791f':'#27734b'}">${p.active===false?'پیش‌نویس؛ در ویترین دیده نمی‌شود':'منتشرشده'}</small></div>
  </div>
  <div style="display:flex;flex-direction:column;gap:4px">
  <button class="secondary" onclick="editProduct(${i})">ویرایش</button>
  <button class="secondary" onclick="toggleProduct(${i})">${p.available===false?'موجود کردن':'ناموجود کردن'}</button>
+ <button class="secondary" onclick="toggleActive(${i})">${p.active===false?'انتشار محصول':'تبدیل به پیش‌نویس'}</button>
  <button class="secondary" onclick="removeProduct(${i})">حذف</button>
  </div>
  </div>`).join('');
@@ -217,7 +222,8 @@ function editProduct(i){
  const desc=prompt('توضیحات محصول:',p.desc||'');if(desc===null)return;
  p.name=name.trim()||p.name;p.weight=Math.max(0,Number(weight)||0);p.wage=Math.max(0,Number(wage)||0);p.price=Math.max(0,Number(price)||0);p.desc=desc.trim();save();
 }
-function toggleProduct(i){if(!products[i])return;products[i].available=products[i].available===false?true:false;products[i].active=true;save()}
+function toggleProduct(i){if(!products[i])return;products[i].available=products[i].available===false?true:false;save()}
+function toggleActive(i){if(!products[i])return;products[i].active=products[i].active===false?true:false;save()}
 function removeProduct(i){products.splice(i,1);save()}
 function save(){localStorage.setItem('talachi_admin_products',JSON.stringify(products));localStorage.setItem('talachi_catalog_dirty','1');render()}
 function clearAll(){
@@ -253,8 +259,9 @@ async function publishCatalog(){
  try{
   setStatus('در حال بارگذاری عکس‌های جدید...');
   const published=[];
-  for(let i=0;i<products.length;i++){
-   const p={...products[i]};
+  const activeProducts=products.filter(p=>p.active!==false);
+  for(let i=0;i<activeProducts.length;i++){
+   const p={...activeProducts[i]};
    if(typeof p.image==='string'&&p.image.startsWith('data:image/')){
     p.image=await uploadImage(p.image,i+1);
    }
@@ -270,12 +277,12 @@ async function publishCatalog(){
   };
   if(sha)body.sha=sha;
   await githubRequest('products.json',{method:'PUT',body:JSON.stringify(body)});
-  products=published;
+  // Keep all local products, including drafts; only active products go to the public catalog.
   localStorage.setItem('talachi_admin_products',JSON.stringify(products));
   localStorage.removeItem('talachi_catalog_dirty');
   render();
-  setStatus('انتشار انجام شد. پس از چند لحظه ویترین مشتریان به‌روز می‌شود.');
-  alert('محصولات با موفقیت در ویترین منتشر شدند.');
+  setStatus('انتشار انجام شد. '+published.length+' محصول فعال در ویترین قرار گرفت؛ پیش‌نویس‌ها فقط در پنل باقی ماندند.');
+  alert('ویترین به‌روزرسانی شد. پیش‌نویس‌ها حذف نشدند.');
  }catch(error){
   setStatus('انتشار انجام نشد: '+error.message,true);
   alert('خطا در انتشار: '+error.message);
