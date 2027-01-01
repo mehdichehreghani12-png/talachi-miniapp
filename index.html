@@ -587,11 +587,28 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
 .order-progress-note{font-size:10px;color:#9a5c36;margin-top:7px;text-align:right}
 @media(max-width:380px){.order-progress{padding:11px 6px}.order-progress-label{font-size:8px;max-width:48px}.order-progress-step:not(:last-child)::after{right:calc(50% + 11px);width:calc(100% - 22px)}.order-progress-dot{width:19px;height:19px}}
 
+
+/* Navigation drawer and product filters: use the existing Talachi palette. */
+.header-controls{display:flex;align-items:center;gap:8px;direction:ltr}
+.header-controls button{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--emerald);font-size:23px;line-height:1}
+header{position:relative}
+.menu-backdrop,.filter-backdrop{position:fixed;inset:0;background:#10251dcc;z-index:40;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
+.main-drawer{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(86vw,360px);background:var(--emerald);color:#fff;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;padding:18px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:-12px 0 35px #0002;overflow:auto}
+.main-drawer.open{transform:translateX(0)}.menu-backdrop.open,.filter-backdrop.open{opacity:1;visibility:visible}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 18px;border-bottom:1px solid #ffffff2b;margin-bottom:10px}.drawer-head b{display:block;font-size:21px}.drawer-head small{display:block;margin-top:4px;color:#e7d6b2}.drawer-head button{border:0;border-radius:11px;width:38px;height:38px;background:#ffffff18;color:#fff;font-size:27px}
+.drawer-links{display:grid;gap:3px}.drawer-links button{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:11px;background:transparent;color:#fff;text-align:right;padding:11px 9px;font-size:14px}.drawer-links button:active,.drawer-links button:focus-visible{background:#ffffff18}.drawer-links button:first-child{background:var(--gold);color:var(--emerald);font-weight:bold}.drawer-links button:first-child span{font-weight:bold}.drawer-links button:not(:first-child){font-weight:500}.drawer-links button:not(:first-child)::first-letter{color:var(--gold)}
+.drawer-foot{display:flex;gap:9px;margin-top:auto;padding-top:15px;border-top:1px solid #ffffff2b}.drawer-foot a{flex:1;text-align:center;text-decoration:none;color:#fff;background:#ffffff12;border-radius:10px;padding:11px 5px;font-size:12px}
+.catalog-filter-trigger{border:1px solid var(--line);background:var(--paper);color:var(--emerald);border-radius:11px;padding:9px 12px;font-size:12px;font-weight:bold}.filter-summary{font-size:11px;color:var(--muted);margin:-4px 0 12px}
+.filter-sheet{position:fixed;z-index:43;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:24px 24px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;box-shadow:0 -12px 40px #0002}.filter-sheet.open{transform:translateY(0)}.filter-grip{width:55px;height:5px;border-radius:9px;background:var(--line);margin:2px auto 14px}.filter-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.filter-sheet-head h3{margin:0;font-size:19px}.filter-sheet-head button{border:0;background:transparent;color:#9a5555;font-size:12px}.filter-field{margin:14px 0}.filter-field label{display:block;font-weight:bold;font-size:13px;margin-bottom:7px}.filter-field select{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;color:var(--ink)}.filter-actions button{width:100%;border:0;border-radius:13px;background:var(--emerald);color:#fff;padding:14px;font-weight:bold;margin-top:8px}
+body.drawer-open,body.filter-open{overflow:hidden}
+@media(min-width:760px){.main-drawer{width:360px}.filter-sheet{left:50%;right:auto;width:min(520px,94vw);transform:translate(-50%,105%);border-radius:22px 22px 0 0}.filter-sheet.open{transform:translate(-50%,0)}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header>
+ <div class="header-controls"><button type="button" class="head-home" onclick="showPage('home')" aria-label="صفحه اصلی">⌂</button><button type="button" class="menu-toggle" onclick="openMainMenu()" aria-label="باز کردن منو" aria-expanded="false">☰</button></div>
  <div class="brand">
   <div class="mark"><img src="data:image/webp;base64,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" alt="نشان C/HE"></div>
   <div><h1>طلاچی</h1><div class="sub">دستیار هوشمند خرید طلا · گالری طلای «چ»</div></div>
@@ -606,7 +623,6 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
    <span class="hero-kicker">GALLERY CHE · GOLD COLLECTION</span>
    <h2>زیبایی، در جزئیاتِ طلاست.</h2>
    <p>مدل دلخواهت را از میان انتخاب‌های گالری «چ» پیدا کن؛ با نمایش شفاف وزن و اجرت.</p>
-   <div class="hero-actions"><button class="hero-primary" onclick="showPage('catalog')">دیدن ویترین <span>←</span></button><button class="hero-secondary" onclick="showPage('budget')">طلا با بودجه من</button></div>
    <div class="story-date" id="jalaliToday"></div>
   </div>
   <div class="hero-photo" aria-label="تصویر زیورآلات طلایی"><img src="talachi-hero-image.jpg" alt="زیورآلات طلایی ظریف" fetchpriority="high"><span class="hero-photo-caption">ظرافتی که ماندگار می‌ماند</span></div>
@@ -635,23 +651,6 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
  <div class="section story-section">
   <div class="section-head"><h3>استوری‌های طلاچی</h3><span class="hint">برای دیدن لمس کن</span></div>
   <div class="story-list" id="storyList"><span class="hint">در حال آماده‌سازی استوری‌ها…</span></div>
- </div>
- <div class="section home-quick">
-  <div class="section-head"><h3>دسترسی سریع</h3><span class="hint">خدمات طلاچی</span></div>
-  <div class="grid">
-   <button class="tile" onclick="showPage('budget')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M8 6V4h8v2m-4 7v2m-2-1h4"/></svg></div><b>طلا با بودجه من</b><span>با بودجه‌ات چه طلایی می‌تونی بخری؟</span></button>
-   <button class="tile" onclick="showPage('calculator')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h2m4 0h2"/></svg></div><b>محاسبه قیمت</b><span>وزن و اجرت رو وارد کن</span></button>
-   <button class="tile" onclick="showPage('catalog')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 6 8l6 12 6-12-2-4zM6 8h12M8 4l4 4 4-4"/></svg></div><b>ویترین طلا</b><span>مدل‌های گالری رو ببین</span></button>
-   <button class="tile" onclick="showPage('gift')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v11H3zM2 7h20v3H2zM12 7v14M12 7H8.5a2.5 2.5 0 1 1 2.5-2.5V7Zm0 0h3.5A2.5 2.5 0 1 0 13 4.5V7Z"/></svg></div><b>کادویاب</b><span>پیشنهاد هدیه با بودجه تو</span></button>
-   <button class="tile" onclick="showPage('order')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10M7 5l10 4"/></svg></div><b>درخواست سفارش</b><span>مدل دلخواهت رو سفارش بده</span></button>
-   <button class="tile" onclick="showPage('myOrders');loadMyOrders()"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div><b>سفارش‌های من</b><span>وضعیت خریدهایت را ببین</span></button>
-   <button class="tile" onclick="showPage('trust')"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/><path d="m8 12 2.5 2.5L16 9"/></svg></div><b>خرید مطمئن</b><span>نکات مهم پیش از پرداخت</span></button>
-   <button class="tile" onclick="showPage('story')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></div><b>داستان گالری چ</b><span>داستان یک حرف؛ داستان چ</span></button>
-   <button class="tile" onclick="showPage('favorites')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></div><b>علاقه‌مندی‌ها</b><span>مدل‌هایی که پسندیدی</span></button>
-   <button class="tile" onclick="showPage('guide')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></div><b>راهنمای خرید</b><span>مراحل سفارش و پاسخ پرسش‌ها</span></button>
-   <button class="tile" onclick="showPage('news');loadNews()"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h5"/></svg></div><b>تازه‌های گالری</b><span>پست‌ها و تصاویر جدید کانال گالری چ</span></button>
-   <button class="tile" onclick="showPage('licenses')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg></div><b>مجوزها و تأییدیه‌ها</b><span>مدارک و اعتبار گالری</span></button>
-  </div>
  </div>
 
  <div class="section">
@@ -695,7 +694,8 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
 
 <section id="catalog" class="page">
  <button class="back" onclick="showPage('home')">← بازگشت</button>
- <div class="section-head"><h3>ویترین گالری چ</h3></div>
+ <div class="section-head"><h3>ویترین گالری چ</h3><button type="button" class="catalog-filter-trigger" onclick="openProductFilters()">☷ فیلتر و مرتب‌سازی</button></div>
+ <div class="filter-summary" id="filterSummary">همه محصولات</div>
  <div class="grid" id="categoryFilters" style="margin-bottom:13px">
 <button class="tile category-tile active" data-category="همه" onclick="filterCategory('همه')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6L12 2Zm7 13 .7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7L19 15Z"/></svg></div><b>همه محصولات</b><span class="category-count" id="count-all"></span></button>
 <button class="tile category-tile" data-category="انگشتر" onclick="filterCategory('انگشتر')"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 6 8l6 12 6-12-2-4zM6 8h12M8 4l4 4 4-4"/></svg></div><b>انگشتر</b><span class="category-count" id="count-ring"></span></button>
@@ -830,16 +830,36 @@ h3, .section-head h3, .section h3 { font-size: 20px; font-weight: 800; line-heig
 </div>
 <a class="live-support" href="https://eitaa.com/admingallery_che" target="_blank" rel="noopener" aria-label="ارتباط با پشتیبانی گالری طلای چ"><span class="support-dot"></span><span class="support-icon">🎧</span><span>پشتیبانی آنلاین</span></a>
 <style>.live-support{position:fixed;z-index:12;left:14px;bottom:88px;display:flex;align-items:center;gap:7px;padding:9px 12px;border-radius:30px;background:#123d32;color:#fff;text-decoration:none;font-size:11px;font-weight:bold;box-shadow:0 5px 18px #123d3240;border:1px solid #c7a15b}.support-dot{width:8px;height:8px;border-radius:50%;background:#42d477;box-shadow:0 0 0 4px #42d4772b}.support-icon{font-size:17px}@media(min-width:600px){.live-support{left:calc(50% - 385px)}}</style>
-<nav>
- <div class="nav-inner">
-  <button class="nav-btn active" data-page="home" onclick="showPage('home')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"/></svg></strong>خانه</button>
-  <button class="nav-btn" data-page="catalog" onclick="showPage('catalog')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9 9-9Z"/></svg></strong>ویترین</button>
-  <button class="nav-btn" data-page="calculator" onclick="showPage('calculator')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2"/></svg></strong>محاسبه</button>
-  <button class="nav-btn" data-page="budget" onclick="showPage('budget')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M8 6V4h8v2m-4 7v2m-2-1h4"/></svg></strong>بودجه من</button>
-  <button class="nav-btn" data-page="cart" onclick="showPage('cart');renderCart()"><strong><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h10.9l2-8H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg></strong>سبد</button>
-  <button class="nav-btn" data-page="favorites" onclick="showPage('favorites')"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg></strong>پسندیده‌ها</button>
+<div class="menu-backdrop" id="menuBackdrop" onclick="closeMainMenu()" aria-hidden="true"></div>
+<aside class="main-drawer" id="mainDrawer" aria-hidden="true" aria-label="منوی طلاچی">
+ <div class="drawer-head"><div><b>طلاچی</b><small>گالری طلای «چ»</small></div><button type="button" onclick="closeMainMenu()" aria-label="بستن منو">×</button></div>
+ <div class="drawer-links">
+  <button onclick="menuGo('home')">⌂ <span>صفحه اصلی</span></button>
+  <button onclick="menuGo('catalog')">◇ <span>ویترین محصولات</span></button>
+  <button onclick="menuGo('calculator')">▦ <span>ماشین‌حساب طلا</span></button>
+  <button onclick="menuGo('budget')">◫ <span>طلا با بودجه من</span></button>
+  <button onclick="menuGo('gift')">♧ <span>کادویاب</span></button>
+  <button onclick="menuGo('cart')">▱ <span>سبد خرید</span></button>
+  <button onclick="menuGo('order')">✎ <span>درخواست سفارش</span></button>
+  <button onclick="menuGo('myOrders','loadMyOrders')">▤ <span>سفارش‌های من</span></button>
+  <button onclick="menuGo('customerOrderChat')">⌕ <span>پیگیری سفارش و پیام‌ها</span></button>
+  <button onclick="menuGo('favorites')">♡ <span>علاقه‌مندی‌ها</span></button>
+  <button onclick="menuGo('news','loadNews')">▧ <span>تازه‌های گالری</span></button>
+  <button onclick="menuGo('trust')">✓ <span>خرید مطمئن</span></button>
+  <button onclick="menuGo('guide')">ⓘ <span>راهنمای خرید</span></button>
+  <button onclick="menuGo('story')">♥ <span>داستان گالری چ</span></button>
+  <button onclick="menuGo('licenses')">▣ <span>مجوزها و تأییدیه‌ها</span></button>
  </div>
-</nav>
+ <div class="drawer-foot"><a href="https://eitaa.com/admingallery_che" target="_blank" rel="noopener">پشتیبانی گالری</a><a href="https://eitaa.com/gallery_che" target="_blank" rel="noopener">کانال گالری</a></div>
+</aside>
+<div class="filter-backdrop" id="filterBackdrop" onclick="closeProductFilters()" aria-hidden="true"></div>
+<section class="filter-sheet" id="filterSheet" aria-hidden="true" aria-label="فیلتر محصولات">
+ <div class="filter-grip"></div><div class="filter-sheet-head"><h3>فیلتر محصولات</h3><button type="button" onclick="resetProductFilters()">پاک کردن همه</button></div>
+ <div class="filter-field"><label for="filterStock">وضعیت موجودی</label><select id="filterStock"><option value="all">همه</option><option value="available">فقط موجود</option><option value="unavailable">ناموجود</option><option value="unknown">نیازمند استعلام</option></select></div>
+ <div class="filter-field"><label for="filterSort">مرتب‌سازی</label><select id="filterSort"><option value="default">پیش‌فرض گالری</option><option value="wage">کم‌اجرت‌ترین</option><option value="price">کمترین قیمت</option><option value="priceDesc">بیشترین قیمت</option><option value="weight">سبک‌ترین</option><option value="weightDesc">سنگین‌ترین</option><option value="newest">جدیدترین</option></select></div>
+ <div class="filter-field"><label for="filterCategory">دسته‌بندی</label><select id="filterCategory"><option value="همه">همه دسته‌ها</option><option>انگشتر</option><option>گردنبند</option><option>گوشواره</option><option>نیم‌ست</option><option>سرویس</option><option>النگو</option><option>بنگل</option><option>دستبند</option><option>پلاک</option><option value="کارکرده">طلای کارکرده</option></select></div>
+ <div class="filter-actions"><button type="button" onclick="applyProductFilters()">نمایش محصولات</button></div>
+</section>
 
 <script>
 const LIVE_RATE_API='https://talachi-live-rate.mehdichehreghani12.workers.dev/rate';
@@ -916,6 +936,31 @@ function updateStory(){
  document.getElementById('storyWage').textContent='اجرت: '+(Number(p.wage)>0?Number(p.wage).toLocaleString('fa-IR')+'٪':'ثبت نشده');
  document.getElementById('storyPrice').textContent=productPriceText(p);
  document.getElementById('storyOrderButton').onclick=()=>{closeStory();openProductOrder(p);};
+}
+
+
+function openMainMenu(){const drawer=document.getElementById('mainDrawer'),backdrop=document.getElementById('menuBackdrop');drawer.classList.add('open');backdrop.classList.add('open');drawer.setAttribute('aria-hidden','false');backdrop.setAttribute('aria-hidden','false');document.body.classList.add('drawer-open');const toggle=document.querySelector('.menu-toggle');if(toggle)toggle.setAttribute('aria-expanded','true');}
+function closeMainMenu(){const drawer=document.getElementById('mainDrawer'),backdrop=document.getElementById('menuBackdrop');if(!drawer||!backdrop)return;drawer.classList.remove('open');backdrop.classList.remove('open');drawer.setAttribute('aria-hidden','true');backdrop.setAttribute('aria-hidden','true');document.body.classList.remove('drawer-open');const toggle=document.querySelector('.menu-toggle');if(toggle)toggle.setAttribute('aria-expanded','false');}
+function menuGo(id,callback){closeMainMenu();showPage(id);if(id==='cart')renderCart();if(callback&&typeof window[callback]==='function')window[callback]();}
+function openProductFilters(){const sheet=document.getElementById('filterSheet'),backdrop=document.getElementById('filterBackdrop');sheet.classList.add('open');backdrop.classList.add('open');sheet.setAttribute('aria-hidden','false');backdrop.setAttribute('aria-hidden','false');document.body.classList.add('filter-open');}
+function closeProductFilters(){const sheet=document.getElementById('filterSheet'),backdrop=document.getElementById('filterBackdrop');if(!sheet||!backdrop)return;sheet.classList.remove('open');backdrop.classList.remove('open');sheet.setAttribute('aria-hidden','true');backdrop.setAttribute('aria-hidden','true');document.body.classList.remove('filter-open');}
+function resetProductFilters(){['filterStock','filterSort','filterCategory'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=id==='filterSort'?'default':'all';});document.getElementById('filterCategory').value='همه';applyProductFilters();}
+function applyProductFilters(){
+ const stock=document.getElementById('filterStock').value,sort=document.getElementById('filterSort').value,category=document.getElementById('filterCategory').value;
+ let list=products.map((p,index)=>({p,index}));
+ if(category!=='همه')list=list.filter(x=>categoryMatches(x.p.category,category));
+ if(stock==='available')list=list.filter(x=>x.p.available===true);else if(stock==='unavailable')list=list.filter(x=>x.p.available===false);else if(stock==='unknown')list=list.filter(x=>x.p.available!==true&&x.p.available!==false);
+ if(sort==='wage')list.sort((a,b)=>(Number(a.p.wage)||0)-(Number(b.p.wage)||0));
+ else if(sort==='price')list.sort((a,b)=>{const ap=estimateProductPrice(a.p),bp=estimateProductPrice(b.p);return (ap>0?ap:Infinity)-(bp>0?bp:Infinity);});
+ else if(sort==='priceDesc')list.sort((a,b)=>{const ap=estimateProductPrice(a.p),bp=estimateProductPrice(b.p);return (bp>0?bp:-Infinity)-(ap>0?ap:-Infinity);});
+ else if(sort==='weight')list.sort((a,b)=>(Number(a.p.weight)||Infinity)-(Number(b.p.weight)||Infinity));
+ else if(sort==='weightDesc')list.sort((a,b)=>(Number(b.p.weight)||0)-(Number(a.p.weight)||0));
+ else if(sort==='newest')list.sort((a,b)=>b.index-a.index);
+ else list.sort((a,b)=>a.index-b.index);
+ const sorted=list.map(x=>x.p);renderProducts(sorted,'catalogProducts');
+ const labels={default:'ترتیب پیش‌فرض',wage:'کم‌اجرت‌ترین',price:'کمترین قیمت',priceDesc:'بیشترین قیمت',weight:'سبک‌ترین',weightDesc:'سنگین‌ترین',newest:'جدیدترین'};
+ document.getElementById('filterSummary').textContent=(category==='همه'?'همه دسته‌ها':category)+' · '+labels[sort]+' · '+(stock==='all'?'همه وضعیت‌ها':stock==='available'?'فقط موجود':stock==='unavailable'?'ناموجود':'نیازمند استعلام')+' · '+sorted.length.toLocaleString('fa-IR')+' محصول';
+ document.querySelectorAll('.category-tile').forEach(button=>button.classList.toggle('active',button.dataset.category===category));activeCategory=category;closeProductFilters();
 }
 
 function showPage(id){
