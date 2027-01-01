@@ -603,6 +603,24 @@ header{position:relative}
 body.drawer-open,body.filter-open{overflow:hidden}
 @media(min-width:760px){.main-drawer{width:360px}.filter-sheet{left:50%;right:auto;width:min(520px,94vw);transform:translate(-50%,105%);border-radius:22px 22px 0 0}.filter-sheet.open{transform:translate(-50%,0)}}
 
+
+/* Compact elegant circular category selector */
+#categoryFilters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 7px;margin:8px 0 18px!important}
+#categoryFilters .category-tile{min-width:0;min-height:0;padding:5px 2px 8px;border:1px solid transparent;border-radius:15px;background:transparent;box-shadow:none;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;color:var(--emerald)}
+#categoryFilters .category-tile .ico{width:54px;height:54px;min-width:54px;margin:0 auto 7px;padding:13px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fffdf7,#eee4d0);border:1px solid #d8c49b;box-shadow:0 3px 9px #5a472014}
+#categoryFilters .category-tile .ico svg{width:26px;height:26px;stroke:#98763e;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#categoryFilters .category-tile b{font-size:11px;line-height:1.6;font-weight:700;white-space:nowrap}
+#categoryFilters .category-count{display:none}
+#categoryFilters .category-tile.active{background:#e8f0e9;border-color:#b7c9b8;box-shadow:inset 0 0 0 1px #d8e4d9}
+#categoryFilters .category-tile.active .ico{background:linear-gradient(145deg,#f8f2e4,#e9dfc9);border-color:#b89555}
+@media(min-width:600px){#categoryFilters{grid-template-columns:repeat(6,minmax(0,1fr));gap:17px 12px}#categoryFilters .category-tile .ico{width:62px;height:62px}#categoryFilters .category-tile b{font-size:12px}}
+/* Persistent four-item bottom navigation */
+.talachi-bottom-nav{position:fixed;z-index:35;left:0;right:0;bottom:0;padding:7px 9px calc(7px + env(safe-area-inset-bottom));background:#fffdf8ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);box-shadow:0 -7px 22px #26352e12}
+.talachi-bottom-inner{width:min(760px,100%);margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.talachi-bottom-nav button{border:0;background:transparent;color:var(--muted);border-radius:13px;padding:5px 2px 4px;font-size:10px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px}
+.talachi-bottom-nav button .bottom-icon{width:23px;height:23px;display:block}
+.talachi-bottom-nav button.active{color:var(--emerald);background:#e8f0e9}
+.talachi-bottom-nav button.active .bottom-icon{color:#98763e}
 </style>
 </head>
 <body>
@@ -1507,5 +1525,21 @@ async function sendCustomerReceipt(){const code=document.getElementById('chatTra
 <div class="field"><label>ارسال تصویر فیش (پس از دریافت اطلاعات پرداخت)</label><input id="customerReceiptFile" type="file" accept="image/*"></div>
 <button class="btn" onclick="sendCustomerReceipt()">ارسال فیش</button>
 </div></section>
+
+<nav class="talachi-bottom-nav" aria-label="ناوبری اصلی پایین صفحه">
+ <div class="talachi-bottom-inner">
+  <button type="button" class="active" data-page="home" onclick="bottomNavigate('home')"><svg class="bottom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>خانه</span></button>
+  <button type="button" data-page="search" onclick="bottomNavigate('search')"><svg class="bottom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>جستجو</span></button>
+  <button type="button" data-page="favorites" onclick="bottomNavigate('favorites')"><svg class="bottom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg><span>پسندیده‌ها</span></button>
+  <button type="button" data-page="cart" onclick="bottomNavigate('cart')"><svg class="bottom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>سبد خرید</span></button>
+ </div>
+</nav>
+<script>
+function bottomNavigate(target){
+ document.querySelectorAll('.talachi-bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===target||(target==='catalog'&&b.dataset.page==='search')));
+ if(target==='search'){showPage('catalog');setTimeout(()=>{const field=document.getElementById('catalogSearch')||document.getElementById('searchInput');if(field){field.focus();field.scrollIntoView({behavior:'smooth',block:'center'});}},180);return;}
+ showPage(target);
+}
+</script>
 </body>
 </html>
