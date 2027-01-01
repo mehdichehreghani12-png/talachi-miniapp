@@ -1031,5 +1031,71 @@
     "desc": "",
     "active": true,
     "available": true
+  },
+  {
+    "name": "گوشواره مونیک",
+    "category": "گوشواره",
+    "weight": 0.54,
+    "wage": 10,
+    "price": 0,
+    "image": "uploads/product-1798832874305-96.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "گوشواره مونیک",
+    "category": "گوشواره",
+    "weight": 0.56,
+    "wage": 10,
+    "price": 0,
+    "image": "uploads/product-1798832878145-97.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "گوشواره مونیک",
+    "category": "گوشواره",
+    "weight": 0.6,
+    "wage": 10,
+    "price": 0,
+    "image": "uploads/product-1798832879952-98.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "گوشواره مونیک",
+    "category": "گوشواره",
+    "weight": 0.59,
+    "wage": 10,
+    "price": 0,
+    "image": "uploads/product-1798832881582-99.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "گوشواره مونیک",
+    "category": "گوشواره",
+    "weight": 0.54,
+    "wage": 10,
+    "price": 0,
+    "image": "uploads/product-1798832883620-100.webp",
+    "desc": "",
+    "active": true,
+    "available": true
+  },
+  {
+    "name": "گوشواره مونیک",
+    "category": "گوشواره",
+    "weight": 0.56,
+    "wage": 10,
+    "price": 0,
+    "image": "uploads/product-1798832885409-101.webp",
+    "desc": "",
+    "active": true,
+    "available": true
   }
 ]
